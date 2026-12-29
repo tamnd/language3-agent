@@ -15,13 +15,6 @@ def edit(path, *changes):
     path.write_text(text, encoding="utf-8")
 
 
-@pytest.fixture
-def root(tmp_path):
-    """A folder with one source language and nothing else."""
-    new.language(tmp_path, "en", "English", "English", "eng", "Latn")
-    return tmp_path
-
-
 def test_a_second_run_changes_no_text_of_a_person(root):
     new.language(root, "xx", "X", "Testish", "qaa")
     edit(root / "languages/xx/plan.yaml", ('can_do: "?"', "can_do: greet  a person"))
