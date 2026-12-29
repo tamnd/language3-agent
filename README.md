@@ -30,11 +30,16 @@ Go to a copy of [language3-courses](https://github.com/tamnd/language3-courses) 
 | `lhb new texts ko` | Makes the texts for learners who speak a language, with one empty text for each idea, message and situation |
 | `lhb join ko-from-en` | Prints the course of one pair as JSON |
 | `lhb join --out build` | Writes one JSON file for each pair into a folder |
+| `lhb reader ko a1-u01 --out page.html` | Makes a page for a person who speaks the language. The person reads each line of the unit and says if it is natural |
+| `lhb reader ko a1-u01 --from en --out page.html` | Makes the same page for the texts that learners read in their language |
+| `lhb reader --take answers.json` | Shows what the reader wants to change, with the file and the line |
 | `lhb status ko` | Shows what is there, what is missing, how much a unit shares with other languages, and the next step |
 
 You can run a `new` command again at any time. It adds only what is missing and does not change your text. For example, add ten ideas to a topic and run `lhb new texts ko` again. The file then gets ten empty lines, and each line has a comment that says what to write.
 
 A pair, as Korean for English speakers, needs no file. The words of a language point to shared ideas, and each language of learners has one text for each idea. `lhb join` puts the two together. So 200 languages need 200 sets of texts and not 39,800.
+
+The page of `lhb reader` is one HTML file. It works on a phone, needs no network and no account, and sends nothing. The reader saves a file with the answers and sends it to you. `lhb reader --take` does not change the course. When the reader agrees with all lines, add `--sign` to write their name and the state `read` into the unit. The words of the page itself are in `lhb/page/ui`, with one small file for each language.
 
 The program has no rule for one language by name. It reads the rules from `language.yaml`, so a new language needs no change of the program. The tests make a language that does not exist to prove this.
 
