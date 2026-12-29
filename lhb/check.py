@@ -40,7 +40,7 @@ class Check:
         self.words, self.sentences, self.records = {}, {}, {}      # by language
         self.broken = set()                                        # files that do not pass the schema
         self.core_ids = {group: {} for group in (*GROUPS, *POINTS)}     # id: topic
-        self.needed = {group: set() for group in self.core_ids}         # ids that a language uses
+        self.needed = {group: {} for group in self.core_ids}            # id: the languages that use it
         self.values, self.accepted, self.topics_used = {}, {}, set()
 
     def add(self, file, record, text, level="error"):
@@ -112,7 +112,7 @@ class Check:
             if self.known(file, point, "titles", point) and value not in self.values[point]:
                 self.add(file, point, f"core/points.yaml has no value `{value}` for `{point}`")
             elif point in self.values:
-                self.needed["grammar"].add(f"{point}.{value}")
+                self.need("grammar", f"{point}.{value}", code)
         for sound in file.data.get("has_sounds", ()):
             if sound not in self.core_ids["sounds"]:
                 self.add(file, sound, f"core/ has no `{sound}` in `sounds`: {self.near('sounds', sound)}")
@@ -309,8 +309,11 @@ class Check:
         if name not in self.core_ids[group]:
             self.add(file, record, f"core/ has no `{name}` in `{group}`: {self.near(group, name)}")
             return False
-        self.needed[group].add(name)
+        self.need(group, name, file.where.split("/")[1])
         return True
+
+    def need(self, group, name, code):
+        self.needed[group].setdefault(name, set()).add(code)
 
     def near(self, group, name):
         close = difflib.get_close_matches(name, self.core_ids[group], 1)
@@ -417,7 +420,7 @@ class Check:
                     self.text(f, code, record, text)
             if f.kind == "texts-topic":
                 if d["topic"] != topic or topic not in self.c.topics:
-                    self.add(f, "", f"the topic is {d['topic']}, the file is {f.path.name}, and core/topics/ needs both")
+                    self.add(f, "", f"the topic is {d['topic']} and the file is {f.path.name}: core/topics/ needs it")
                 if d.get("can_do") or "can_do" in self.c.topics.get(topic, f).data:
                     self.text(f, code, "can_do", d.get("can_do", ""))
                 task = d.get("task", {})
@@ -430,7 +433,8 @@ class Check:
                 for name in d["names"]:
                     if name not in self.c.languages:
                         self.add(f, name, f"languages/{name} does not exist")
-        missing = sorted(f"{r}" for group, ids in self.needed.items() for r in ids - have[group])
+        missing = sorted(r for group, ids in self.needed.items() for r in ids
+                         if r not in have[group] and ids[r] - {code})
         if missing:
             self.problems.append(Problem(f"languages/{code}/texts/", 1, "", f"{len(missing)} texts are missing: "
                                  f"{', '.join(missing[:5])}{' ...' if len(missing) > 5 else ''}. "
@@ -482,8 +486,9 @@ class Check:
                 texts = [value] if isinstance(value, str) else [v for v in value.values() if isinstance(v, str)]
                 for text in texts:
                     self.text(f, source, record, text)
-                if "gloss" in value and len(value["gloss"]) != len(ids[record]["words"]):
-                    self.add(f, record, f"the gloss has {len(value['gloss'])} parts for {len(ids[record]['words'])} words")
+                parts, words = value.get("gloss") if isinstance(value, dict) else None, ids[record].get("words")
+                if parts and len(parts) != len(words):
+                    self.add(f, record, f"the gloss has {len(parts)} parts for {len(words)} words")
         for question, mistakes in d.get("mistakes", {}).items():
             if question not in self.accepted:
                 self.add(f, question, f"the question is not in {base.where}")

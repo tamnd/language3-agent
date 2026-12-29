@@ -3,7 +3,9 @@
 No file has to exist for the pair. When `pairs/<pair>/` has a text, it stands in the place of the shared text.
 """
 
-from .check import STATES
+import re
+
+from .check import POINTS, STATES
 from .grammar import read
 
 
@@ -38,7 +40,8 @@ class Join:
 
     def text(self, group, name):
         """The text of the learner for an id, or None. A missing text goes into the list."""
-        found = (self.points if group in ("titles", "grammar", "sounds", "notes") else self.texts).get(group, {}).get(name)
+        texts = self.points if group in POINTS else self.texts
+        found = texts.get(group, {}).get(name)
         if not found and f"{group}: {name}" not in self.missing:
             self.missing.append(f"{group}: {name}")
         return found or None
@@ -100,21 +103,24 @@ class Join:
             for text in (w["text"], *w.get("forms", ())):
                 find.setdefault(text.lower(), w["id"])
 
-        def meaning(word, first=False):
+        def meanings(word):
             better = extra.get("words", {}).get(word["id"])
-            texts = [self.text("ideas", i) for i in word.get("means", ())[:1 if first else None]]
-            return better or "; ".join(x for x in texts if x) or None
+            return [better] if better else [x for x in (self.text("ideas", i) for i in word.get("means", ())) if x]
+
+        def short(word):
+            """The first meaning with no remark: `or (in a question)` becomes `or`."""
+            return next((re.sub(r"\s*[(（].*?[)）]", "", x) for x in meanings(word)), None)
 
         def sentence(s):
             better = extra.get("sentences", {}).get(s["id"], {})
             ids = [s.get("uses", {}).get(w) or find.get(w.lower()) for w in s["words"]]
-            gloss = better.get("gloss") or [meaning(words[i], True) if i in words else None for i in ids]
+            gloss = better.get("gloss") or [short(words[i]) if i in words else None for i in ids]
             told = better.get("meaning") or (self.text("messages", s["says"]) if s.get("says") else None)
             return {**{k: v for k, v in s.items() if k not in ("says", "state")}, "meaning": told, "gloss": gloss}
 
         def pattern(p):
             better = extra.get("patterns", {}).get(p["id"], {})
-            shared = {} if better.get("text") and better.get("title") else self.point(p["point"]) if p.get("point") else {}
+            shared = self.point(p["point"]) if p.get("point") and not better else {}
             return {**{k: p[k] for k in ("id", "form", "examples")}, **shared, **better}
 
         def question(q):
@@ -131,7 +137,7 @@ class Join:
             "unit": name, "topic": d.get("topic"), "can_do": t.get("can_do") or None,
             "state": lowest([d["state"], t.get("state", "draft"), self.points.get("state", "draft"),
                              *([extra["state"]] if extra else [])]),
-            "words": [{**{k: v for k, v in w.items() if k not in ("means", "state")}, "meaning": meaning(w)}
+            "words": [{**{k: v for k, v in w.items() if k not in ("means", "state")}, "meanings": meanings(w)}
                       for w in d["words"]],
             "patterns": [pattern(p) for p in d["patterns"]],
             "sentences": [sentence(s) for s in d["sentences"]],
@@ -153,4 +159,5 @@ def join(courses, code, units=None):
 
 def pairs(courses):
     """All pairs that the data makes: each language with units, for each language that has texts."""
-    return [f"{t}-from-{s}" for t, part in courses.languages.items() if part["units"] for s in courses.sources() if s != t]
+    targets = [code for code, part in courses.languages.items() if part["units"]]
+    return [f"{t}-from-{s}" for t in targets for s in courses.sources() if s != t]

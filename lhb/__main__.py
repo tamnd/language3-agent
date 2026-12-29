@@ -73,7 +73,8 @@ def run_join(args):
             if args.out:
                 args.out.mkdir(parents=True, exist_ok=True)
                 (args.out / f"{code}.json").write_text(text + "\n", encoding="utf-8")
-                print(f"{code}: {len(course['units'])} units, {len(course['missing'])} texts missing, state {course['state']}")
+                print(f"{code}: {len(course['units'])} units, {len(course['missing'])} texts missing, "
+                      f"state {course['state']}")
             else:
                 print(text)
     except JoinError as e:

@@ -87,7 +87,8 @@ title: "{language}"
 about: "?"
 names: {}
 """, log)
-    names = {c: p["files"]["language"].data["name"]["en"] for c, p in courses.languages.items() if "language" in p["files"]}
+    found = {c: p["files"]["language"].data for c, p in courses.languages.items() if "language" in p["files"]}
+    names = {c: d["name"]["en"] for c, d in found.items()}
     fill(root, f"{folder}/course.yaml", {"names": names}, log)
     if courses.points:
         grammar = courses.points.data["grammar"]
@@ -108,7 +109,8 @@ notes: {}
         task = d.get("task")
         head = f'can_do: ""  # {d["can_do"]}\n' if d.get("can_do") else ""
         if task:
-            head += f'task:\n  card: ""  # {task["card"]}\n  goals:\n' + "".join(f'    - ""  # {g}\n' for g in task["goals"])
+            head += f'task:\n  card: ""  # {task["card"]}\n  goals:\n'
+            head += "".join(f'    - ""  # {g}\n' for g in task["goals"])
             head += f'  partner: ""  # {task["partner"]}\n' if task.get("partner") else ""
         write(root, f"{folder}/topics/{name}.yaml", f"{HEAD}schema: 1\ntopic: {name}\nstate: draft\n{head}", log)
         fill(root, f"{folder}/topics/{name}.yaml", {g: d.get(g, {}) for g in ("ideas", "messages", "situations")}, log)

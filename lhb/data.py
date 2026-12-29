@@ -3,6 +3,7 @@
 import csv
 import json
 import pathlib
+import re
 
 import yaml
 
@@ -11,7 +12,12 @@ BUNDLED = pathlib.Path(__file__).parent / "schema"
 
 
 class _Unique(Loader):
-    """A loader that refuses the same key two times."""
+    """A loader that refuses the same key two times. Only `true` and `false` are not text: `no` is a word and a code."""
+
+    yaml_implicit_resolvers = {
+        first: [x for x in rules if x[0] != "tag:yaml.org,2002:bool"]
+        for first, rules in Loader.yaml_implicit_resolvers.items()
+    }
 
 
 def _mapping(loader, node, deep=False):
@@ -24,6 +30,7 @@ def _mapping(loader, node, deep=False):
     return Loader.construct_mapping(loader, node, deep)
 
 
+_Unique.add_implicit_resolver("tag:yaml.org,2002:bool", re.compile("^(true|false)$"), list("tf"))
 _Unique.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _mapping)
 
 
@@ -96,7 +103,8 @@ class Courses:
         part = self._files(folder, ("language", "sounds", "plan"), "unit")
         texts = {k: folder / f"texts/{k}.yaml" for k in ("course", "points")}
         part["texts"] = {k: File(self.root, p, f"texts-{k}") for k, p in texts.items() if p.exists()}
-        part["topics"] = {p.stem: File(self.root, p, "texts-topic") for p in sorted((folder / "texts/topics").glob("*.yaml"))}
+        topics = sorted((folder / "texts/topics").glob("*.yaml"))
+        part["topics"] = {p.stem: File(self.root, p, "texts-topic") for p in topics}
         return part
 
     def _pair(self, folder):
@@ -113,7 +121,6 @@ class Courses:
     def all_files(self):
         yield from (f for f in (self.points, self.shared) if f)
         yield from self.topics.values()
-        for group in (self.languages, self.pairs):
-            for part in group.values():
-                for files in part.values():
-                    yield from files.values()
+        for part in (*self.languages.values(), *self.pairs.values()):
+            for group in ("files", "units", "texts", "topics"):
+                yield from part.get(group, {}).values()
