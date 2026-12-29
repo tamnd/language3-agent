@@ -11,7 +11,7 @@ import pytest
 from lhb import book, epub, pdf
 from lhb.__main__ import main
 from lhb.book import BookError, el
-from lhb.data import Courses
+from lhb.data import Courses, load
 
 LANGUAGE = {"schema": 1, "iso639_3": "und", "script": "Latn", "direction": "ltr", "spaces": "words", "fold": "NFC",
             "letters": {"chars": "abcdefghijklmnopqrstuvwxyz'"}, "case": "ignore", "typo_from": 0,
@@ -191,6 +191,20 @@ def test_a_mistake_in_a_chapter_has_a_message(text, chapter, message):
     (text / "03-bad.md").write_text(chapter)
     with pytest.raises(BookError, match=message):
         book.make(Courses(text), None, text)
+
+
+def test_the_licence_of_the_language_is_on_the_first_page(root):
+    file = root / "languages/qaa/language.yaml"
+    file.write_text(json.dumps(load(file) | {"licence": "CC-BY-SA-4.0"}))
+    assert "has the licence CC-BY-SA-4.0." in book.make(Courses(root), "qaa-from-en").licence
+
+
+@pytest.mark.parametrize("main,all", [("", "x: y"), ("Free.", "Free. x: y"), ("自由。", "自由。x: y")])
+def test_the_two_sentences_about_the_licence_stand_well(main, all):
+    course = {"name": "x", "licence": "y"}
+    assert book.licence_of(course, {"licence_language": "{language}: {licence}"}, main) == all
+    assert book.licence_of({"name": "x"}, {}, main) == main
+
 
 
 @pytest.mark.parametrize("info, message", [

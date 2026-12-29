@@ -157,3 +157,15 @@ def test_command(copy, capsys):
     (copy / LANGUAGE).unlink()
     assert main(["--root", str(copy), "check", "--quiet"]) == 1
     assert "run `lhb new language vi`" in capsys.readouterr().out
+
+
+def test_a_language_can_have_its_own_licence(copy):
+    file, unit = copy / LANGUAGE, copy / UNIT
+    file.write_text(file.read_text() + "licence: CC-BY-SA-4.0\n")
+    assert any("needs the file languages/vi/LICENSE" in e for e in errors(copy))
+    (copy / "languages/vi/LICENSE").write_text("Our own text has the licence CC BY-SA 4.0.\n")
+    more = "text: trà, kind: noun, source: 'x:1', credit: A person, licence: CC-BY-SA-"
+    unit.write_text(unit.read_text().replace("text: trà, kind: noun", more + "4.0"))
+    assert errors(copy) == []
+    unit.write_text(unit.read_text().replace("BY-SA-4.0", "BY-SA-3.0"))
+    assert any("share-alike" in e for e in errors(copy))

@@ -35,5 +35,6 @@
   "not": "Not",
   "say": "Say",
   "licence": "",
+  "licence_language": "Our own text in {language} has the licence {licence}.",
   "no_licence": "The licence of the course is not chosen yet, so all rights are reserved for now."
 }

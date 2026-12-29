@@ -103,6 +103,8 @@ class Check:
             return
         if file.data["code"] != code:
             self.add(file, "", f"the code is {file.data['code']} and the folder is {code}")
+        if "licence" in file.data and not (self.c.root / "languages" / code / "LICENSE").exists():
+            self.add(file, "licence", f"a language with its own licence needs the file languages/{code}/LICENSE")
         rules = part["rules"] = Rules(file.data)
         self.words[code], self.sentences[code] = {}, {}
         ids = self.records[code] = {}
@@ -177,7 +179,9 @@ class Check:
             return
         if not record.get("credit"):
             self.add(file, record["id"], "a text from another source needs the field `credit`")
-        if not OPEN.match(record.get("licence", "")):
+        language = self.c.languages[file.where.split("/")[1]]["files"]["language"]
+        own = language.data.get("licence") if language else None
+        if record.get("licence", "") != own and not OPEN.match(record.get("licence", "")):
             self.add(file, record["id"], f"the licence `{record.get('licence', '')}` cannot go into this repository. "
                                          "Text under a share-alike licence belongs to language3-data")
 

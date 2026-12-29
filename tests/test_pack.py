@@ -119,6 +119,17 @@ def test_the_licence_comes_from_the_file(made, root):
     assert index(made(PAIR, "--preview"))["files"][0]["licence"] == "CC-BY-4.0"
 
 
+def test_the_licence_of_the_language_is_in_the_course_and_in_the_notice(made, root):
+    (root / "LICENSE").write_text("Nobody has chosen a licence.\n", encoding="utf-8")
+    (root / "languages/vi/LICENSE").write_text("Own text: CC BY-SA 4.0.\n", encoding="utf-8")
+    edit(root / LANGUAGE, ("fold: NFC", "fold: NFC\nlicence: CC-BY-SA-4.0"))
+    files = made(PAIR, "--preview")
+    # Only the text in this language has the licence, so the pack itself still has none.
+    assert index(files)["files"][0]["licence"] is None
+    assert course(files)["course"]["licence"] == "CC-BY-SA-4.0"
+    assert course(files)["notice"] == "Nobody has chosen a licence.\n\nOwn text: CC BY-SA 4.0.\n"
+
+
 def test_a_text_with_another_licence_stops_the_pack(made, root, capsys):
     more = "source: 'tatoeba:1', licence: CC-BY-2.0, credit: A person"
     edit(root / UNIT, ("{id: vi-a1-u03-s01, ", f"{{id: vi-a1-u03-s01, {more}, "))
