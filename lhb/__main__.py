@@ -91,8 +91,11 @@ def run_join(args):
 def run_pack(args):
     courses = Courses(args.root)
     try:
-        if args.audio and not args.audio.is_dir():
-            raise PackError(f"the folder {args.audio} does not exist")
+        for folder in (args.audio, args.strokes):
+            if folder and not folder.is_dir():
+                raise PackError(f"the folder {folder} does not exist")
+        if args.strokes and not any(args.strokes.glob("*/source.json")):
+            raise PackError(f"the folder {args.strokes} has no strokes: give the folder `strokes` of language3-data")
         found, codes = {}, args.codes or pairs(courses)
         if not codes:
             raise PackError("there is no pair here yet")
@@ -101,13 +104,15 @@ def run_pack(args):
         if errors:
             raise PackError(f"the data has {len(errors)} errors: run `lhb check` first")
         for code in codes:
-            found[code] = pack(courses, code, args.audio, args.preview)
+            found[code] = pack(courses, code, args.audio, args.preview, args.strokes)
         args.out.mkdir(parents=True, exist_ok=True)
         for code, (files, units) in found.items():
             for name, data in files.items():
                 (args.out / name).write_bytes(data)
             sounds = sum(name.endswith(".zip") for name in files)
-            print(f"{code}: {len(units)} units, {sounds} of them with audio, {sum(map(len, files.values()))} bytes")
+            more = ", with strokes" if any("-strokes." in name for name in files) else ""
+            print(f"{code}: {len(units)} units, {sounds} of them with audio{more}, "
+                  f"{sum(map(len, files.values()))} bytes")
     except (PackError, JoinError, GrammarError, OSError) as e:
         print(f"lhb: {e}", file=sys.stderr)
         return 2
@@ -264,11 +269,13 @@ def parser():
     j.add_argument("--out", type=pathlib.Path, help="write one JSON file for each pair into this folder")
     j.add_argument("--complete", action="store_true", help="end with an error when a text is missing")
     j.set_defaults(run=run_join)
-    k = sub.add_parser("pack", help="make the files that the app downloads: the course, the audio and an index")
+    k = sub.add_parser("pack", help="make the files that the app downloads: course, audio, strokes and index")
     k.add_argument("codes", nargs="*", help="the pairs, as `ko-from-en`. No pair means all pairs")
     k.add_argument("--out", type=pathlib.Path, required=True, metavar="FOLDER", help="write the files into this folder")
     k.add_argument("--audio", type=pathlib.Path, metavar="FOLDER",
                    help="the clips, with one folder for each language and unit, as `ko/a1-u01`")
+    k.add_argument("--strokes", type=pathlib.Path, metavar="FOLDER",
+                   help="the folder `strokes` of language3-data. Only the languages in it get a file with strokes")
     k.add_argument("--preview", action="store_true",
                    help="also take the units that no reader has read. The files say that they are a preview")
     k.set_defaults(run=run_pack)
