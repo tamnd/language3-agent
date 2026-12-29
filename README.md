@@ -33,6 +33,7 @@ Go to a copy of [language3-courses](https://github.com/tamnd/language3-courses) 
 | `lhb reader ko a1-u01 --out page.html` | Makes a page for a person who speaks the language. The person reads each line of the unit and says if it is natural |
 | `lhb reader ko a1-u01 --from en --out page.html` | Makes the same page for the texts that learners read in their language |
 | `lhb reader --take answers.json` | Shows what the reader wants to change, with the file and the line |
+| `lhb pack ko-from-en --out packs` | Makes the files that the app downloads: the course, the audio of each unit, and an index with the size, the SHA-256 and the licence of each file |
 | `lhb status ko` | Shows what is there, what is missing, how much a unit shares with other languages, and the next step |
 
 You can run a `new` command again at any time. It adds only what is missing and does not change your text. For example, add ten ideas to a topic and run `lhb new texts ko` again. The file then gets ten empty lines, and each line has a comment that says what to write.
@@ -40,6 +41,8 @@ You can run a `new` command again at any time. It adds only what is missing and 
 A pair, as Korean for English speakers, needs no file. The words of a language point to shared ideas, and each language of learners has one text for each idea. `lhb join` puts the two together. So 200 languages need 200 sets of texts and not 39,800.
 
 The page of `lhb reader` is one HTML file. It works on a phone, needs no network and no account, and sends nothing. The reader saves a file with the answers and sends it to you. `lhb reader --take` does not change the course. When the reader agrees with all lines, add `--sign` to write their name and the state `read` into the unit. The words of the page itself are in `lhb/page/ui`, with one small file for each language.
+
+`lhb pack` takes only units that a person has read. With `--preview` it takes all units, and each file says that it is a preview. One pack has one licence, and the command stops when a text has another one. The licence of the course is the line `SPDX-License-Identifier:` in the file `LICENSE` of the courses. When this line is not there, the pack names no licence and carries the text of `LICENSE`. The name of a pack has the hash of the file, and the same data always gives the same bytes. With `--audio FOLDER`, each folder such as `ko/a1-u01` has the clips and the file `records.yaml` with one record for each clip. [lhb/record.json](lhb/record.json) describes a record.
 
 The program has no rule for one language by name. It reads the rules from `language.yaml`, so a new language needs no change of the program. The tests make a language that does not exist to prove this.
 
