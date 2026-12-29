@@ -1,1 +1,0 @@
-- Added: The command `lhb book` makes the course of a pair, chapters in Markdown, or both, as one EPUB and one PDF.

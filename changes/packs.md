@@ -1,1 +1,0 @@
-- Added: `lhb pack` makes the files for offline use. One pack has the course of a pair or the audio of one unit, and an index has the size, the SHA-256 and the licence of each file.
