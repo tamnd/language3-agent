@@ -325,7 +325,8 @@ def make(courses, code=None, folder=None, labels=None, edition="", date=""):
         if name not in info:
             raise BookError(f"{folder / 'book.yaml'} has no `{name}`")
     book = Book(info["name"], info["title"], info["language"], scripts, words, lowest(states), own_title,
-                info.get("about", ""), info.get("licence", ""), edition, date, missing, [c for c in text if c])
+                info.get("about", ""), info.get("licence", words["licence"]), edition, date, missing,
+                [c for c in text if c])
     if not book.chapters:
         raise BookError(f"the book {book.name} has no chapters")
     return book

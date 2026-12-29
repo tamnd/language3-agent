@@ -185,6 +185,8 @@ def test_labels_are_in_the_language_of_the_learner(root, tmp_path):
     (tmp_path / "labels.yaml").write_text('{key: Schlüssel, colon: " : "}')
     made = book.make(Courses(root), "qaa-from-en", labels=tmp_path / "labels.yaml")
     assert made.chapters[-1].children[0].children == ["Schlüssel"]
+    (tmp_path / "labels.yaml").write_text("{licence: Free for all}")
+    assert book.make(Courses(root), "qaa-from-en", labels=tmp_path / "labels.yaml").licence == "Free for all"
     (tmp_path / "labels.yaml").write_text("{keys: x}")
     with pytest.raises(BookError, match="keys"):
         book.make(Courses(root), "qaa-from-en", labels=tmp_path / "labels.yaml")
