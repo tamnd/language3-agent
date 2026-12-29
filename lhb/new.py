@@ -205,7 +205,7 @@ def status(root, only=()):
         for name, p in pairs.items():
             empty[name] = sum(count_empty(f.data) for f in p["units"].values() if f.data)
             out.append(f"  {name}: {len(p['units'])} units, {empty[name]} texts to write")
-        out.append(f"  Next: {next_step(code, open_fields, sounds, planned, pairs, units, empty)}")
+        out.append(f"  Next: {next_step(code, info, open_fields, sounds, planned, pairs, units, empty)}")
     return out
 
 
@@ -215,7 +215,7 @@ def count_empty(d):
     return sum(t == "" for t in texts)
 
 
-def next_step(code, open_fields, sounds, planned, pairs, units, empty):
+def next_step(code, info, open_fields, sounds, planned, pairs, units, empty):
     folder = f"languages/{code}"
     if open_fields:
         return f"write {', '.join(f'`{f}`' for f in open_fields)} in {folder}/language.yaml in the place of `?`"
@@ -238,6 +238,7 @@ def next_step(code, open_fields, sounds, planned, pairs, units, empty):
         return f"run `lhb check {code}`, correct the errors, and change the state of {drafts[0]} to `checked`"
     waiting = [n for n, u in units.items() if u["state"] == "checked"]
     if waiting:
-        return f"ask a native reader to read {waiting[0]}"
+        reader = "an expert" if info.get("read_by") == "expert" else "a native reader"
+        return f"ask {reader} to read {waiting[0]}"
     rest = [u["id"] for u in planned if u["id"] not in units]
     return f"run `lhb new unit {code} {rest[0]}`" if rest else "all planned units are written"

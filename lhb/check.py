@@ -120,6 +120,8 @@ class Check:
                 self.words[code][word["id"]] = (taught, word)
                 self.letters(f, word["id"], rules, [word["text"], *word.get("forms", ())])
                 self.word_readings(f, file.data, word)
+                if file.data.get("evidence_needed") and not word.get("evidence"):
+                    self.add(f, word["id"], "the word has no `evidence`: name a dictionary or a text that has it")
             for sentence in f.data["sentences"]:
                 self.identity(ids, code, f, sentence["id"])
                 self.source(f, sentence)
@@ -367,8 +369,13 @@ class Check:
                 self.add(f, q["id"], f"the answers do not accept the model sentence `{model}`")
 
     def prose(self, file, source, record, text):
-        """Find a text that is in the wrong language, by the frequent words of each language."""
-        words = QUOTED.sub(" ", text).lower().replace(",", " ").replace(".", " ").split()
+        """Find a text that is in the wrong language, by its letters and by the frequent words of each language."""
+        text = QUOTED.sub(" ", text)
+        letters = sum(c.isalpha() for c in text)
+        strange = self.c.languages[source]["rules"].strange(text)
+        if letters >= 5 and len(strange) > letters / 3:
+            return self.add(file, record, f"the learner reads `{source}`, and this text has other letters: {text[:60]}")
+        words = text.lower().replace(",", " ").replace(".", " ").split()
         if len(words) < 5:
             return
         counts = {code: sum(w in part["files"]["language"].data.get("common", ()) for w in words)

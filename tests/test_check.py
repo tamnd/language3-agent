@@ -57,6 +57,8 @@ def test_the_small_course_has_no_errors(copy):
     (PAIR, "state: checked", "state: read\nreaders: [A 2027-01-01]", "is only `checked`"),
     (PAIR, "gloss: [give, younger person, tea]", "gloss: [give, tea]", "the gloss has 2 parts for 3 words"),
     (PAIR, 'meaning: "Tea, please."', "meaning: Cho em trà", "is the text of the target language"),
+    (PAIR, "This says that you give the tea.", "这句话的意思是你给茶。", "this text has other letters"),
+    (LANGUAGE, "fold: NFC", "evidence_needed: true\nfold: NFC", "the word has no `evidence`"),
     (PAIR, "This says that you give the tea.", "Bạn không cho người này một trà", "the text looks like `vi`"),
     (PAIR, "[ạ]", "[ạ", "`[` has no partner"),
     (PAIR, "{I-polite-vi}", "{I-polite}", "no shared set `I-polite`"),
