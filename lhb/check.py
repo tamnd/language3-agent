@@ -109,10 +109,15 @@ class Check:
         plan = part["files"]["plan"] if self.good(part, "plan") else None
         sounds = part["files"]["sounds"] if self.good(part, "sounds") else None
         for point, value in file.data.get("grammar", {}).items():
-            if self.known(file, point, "titles", point) and value not in self.values[point]:
+            if not self.known(file, point, "titles", point) or value == "?":
+                continue
+            if value not in self.values[point]:
                 self.add(file, point, f"core/points.yaml has no value `{value}` for `{point}`")
-            elif point in self.values:
+            else:
                 self.need("grammar", f"{point}.{value}", code)
+        if "?" in file.data.get("grammar", {}).values():
+            self.add(file, "grammar", "some points have `?` and no value",
+                     "note" if file.data["state"] == "draft" else "error")
         for sound in file.data.get("has_sounds", ()):
             if sound not in self.core_ids["sounds"] and not self.core_broken:
                 self.add(file, sound, f"core/ has no `{sound}` in `sounds`: {self.near('sounds', sound)}")
@@ -349,7 +354,7 @@ class Check:
             elif point not in self.values:
                 if not self.core_broken:
                     self.add(f, p["id"], f"core/points.yaml has no point `{point}`: {self.near('titles', point)}")
-            elif point not in language.get("grammar", {}):
+            elif language.get("grammar", {}).get(point, "?") == "?":
                 self.add(f, p["id"], f"`grammar` in language.yaml has no value for `{point}`")
         if level == "error" and not d.get("questions"):
             self.add(f, "", f"the state is `{d['state']}`, and the unit has no questions")

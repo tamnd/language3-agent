@@ -56,8 +56,16 @@ fold: {v['fold']}
 case: {v['case']}
 typo_from: {v['typo_from']}
 varieties: {{main: "?"}}
+# How the language does each point of core/points.yaml. Choose one of the values in the comment.
+grammar: {{}}
+# The sounds from core/points.yaml that people already know when they speak this language.
+has_sounds: []
 state: draft
 """, log)
+    points = Courses(root).points
+    if points:
+        fill(root, f"{folder}/language.yaml", {"grammar": {
+            p: f"{d['about']} {', '.join(d['values'])}" for p, d in points.data["grammar"].items()}}, log, "?")
     write(root, f"{folder}/sounds.yaml", """\
 # The differences that a learner must hear. Add one entry for each of them.
 schema: 1
@@ -165,17 +173,18 @@ questions: []
 HEAD = "# Write each text in the language of the learner. The comment tells you what the text says.\n"
 
 
-def fill(root, path, groups, log):
+def fill(root, path, groups, log, empty=""):
     """Add one empty text for each id that a file does not have yet."""
     file = root / path
     text, have, added = file.read_text(encoding="utf-8"), load(file), 0
     for group, wanted in groups.items():
-        extra = [f'  {k}: ""  # {" ".join(v.split())}\n' for k, v in wanted.items() if k not in (have.get(group) or {})]
+        extra = [f'  {k}: "{empty}"  # {" ".join(v.split())}\n' for k, v in wanted.items()
+                 if k not in (have.get(group) or {})]
         text = insert(text, group, extra)
         added += len(extra)
     if added:
         file.write_text(text, encoding="utf-8")
-        log.append(f"added    {path}: {added} texts to write")
+        log.append(f"added    {path}: {added} {'values to choose' if empty else 'texts to write'}")
 
 
 def insert(text, group, extra):
@@ -225,6 +234,13 @@ def status(root, only=()):
         for name, u in units.items():
             out.append(f"  {name}: {u['state']}, {len(u['words'])} words, {len(u['sentences'])} sentences, "
                        f"{len(u.get('questions', ()))} questions")
+            others = [d for c, p in courses.languages.items() if c != code for d in p["units"].values() if d.data]
+            if others and u["sentences"]:
+                parts = []
+                for group, own in used(u).items():
+                    all_others = set().union(*(used(d.data)[group] for d in others))
+                    parts.append(f"{len(own & all_others)} of {len(own)} {group}")
+                out.append(f"    shared with other languages: {', '.join(parts)}")
         sources = [s for s in courses.sources() if s != code]
         ready = []
         for source in sources if units and not errors else ():
@@ -237,6 +253,12 @@ def status(root, only=()):
             out.append(f"  texts for its own speakers: {sum(count_empty(d) for d in files)} are empty")
         out.append(f"  Next: {next_step(code, info, open_fields, sounds, planned, units, ready)}")
     return out
+
+
+def used(unit):
+    """The ids of the core that a unit points to."""
+    return {"messages": {s["says"] for s in unit["sentences"] if s.get("says")},
+            "ideas": {i for w in unit["words"] for i in w.get("means", ())}}
 
 
 def count_empty(d):

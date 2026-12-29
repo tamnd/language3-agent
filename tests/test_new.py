@@ -4,6 +4,8 @@ import pytest
 
 from lhb import new
 from lhb.__main__ import main
+from lhb.check import check
+from lhb.data import Courses
 
 
 def edit(path, *changes):
@@ -69,3 +71,26 @@ def test_status_gives_the_next_step(root, capsys):
     assert next_step().startswith("write the words, the patterns, the sentences and the questions")
     edit(folder / "units/a1-u01.yaml", ("state: draft", "state: open"))
     assert next_step() == "run `lhb check xx` and correct the errors"
+
+
+def test_a_new_language_lists_the_points_of_grammar(root, capsys):
+    core = root / "core/points.yaml"
+    new.topic(root, "greet")
+    points = "\n  {}: {{about: The place of a verb., values: {{first: It is first., last: It is last.}}}}"
+    edit(core, ("grammar: {}", "grammar:" + points.format("verb-place")))
+    assert new.language(root, "xx", "X", "Testish", "qaa")[1] == (
+        "added    languages/xx/language.yaml: 1 values to choose")
+    file = root / "languages/xx/language.yaml"
+    assert '  verb-place: "?"  # The place of a verb. first, last\n' in file.read_text(encoding="utf-8")
+    [note] = [p for p in check(Courses(root)) if p.where == "languages/xx/language.yaml"]
+    assert (note.level, note.text) == ("note", "some points have `?` and no value")
+    edit(file, ('verb-place: "?"', "verb-place: last"), ('main: "?"', "main: Test Town"))
+    # A later point of the core comes into the file with the same command, and the chosen value stays.
+    edit(core, ("grammar:", "grammar:" + points.format("noun-place")))
+    new.language(root, "xx")
+    text = file.read_text(encoding="utf-8")
+    assert "verb-place: last" in text and 'noun-place: "?"' in text
+    assert main(["--root", str(root), "status", "xx"]) == 0
+    assert "Next: write `grammar` in languages/xx/language.yaml" in capsys.readouterr().out
+    edit(file, ("state: draft", "state: checked"))
+    assert "error" in {p.level for p in check(Courses(root)) if p.where == "languages/xx/language.yaml"}

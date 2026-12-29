@@ -21,6 +21,11 @@ def lowest(states):
     return min(states, key=STATES.index, default="draft")
 
 
+def values(part):
+    """The points of grammar of a language that have a value. A new file has `?` for the others."""
+    return {p: v for p, v in part["files"]["language"].data.get("grammar", {}).items() if v != "?"}
+
+
 class Join:
     def __init__(self, courses, code):
         target, _, source = code.partition("-from-")
@@ -82,11 +87,11 @@ class Join:
 
     def differences(self):
         """Each point of grammar in which the two languages differ."""
-        goal, mine = (p["files"]["language"].data.get("grammar", {}) for p in (self.goal, self.learner))
+        goal, mine = values(self.goal), values(self.learner)
         return [self.point(p) for p in goal if p in mine and goal[p] != mine[p]]
 
     def point(self, point):
-        goal, mine = (p["files"]["language"].data.get("grammar", {}).get(point) for p in (self.goal, self.learner))
+        goal, mine = values(self.goal).get(point), values(self.learner).get(point)
         out = {"point": point, "title": self.text("titles", point), "text": self.text("grammar", f"{point}.{goal}")}
         if mine and mine != goal:
             out["yours"] = self.text("grammar", f"{point}.{mine}")
