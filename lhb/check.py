@@ -1,5 +1,6 @@
 """Find mistakes in the course files that a program can find."""
 
+import difflib
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -14,6 +15,8 @@ OPEN = re.compile(r"^(CC0-1\.0|CC-BY-[234]\.0|KOGL-1|PDDL-1\.0|public-domain)$")
 NEW_WORDS = {"a1": 35, "a2": 35, "b1": 50, "b2": 80, "c1": 80, "c2": 80}
 SENTENCE = {"a1": 12, "a2": 18}
 NEW_PATTERNS, STORY_WORDS = 4, 5
+GROUPS = ("ideas", "messages", "situations")
+POINTS = ("titles", "grammar", "sounds", "notes")
 QUOTED = re.compile(r"`[^`]*`|\"[^\"]*\"")
 
 
@@ -36,6 +39,9 @@ class Check:
         self.problems = []
         self.words, self.sentences, self.records = {}, {}, {}      # by language
         self.broken = set()                                        # files that do not pass the schema
+        self.core_ids = {group: {} for group in (*GROUPS, *POINTS)}     # id: topic
+        self.needed = {group: set() for group in self.core_ids}         # ids that a language uses
+        self.values, self.accepted, self.topics_used = {}, {}, set()
 
     def add(self, file, record, text, level="error"):
         self.problems.append(Problem(file.where, file.line(record), record, text, level))
@@ -44,13 +50,16 @@ class Check:
         """Check all files. With `only`, return the problems of these languages and pairs."""
         for file in self.c.all_files():
             self.form(file)
+        self.core()
         for code, part in self.c.languages.items():
             self.language(code, part)
+        for code in self.c.sources():
+            self.texts(code, self.c.languages[code])
         for code, part in self.c.pairs.items():
             self.pair(code, part)
         if only:
             folders = tuple(f"{group}/{name}/" for name in only for group in ("languages", "pairs"))
-            return [p for p in self.problems if p.where.startswith(folders) or p.where.startswith("shared/")]
+            return [p for p in self.problems if p.where.startswith(folders) or p.where.startswith(("shared/", "core/"))]
         return self.problems
 
     # Form: one file alone
@@ -99,8 +108,18 @@ class Check:
         units = {u: f for u, f in part["units"].items() if f.where not in self.broken}
         plan = part["files"]["plan"] if self.good(part, "plan") else None
         sounds = part["files"]["sounds"] if self.good(part, "sounds") else None
+        for point, value in file.data.get("grammar", {}).items():
+            if self.known(file, point, "titles", point) and value not in self.values[point]:
+                self.add(file, point, f"core/points.yaml has no value `{value}` for `{point}`")
+            elif point in self.values:
+                self.needed["grammar"].add(f"{point}.{value}")
+        for sound in file.data.get("has_sounds", ()):
+            if sound not in self.core_ids["sounds"]:
+                self.add(file, sound, f"core/ has no `{sound}` in `sounds`: {self.near('sounds', sound)}")
         if sounds:
             for contrast in sounds.data["contrasts"]:
+                if contrast.get("point"):
+                    self.known(sounds, contrast["id"], "sounds", contrast["point"])
                 self.identity(ids, code, sounds, contrast["id"])
                 for group in contrast["examples"]:
                     self.letters(sounds, contrast["id"], rules, group)
@@ -133,6 +152,8 @@ class Check:
         index = self.index(code, rules)
         for unit, f in units.items():
             self.unit(code, rules, file.data, unit, f, index, people, sounds)
+            self.meanings(code, unit, f, file.data)
+            self.questions(code, rules, unit, f)
 
     def identity(self, ids, code, file, record):
         if record in ids:
@@ -260,99 +281,104 @@ class Check:
             self.add(f, s["id"], f"`{s['who']}` is not one of the people in plan.yaml")
         return found
 
-    # The side of the learner
+    # The core: ideas, messages, situations and points for all languages
 
-    def pair(self, code, part):
-        target, _, source = code.partition("-from-")
-        file = part["files"].get("course")
-        if not file:
-            where = f"pairs/{code}/course.yaml"
-            self.problems.append(Problem(where, 1, "", f"the file is missing: run `lhb new pair {code}`"))
-            return
-        if not self.good(part, "course"):
-            return
-        if file.data["pair"] != code:
-            self.add(file, "", f"the pair is {file.data['pair']} and the folder is {code}")
-        for name in (target, source):
-            if name not in self.words:
-                self.add(file, "", f"languages/{name}/language.yaml is missing or has errors")
-        if target not in self.words or source not in self.words:
-            return
-        self.prose(file, source, "title", file.data["title"])
-        self.prose(file, source, "about", file.data["about"])
-        for sound, text in file.data.get("sounds", {}).items():
-            if sound not in self.records[target]:
-                self.add(file, sound, f"the sound is not in languages/{target}/sounds.yaml")
-            self.prose(file, source, sound, text)
-        units = self.c.languages[target]["units"]
-        for unit, f in part["units"].items():
-            if f.where in self.broken:
+    def core(self):
+        """Collect the ids of the core. An id is there one time in all topics."""
+        for topic, file in self.c.topics.items():
+            if file.where in self.broken:
                 continue
-            if unit not in units:
-                self.add(f, "", f"languages/{target}/units/{unit}.yaml does not exist")
-            elif units[unit].where not in self.broken:
-                self.pair_unit(code, target, source, f, units[unit])
-        for unit in units:
-            if unit not in part["units"] and unit not in file.data.get("skip", ()):
-                self.add(file, "", f"the unit {unit} is missing: run `lhb new unit {target} {unit}`", "note")
+            if file.data["topic"] != topic:
+                self.add(file, "", f"the topic is {file.data['topic']} and the file is {file.path.name}")
+            for group in GROUPS:
+                for record in file.data.get(group, {}):
+                    if record in self.core_ids[group]:
+                        self.add(file, record, f"{group}: the id is also in the topic {self.core_ids[group][record]}")
+                    self.core_ids[group][record] = topic
+        file = self.c.points
+        if file and file.where not in self.broken:
+            for point, d in file.data["grammar"].items():
+                self.core_ids["titles"][point] = "points"
+                self.values[point] = set(d["values"])
+                self.core_ids["grammar"].update({f"{point}.{v}": "points" for v in d["values"]})
+            for group in ("sounds", "notes"):
+                self.core_ids[group].update(dict.fromkeys(file.data[group], "points"))
 
-    def pair_unit(self, code, target, source, f, base):
-        d, rules = f.data, self.c.languages[target]["rules"]
-        level = "note" if d["state"] == "draft" else "error"
-        if STATES.index(d["state"]) > STATES.index(base.data["state"]):
-            self.add(f, "", f"the state is `{d['state']}`, and {base.where} is only `{base.data['state']}`")
-        if not d["can_do"]:
-            self.add(f, "", "`can_do` is empty", level)
-        self.prose(f, source, "can_do", d["can_do"])
-        for group in ("words", "patterns", "sentences"):
-            ids = {r["id"] for r in base.data[group]}
-            for record in ids - set(d[group]):
-                self.add(f, record, f"{group}: `{record}` has no meaning here", level)
-            for record, value in d[group].items():
-                if record not in ids:
-                    self.add(f, record, f"the record is not in {base.where}")
-                texts = [value] if isinstance(value, str) else [value.get(k, "x") for k in ("meaning", "title", "text")]
-                if not all(texts):
-                    self.add(f, record, "the text is empty", level)
-                for text in texts:
-                    self.prose(f, source, record, text)
-        for sentence in base.data["sentences"]:
-            mine = d["sentences"].get(sentence["id"], {})
-            if "gloss" in mine and len(mine["gloss"]) != len(sentence["words"]):
-                self.add(f, sentence["id"], f"the gloss has {len(mine['gloss'])} parts for "
-                                            f"{len(sentence['words'])} words")
-            if mine.get("meaning") and rules.bare(mine["meaning"]) == rules.bare(sentence["text"]):
-                self.add(f, sentence["id"], "the meaning is the text of the target language")
-        seen = set()
-        for q in d.get("say_in", ()):
-            if not q["id"].startswith(f"{code}-{d['unit']}-") or q["id"] in seen:
-                self.add(f, q["id"], f"the id is used one time and starts with {code}-{d['unit']}-")
-            seen.add(q["id"])
-            self.prose(f, source, q["id"], q["situation"])
-            for text in q.get("notes", {}).values():
-                self.prose(f, source, q["id"], text)
-            self.question(f, target, rules, q)
-        for text in (d.get("culture"), d.get("task", {}).get("card"), *d.get("task", {}).get("goals", ())):
-            if text:
-                self.prose(f, source, "", text)
-        if d["state"] != "draft" and not d.get("say_in"):
-            self.add(f, "", f"the state is `{d['state']}`, and the unit has no `say_in`")
+    def known(self, file, record, group, name):
+        """True when the core has this id. It also remembers that a language needs a text for it."""
+        if name not in self.core_ids[group]:
+            self.add(file, record, f"core/ has no `{name}` in `{group}`: {self.near(group, name)}")
+            return False
+        self.needed[group].add(name)
+        return True
+
+    def near(self, group, name):
+        close = difflib.get_close_matches(name, self.core_ids[group], 1)
+        return f"is it `{close[0]}`?" if close else "add it to core/ first"
+
+    def meanings(self, code, unit, f, language):
+        """Check that the words, the sentences, the patterns and the questions of a unit point to the core."""
+        d, level = f.data, "note" if f.data["state"] == "draft" else "error"
+        if d.get("topic"):
+            if d["topic"] in self.c.topics:
+                self.topics_used.add(d["topic"])
+            else:
+                self.add(f, "", f"core/topics/{d['topic']}.yaml does not exist: run `lhb new topic {d['topic']}`")
+        else:
+            self.add(f, "", "the unit has no `topic`", level)
+        for w in d["words"]:
+            if not w.get("means") and w["kind"] != "name":
+                self.add(f, w["id"], "the word has no `means`", level)
+            for idea in w.get("means", ()):
+                self.known(f, w["id"], "ideas", idea)
+        for s in d["sentences"]:
+            if s.get("says"):
+                self.known(f, s["id"], "messages", s["says"])
+            else:
+                self.add(f, s["id"], "the sentence has no `says`", level)
+        for p in d["patterns"]:
+            point = p.get("point")
+            if not point:
+                self.add(f, p["id"], "the pattern has no `point`", level)
+            elif point not in self.values:
+                self.add(f, p["id"], f"core/points.yaml has no point `{point}`: {self.near('titles', point)}")
+            elif point not in language.get("grammar", {}):
+                self.add(f, p["id"], f"`grammar` in language.yaml has no value for `{point}`")
+        if level == "error" and not d.get("questions"):
+            self.add(f, "", f"the state is `{d['state']}`, and the unit has no questions")
+
+    # The questions and their answers
+
+    def questions(self, code, rules, unit, f):
+        for q in f.data.get("questions", ()):
+            self.identity(self.records[code], code, f, q["id"])
+            if not q["id"].startswith(f"{code}-{unit}-"):
+                self.add(f, q["id"], f"the id of a question in this file starts with {code}-{unit}-")
+            self.known(f, q["id"], "situations", q["asks"])
+            self.question(f, code, rules, q)
+
+    def answers(self, f, record, rules, lines):
+        """Read a grammar. It returns no lines when the grammar has an error."""
+        try:
+            found = grammar.read(lines, self.c.sets)
+        except grammar.GrammarError as e:
+            self.add(f, record, str(e))
+            return []
+        for line in found:
+            self.letters(f, record, rules, line.answers)
+        return found
 
     def question(self, f, target, rules, q):
-        try:
-            lines = grammar.read(q["answers"], self.c.sets)
-        except grammar.GrammarError as e:
-            return self.add(f, q["id"], str(e))
-        notes, used = q.get("notes", {}), {x.note for x in lines if x.note}
-        for note in used - set(notes):
-            self.add(f, q["id"], f"the note `{note}` does not exist")
-        for note in set(notes) - used:
-            self.add(f, q["id"], f"no answer uses the note `{note}`")
+        lines = self.answers(f, q["id"], rules, q["answers"])
+        if not lines:
+            return
+        for note in sorted({x.note for x in lines if x.note}):
+            self.known(f, q["id"], "notes", note)
         for line in lines:
             if line.kind != "right" and not line.note:
                 self.add(f, q["id"], "a line with `~` or `!` needs a note after `::`")
-            self.letters(f, q["id"], rules, line.answers)
         accepted = {rules.normal(a) for x in lines if x.kind != "mistake" for a in x.answers}
+        self.accepted[q["id"]] = accepted
         for answer in {rules.normal(a) for x in lines if x.kind == "mistake" for a in x.answers} & accepted:
             self.add(f, q["id"], f"`{answer}` is accepted, and it is also a known mistake")
         for answer in q["right"]:
@@ -367,6 +393,110 @@ class Check:
                 self.add(f, q["id"], f"the sentence `{model}` does not exist")
             elif rules.normal(self.sentences[target][model][1]["text"]) not in accepted:
                 self.add(f, q["id"], f"the answers do not accept the model sentence `{model}`")
+
+    # The texts that a learner reads: one time for each language of learners
+
+    def texts(self, code, part):
+        """Check the texts of one language of learners. They work for all languages that a person can learn."""
+        if "language" not in part["files"] or code not in self.words:
+            return
+        have = {group: set() for group in self.core_ids}
+        files = [*part["texts"].values(), *part["topics"].values()]
+        for f in files:
+            if f.where in self.broken:
+                continue
+            d = f.data
+            groups = GROUPS if f.kind == "texts-topic" else POINTS if f.kind == "texts-points" else ()
+            topic = f.path.stem if f.kind == "texts-topic" else "points"
+            for group in groups:
+                for record, text in d.get(group, {}).items():
+                    if self.core_ids[group].get(record) != topic:
+                        self.add(f, record, f"core/ has no `{record}` in `{group}` of {topic}")
+                    if text:
+                        have[group].add(record)
+                    self.text(f, code, record, text)
+            if f.kind == "texts-topic":
+                if d["topic"] != topic or topic not in self.c.topics:
+                    self.add(f, "", f"the topic is {d['topic']}, the file is {f.path.name}, and core/topics/ needs both")
+                if d.get("can_do") or "can_do" in self.c.topics.get(topic, f).data:
+                    self.text(f, code, "can_do", d.get("can_do", ""))
+                task = d.get("task", {})
+                for text in (task.get("card"), *task.get("goals", ()), task.get("partner")):
+                    if text is not None:
+                        self.text(f, code, "task", text)
+            if f.kind == "texts-course":
+                self.text(f, code, "title", d["title"].replace("{language}", ""))
+                self.text(f, code, "about", d["about"].replace("{language}", ""))
+                for name in d["names"]:
+                    if name not in self.c.languages:
+                        self.add(f, name, f"languages/{name} does not exist")
+        missing = sorted(f"{r}" for group, ids in self.needed.items() for r in ids - have[group])
+        if missing:
+            self.problems.append(Problem(f"languages/{code}/texts/", 1, "", f"{len(missing)} texts are missing: "
+                                 f"{', '.join(missing[:5])}{' ...' if len(missing) > 5 else ''}. "
+                                 f"Run `lhb new texts {code}`", "note"))
+
+    def text(self, f, source, record, text):
+        if not text:
+            return self.add(f, record, "the text is empty", "note" if f.data["state"] == "draft" else "error")
+        self.prose(f, source, record, text)
+
+    # The extra texts of one pair
+
+    def pair(self, code, part):
+        target, _, source = code.partition("-from-")
+        for name in (target, source):
+            if name not in self.words:
+                where = f"pairs/{code}"
+                self.problems.append(Problem(where, 1, "", f"languages/{name}/language.yaml is missing or has errors"))
+        if target not in self.words or source not in self.words:
+            return
+        file = part["files"].get("course")
+        if file and file.where not in self.broken:
+            if file.data["pair"] != code:
+                self.add(file, "", f"the pair is {file.data['pair']} and the folder is {code}")
+            for name in ("title", "about"):
+                if name in file.data:
+                    self.prose(file, source, name, file.data[name])
+            for sound, text in file.data.get("sounds", {}).items():
+                if sound not in self.records[target]:
+                    self.add(file, sound, f"the sound is not in languages/{target}/sounds.yaml")
+                self.prose(file, source, sound, text)
+        units = self.c.languages[target]["units"]
+        for unit, f in part["units"].items():
+            if f.where in self.broken:
+                continue
+            if unit not in units:
+                self.add(f, "", f"languages/{target}/units/{unit}.yaml does not exist")
+            elif units[unit].where not in self.broken:
+                self.pair_unit(target, source, f, units[unit])
+
+    def pair_unit(self, target, source, f, base):
+        d, rules = f.data, self.c.languages[target]["rules"]
+        for group in ("words", "patterns", "sentences"):
+            ids = {r["id"]: r for r in base.data[group]}
+            for record, value in d.get(group, {}).items():
+                if record not in ids:
+                    self.add(f, record, f"the record is not in {base.where}")
+                    continue
+                texts = [value] if isinstance(value, str) else [v for v in value.values() if isinstance(v, str)]
+                for text in texts:
+                    self.text(f, source, record, text)
+                if "gloss" in value and len(value["gloss"]) != len(ids[record]["words"]):
+                    self.add(f, record, f"the gloss has {len(value['gloss'])} parts for {len(ids[record]['words'])} words")
+        for question, mistakes in d.get("mistakes", {}).items():
+            if question not in self.accepted:
+                self.add(f, question, f"the question is not in {base.where}")
+                continue
+            for mistake in mistakes:
+                self.prose(f, source, question, mistake["text"])
+                for line in self.answers(f, question, rules, [mistake["answer"]]):
+                    for answer in {rules.normal(a) for a in line.answers} & self.accepted[question]:
+                        self.add(f, question, f"`{answer}` is accepted, and it is also a known mistake")
+        for x in d.get("contrast", ()):
+            self.prose(f, source, x["id"], x["because"])
+        if d.get("culture"):
+            self.prose(f, source, "", d["culture"])
 
     def prose(self, file, source, record, text):
         """Find a text that is in the wrong language, by its letters and by the frequent words of each language."""

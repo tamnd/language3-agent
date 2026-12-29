@@ -62,22 +62,26 @@ class File:
 
 
 class Courses:
-    """All files of a folder, by language and by pair."""
+    """All files of a folder: the core, the languages and the extra texts of pairs."""
 
     def __init__(self, root):
         self.root = pathlib.Path(root)
         folder = self.root / "schema"
         folder = folder if folder.is_dir() else BUNDLED
         self.schemas = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))}
+        self.points = self._one("core/points.yaml", "points")
+        self.topics = {p.stem: File(self.root, p, "topic") for p in sorted((self.root / "core/topics").glob("*.yaml"))}
         self.languages = {p.name: self._language(p) for p in self._folders("languages")}
         self.pairs = {p.name: self._pair(p) for p in self._folders("pairs")}
-        shared = self.root / "shared/answers.yaml"
-        self.shared = File(self.root, shared, "answers") if shared.exists() else None
+        self.shared = self._one("shared/answers.yaml", "answers")
         self.retired = {}
         gone = self.root / "retired.csv"
         if gone.exists():
             with gone.open(encoding="utf-8", newline="") as f:
                 self.retired = {row["id"]: row.get("reason") or "" for row in csv.DictReader(f)}
+
+    def _one(self, path, kind):
+        return File(self.root, self.root / path, kind) if (self.root / path).exists() else None
 
     def _folders(self, name):
         folder = self.root / name
@@ -89,7 +93,11 @@ class Courses:
         return {"files": files, "units": units}
 
     def _language(self, folder):
-        return self._files(folder, ("language", "sounds", "plan"), "unit")
+        part = self._files(folder, ("language", "sounds", "plan"), "unit")
+        texts = {k: folder / f"texts/{k}.yaml" for k in ("course", "points")}
+        part["texts"] = {k: File(self.root, p, f"texts-{k}") for k, p in texts.items() if p.exists()}
+        part["topics"] = {p.stem: File(self.root, p, "texts-topic") for p in sorted((folder / "texts/topics").glob("*.yaml"))}
+        return part
 
     def _pair(self, folder):
         return self._files(folder, ("course",), "pair-unit")
@@ -98,10 +106,14 @@ class Courses:
     def sets(self):
         return self.shared.data["sets"] if self.shared and self.shared.data else {}
 
+    def sources(self):
+        """The languages in which a learner can read: they have the folder `texts`."""
+        return [code for code, part in self.languages.items() if part["texts"] or part["topics"]]
+
     def all_files(self):
+        yield from (f for f in (self.points, self.shared) if f)
+        yield from self.topics.values()
         for group in (self.languages, self.pairs):
             for part in group.values():
-                yield from part["files"].values()
-                yield from part["units"].values()
-        if self.shared:
-            yield self.shared
+                for files in part.values():
+                    yield from files.values()

@@ -1,9 +1,10 @@
-"""Make the files of a new language, a new pair and a new unit. A second run adds only what is missing."""
+"""Make the files of a new language, a new unit, a new topic and new texts. A second run adds only what is missing."""
 
 import json
 import re
 
 from .data import Courses, load
+from .join import join
 from .scripts import first_values
 
 CODE = r"[a-z]{2,3}(?:-[a-z0-9]+)*"
@@ -72,34 +73,68 @@ units:
     return log
 
 
-def pair(root, code):
-    """The folder of a pair, with one file for each unit that the language has."""
-    m = re.fullmatch(f"({CODE}?)-from-({CODE})", code)
-    if not m:
-        raise NewError(f"`{code}` is not a pair, as `ko-from-en`")
-    target, source = m.groups()
-    for name in (target, source):
-        if not (root / f"languages/{name}/language.yaml").exists():
-            raise NewError(f"languages/{name} does not exist: run `lhb new language {name}` first")
-    goal, learner = (load(root / f"languages/{n}/language.yaml") for n in (target, source))
-    name = goal["name"].get(source, goal["name"]["en"])
-    text = {k: v.replace("{language}", name) for k, v in learner.get("course", {}).items()}
-    log = []
-    write(root, f"pairs/{code}/course.yaml", f"""\
-# The texts are for the learner, in the language `{source}`.
+def texts(root, code):
+    """The texts for learners who speak a language: one empty text for each id of the core. They serve all pairs."""
+    if not (root / f"languages/{code}/language.yaml").exists():
+        raise NewError(f"languages/{code} does not exist: run `lhb new language {code}` first")
+    log, folder = [], f"languages/{code}/texts"
+    courses = Courses(root)
+    write(root, f"{folder}/course.yaml", """\
+# The title of each course. `{language}` stands for the name of the language that the learner chooses.
 schema: 1
-pair: {code}
-title: {quoted(text.get('title', name))}
-about: {quoted(text.get('about', '?'))}
 state: draft
+title: "{language}"
+about: "?"
+names: {}
 """, log)
-    for path in sorted((root / f"languages/{target}/units").glob("*.yaml")):
-        pair_unit(root, code, path.stem, log)
+    names = {c: p["files"]["language"].data["name"]["en"] for c, p in courses.languages.items() if "language" in p["files"]}
+    fill(root, f"{folder}/course.yaml", {"names": names}, log)
+    if courses.points:
+        grammar = courses.points.data["grammar"]
+        write(root, f"{folder}/points.yaml", HEAD + """\
+schema: 1
+state: draft
+titles: {}
+grammar: {}
+sounds: {}
+notes: {}
+""", log)
+        fill(root, f"{folder}/points.yaml", {
+            "titles": {p: d["about"] for p, d in grammar.items()},
+            "grammar": {f"{p}.{v}": text for p, d in grammar.items() for v, text in d["values"].items()},
+            "sounds": courses.points.data["sounds"], "notes": courses.points.data["notes"]}, log)
+    for name, file in courses.topics.items():
+        d = file.data
+        task = d.get("task")
+        head = f'can_do: ""  # {d["can_do"]}\n' if d.get("can_do") else ""
+        if task:
+            head += f'task:\n  card: ""  # {task["card"]}\n  goals:\n' + "".join(f'    - ""  # {g}\n' for g in task["goals"])
+            head += f'  partner: ""  # {task["partner"]}\n' if task.get("partner") else ""
+        write(root, f"{folder}/topics/{name}.yaml", f"{HEAD}schema: 1\ntopic: {name}\nstate: draft\n{head}", log)
+        fill(root, f"{folder}/topics/{name}.yaml", {g: d.get(g, {}) for g in ("ideas", "messages", "situations")}, log)
+    return log
+
+
+def topic(root, name):
+    """A topic of the core: what people do and say, for all languages."""
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+        raise NewError(f"`{name}` is not a name of a topic, as `order-food`")
+    log = []
+    write(root, "core/points.yaml", "schema: 1\ngrammar: {}\nsounds: {}\nnotes: {}\n", log)
+    write(root, f"core/topics/{name}.yaml", f"""\
+# These texts are for writers. The learner reads the texts in languages/<code>/texts/topics/{name}.yaml.
+schema: 1
+topic: {name}
+can_do: "?"
+ideas: {{}}
+messages: {{}}
+situations: {{}}
+""", log)
     return log
 
 
 def unit(root, code, name):
-    """One unit of a language, and its file in each pair of the language."""
+    """One unit of a language. All learners use it, so there is no file for a pair."""
     plan = root / f"languages/{code}/plan.yaml"
     if not plan.exists():
         raise NewError(f"languages/{code}/plan.yaml does not exist: run `lhb new language {code}` first")
@@ -108,54 +143,36 @@ def unit(root, code, name):
         raise NewError(f"the unit {name} is not in {plan.relative_to(root)}: add it to the plan first")
     log = []
     patterns = "".join(f"\n#   {p}" for p in entry.get("patterns", ())) or " no patterns yet"
+    topic_line = f"topic: {entry['topic']}\n" if entry.get("topic") else ""
     write(root, f"languages/{code}/units/{name}.yaml", f"""\
 # I can {entry['can_do']}.
 # The patterns in the plan:{patterns}
 schema: 1
 unit: {name}
-state: draft
+{topic_line}state: draft
 words: []
 patterns: []
 sentences: []
 scene: {{lines: []}}
+questions: []
 """, log)
-    for folder in sorted((root / "pairs").glob(f"{code}-from-*")):
-        pair_unit(root, folder.name, name, log)
     return log
 
 
-# The file of a unit in a pair: one empty text for each record of the language
+HEAD = "# Write each text in the language of the learner. The comment tells you what the text says.\n"
 
-def pair_unit(root, code, name, log):
-    target = code.split("-from-")[0]
-    base = load(root / f"languages/{target}/units/{name}.yaml")
-    path = f"pairs/{code}/units/{name}.yaml"
-    write(root, path, f"""\
-# Write the text for each id in the language of the learner. The comment shows the text of the target language.
-schema: 1
-unit: {name}
-state: draft
-can_do: ""
-words: {{}}
-patterns: {{}}
-sentences: {{}}
-""", log)
+
+def fill(root, path, groups, log):
+    """Add one empty text for each id that a file does not have yet."""
     file = root / path
-    text = file.read_text(encoding="utf-8")
-    have = load(file)
-    lines = {
-        "words": {w["id"]: f'  {w["id"]}: ""  # {w["text"]}\n' for w in base["words"]},
-        "patterns": {p["id"]: f'  {p["id"]}: {{title: "", text: ""}}  # {p["form"]}\n' for p in base["patterns"]},
-        "sentences": {s["id"]: f'  {s["id"]}: {{meaning: ""}}  # {s["text"]}\n' for s in base["sentences"]},
-    }
-    added = 0
-    for group, wanted in lines.items():
-        extra = [line for record, line in wanted.items() if record not in (have.get(group) or {})]
+    text, have, added = file.read_text(encoding="utf-8"), load(file), 0
+    for group, wanted in groups.items():
+        extra = [f'  {k}: ""  # {" ".join(v.split())}\n' for k, v in wanted.items() if k not in (have.get(group) or {})]
         text = insert(text, group, extra)
         added += len(extra)
     if added:
         file.write_text(text, encoding="utf-8")
-        log.append(f"added    {path}: {added} records to write")
+        log.append(f"added    {path}: {added} texts to write")
 
 
 def insert(text, group, extra):
@@ -195,27 +212,33 @@ def status(root, only=()):
         open_fields = [k for k, v in info.items() if "?" in (v.values() if isinstance(v, dict) else [v])]
         planned = [u for u in plan if u["can_do"] != "?"]
         sounds = files["sounds"].data["contrasts"]
-        pairs = {n: p for n, p in courses.pairs.items() if n.startswith(f"{code}-from-")}
         units = {u: f.data for u, f in part["units"].items() if f.data}
         out.append(f"{code}: {info['name']['en']}, {len(sounds)} sounds, {len(planned)} of {len(plan)} units planned, "
                    f"{len(units)} units written")
         for name, u in units.items():
-            out.append(f"  {name}: {u['state']}, {len(u['words'])} words, {len(u['sentences'])} sentences")
-        empty = {}
-        for name, p in pairs.items():
-            empty[name] = sum(count_empty(f.data) for f in p["units"].values() if f.data)
-            out.append(f"  {name}: {len(p['units'])} units, {empty[name]} texts to write")
-        out.append(f"  Next: {next_step(code, info, open_fields, sounds, planned, pairs, units, empty)}")
+            out.append(f"  {name}: {u['state']}, {len(u['words'])} words, {len(u['sentences'])} sentences, "
+                       f"{len(u.get('questions', ()))} questions")
+        sources = [s for s in courses.sources() if s != code]
+        ready = []
+        for source in sources if units else ():
+            missing = join(courses, f"{code}-from-{source}")["missing"]
+            ready.append(f"{source} ({len(missing)} texts missing)" if missing else source)
+        if ready:
+            out.append(f"  for learners who speak: {', '.join(ready)}")
+        if code in courses.sources():
+            files = [f.data for f in (*part["texts"].values(), *part["topics"].values()) if f.data]
+            out.append(f"  texts for its own speakers: {sum(count_empty(d) for d in files)} are empty")
+        out.append(f"  Next: {next_step(code, info, open_fields, sounds, planned, units, ready)}")
     return out
 
 
 def count_empty(d):
-    texts = [d["can_do"], *d["words"].values()]
-    texts += [v for group in ("patterns", "sentences") for r in d[group].values() for k, v in r.items() if k != "gloss"]
-    return sum(t == "" for t in texts)
+    if isinstance(d, dict):
+        return sum(map(count_empty, d.values()))
+    return sum(map(count_empty, d)) if isinstance(d, list) else d in ("", "?")
 
 
-def next_step(code, info, open_fields, sounds, planned, pairs, units, empty):
+def next_step(code, info, open_fields, sounds, planned, units, ready):
     folder = f"languages/{code}"
     if open_fields:
         return f"write {', '.join(f'`{f}`' for f in open_fields)} in {folder}/language.yaml in the place of `?`"
@@ -223,16 +246,13 @@ def next_step(code, info, open_fields, sounds, planned, pairs, units, empty):
         return f"add the sounds that need practice to {folder}/sounds.yaml"
     if not planned:
         return f"write what a learner can do after each unit in {folder}/plan.yaml"
-    if not pairs:
-        return f"run `lhb new pair {code}-from-en`, or another pair"
     if not units:
         return f"run `lhb new unit {code} {planned[0]['id']}`"
     for name, u in units.items():
         if not u["sentences"]:
-            return f"write the words, the patterns and the sentences in {folder}/units/{name}.yaml"
-    for name, n in empty.items():
-        if n:
-            return f"write the empty texts in pairs/{name}/units"
+            return f"write the words, the patterns, the sentences and the questions in {folder}/units/{name}.yaml"
+    if not ready:
+        return "run `lhb new texts en`, or use another language that your learners speak"
     drafts = [n for n, u in units.items() if u["state"] == "draft"]
     if drafts:
         return f"run `lhb check {code}`, correct the errors, and change the state of {drafts[0]} to `checked`"
