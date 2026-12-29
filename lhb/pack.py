@@ -1,4 +1,5 @@
-"""Packs for offline use: one file with the course of a pair, one file with the audio of each unit, and an index.
+"""Packs for offline use: one file with the course of a pair, one file with the audio of each unit, one file with the
+strokes of the characters, and an index.
 
 The name of a pack has the hash of its bytes, so a file never changes and an app can keep it. The same input gives the
 same bytes on each computer. For this reason no pack is compressed: a web server compresses JSON on the way.
@@ -145,7 +146,36 @@ def audio_pack(folder, language, unit):
     return out.getvalue(), names[0]
 
 
-def pack(courses, code, audio=None, preview=False):
+def strokes_folder(folder, language):
+    """The folder of language3-data that has the strokes of this language, or None when the language needs none."""
+    found = []
+    for path in sorted(folder.glob("*/source.json")):
+        try:
+            source = json.loads(path.read_text(encoding="utf-8"))
+            if language in source["languages"]:
+                found.append((path.parent, source))
+        except (ValueError, KeyError, TypeError) as e:
+            raise PackError(f"{path}: this is not the record of a source: {type(e).__name__} {e}") from None
+    if len(found) > 1:
+        raise PackError(f"{folder}: {' and '.join(p.name for p, _ in found)} both have strokes for `{language}`, "
+                        "and a language takes them from one source")
+    return found[0] if found else None
+
+
+def strokes_pack(folder, source, language):
+    """The bytes of the strokes, with the credit and the full text of the licence, and the licence."""
+    texts = {}
+    for name in (source["licence_file"], "strokes.jsonl"):
+        data = (folder / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != source["files"].get(name):
+            raise PackError(f"{folder / name}: this is not the file that source.json describes")
+        texts[name] = data.decode()
+    about, *characters = map(json.loads, texts["strokes.jsonl"].splitlines())
+    return encode({"schema": SCHEMA, "language": language, "licence": about["licence"],
+                   "notice": texts[source["licence_file"]], "about": about, "characters": characters}), about["licence"]
+
+
+def pack(courses, code, audio=None, preview=False, strokes=None):
     """All files for one pair as {name: bytes}. The index is the last one. The second value is the list of its units."""
     files, entries = {}, []
 
@@ -163,6 +193,8 @@ def pack(courses, code, audio=None, preview=False):
             folder = audio / language / unit
             if folder.is_dir():
                 add(f"{language}-{unit}", "zip", *audio_pack(folder, language, unit), kind="audio", unit=unit)
+    if strokes and (found := strokes_folder(strokes, language)):
+        add(f"{language}-strokes", "json", *strokes_pack(*found, language), kind="strokes")
     index = {"schema": SCHEMA, "pair": code, "preview": preview, "files": entries}
     files[f"{code}.index.json"] = encode(index, indent=1)
     return files, units

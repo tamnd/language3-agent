@@ -189,3 +189,56 @@ def test_an_error_in_the_data_stops_the_pack(made, root, capsys):
 def test_a_pair_that_does_not_exist(made, capsys):
     assert made("vi-from-xx", "--preview", status=2) == {}
     assert "lhb: languages/xx does not exist" in capsys.readouterr().err
+
+
+@pytest.fixture
+def strokes(tmp_path):
+    """A small folder `strokes` as in language3-data, for one language."""
+    def source(name, *languages, licence="CC-BY-SA-3.0"):
+        folder = tmp_path / "strokes" / name
+        folder.mkdir(parents=True)
+        rows = [{"credit": "By a person", "licence": licence, "box": [0, 0, 9, 9]},
+                {"char": "水", "strokes": [{"d": "M1,1L2,2", "line": [[1, 1], [2, 2]]}]}]
+        texts = {"COPYING": "The whole licence.\n",
+                 "strokes.jsonl": "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)}
+        for file, text in texts.items():
+            (folder / file).write_text(text, encoding="utf-8")
+        record = {"languages": languages, "licence_file": "COPYING",
+                  "files": {k: hashlib.sha256(v.encode()).hexdigest() for k, v in texts.items()}}
+        (folder / "source.json").write_text(json.dumps(record), encoding="utf-8")
+        return folder.parent
+    return source
+
+
+def test_a_language_with_strokes_gets_them(made, strokes):
+    files = made(PAIR, "--preview", "--strokes", str(strokes("one", "ja", "vi")))
+    entry = index(files)["files"][-1]
+    assert (entry["kind"], entry["licence"]) == ("strokes", "CC-BY-SA-3.0")
+    assert re.fullmatch(r"vi-strokes\.[0-9a-f]{16}\.json", entry["name"])
+    found = json.loads(files[entry["name"]])
+    assert list(found) == ["schema", "language", "licence", "notice", "about", "characters"]
+    assert (found["language"], found["notice"]) == ("vi", "The whole licence.\n")
+    assert (found["about"]["credit"], found["characters"][0]["char"]) == ("By a person", "水")
+
+
+def test_a_language_with_no_strokes_gets_no_file(made, strokes):
+    folder = strokes("one", "ja")
+    assert made(PAIR, "--preview", "--strokes", str(folder), out="with") == made(PAIR, "--preview", out="without")
+
+
+def test_two_sources_for_one_language_stop_the_pack(made, strokes, capsys):
+    strokes("one", "vi")
+    assert made(PAIR, "--preview", "--strokes", str(strokes("two", "vi")), status=2) == {}
+    assert "one and two both have strokes for `vi`" in capsys.readouterr().err
+
+
+def test_changed_strokes_stop_the_pack(made, strokes, capsys):
+    folder = strokes("one", "vi")
+    (folder / "one/COPYING").write_text("Another licence.\n", encoding="utf-8")
+    assert made(PAIR, "--preview", "--strokes", str(folder), status=2) == {}
+    assert "this is not the file that source.json describes" in capsys.readouterr().err
+
+
+def test_a_folder_with_no_strokes_stops_the_pack(made, tmp_path, capsys):
+    assert made(PAIR, "--preview", "--strokes", str(tmp_path), status=2) == {}
+    assert "has no strokes" in capsys.readouterr().err
