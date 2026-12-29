@@ -1,2 +1,0 @@
-- Added: The check finds a word with no evidence, when `language.yaml` has `evidence_needed: true`.
-- Added: The check finds an explanation in the wrong script. This also works for languages that write no spaces, as Chinese.
