@@ -1,6 +1,7 @@
 """The command line."""
 
 import argparse
+import datetime
 import json
 import pathlib
 import sys
@@ -144,6 +145,33 @@ def run_reader(args):
     return 0
 
 
+def run_book(args):
+    from . import book, epub, pdf
+    courses = Courses(args.root)
+    errors = [p for p in check(courses) if p.level == "error"] if args.pair else []
+    if errors:
+        print(f"lhb: the data has {len(errors)} errors: run `lhb check` first", file=sys.stderr)
+        return 1
+    try:
+        b = book.make(courses, args.pair, args.text, args.labels, args.edition, args.date)
+        data, cover = pdf.render(b, args.fonts)
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / f"{b.name}.pdf").write_bytes(data)
+        epub.write(b, args.out / f"{b.name}.epub", cover)
+    except (book.BookError, JoinError) as e:
+        print(f"lhb: {e}", file=sys.stderr)
+        return 2
+    except ModuleNotFoundError as e:
+        print(f"lhb: the books need `{e.name}`: install `lhb[book]`", file=sys.stderr)
+        return 2
+    print(f"{b.name}: {len(b.chapters)} chapters, {b.missing} texts missing, state {b.state}, EPUB and PDF in {args.out}")
+    return 0
+
+
+def day(text):
+    return datetime.date.fromisoformat(text).isoformat()
+
+
 def parser():
     ap = argparse.ArgumentParser(prog="lhb", description="The tool of Language 3.0.")
     ap.add_argument("--version", action="version", version=f"lhb {__version__}")
@@ -192,6 +220,15 @@ def parser():
     r.add_argument("--sign", action="store_true",
                    help="with --take: when the reader agrees with all lines, set the state of the unit to `read`")
     r.set_defaults(run=run_reader)
+    b = sub.add_parser("book", help="make a book as EPUB and PDF, for a pair, from chapters in Markdown, or from both")
+    b.add_argument("pair", nargs="?", help="the pair, as `ko-from-en`")
+    b.add_argument("--text", type=pathlib.Path, help="a folder with book.yaml and chapters, as 01-start.md")
+    b.add_argument("--labels", type=pathlib.Path, help="the words of the book itself, in the language of the learner")
+    b.add_argument("--out", type=pathlib.Path, required=True, help="the folder for the two files")
+    b.add_argument("--edition", default="", help="the number of the edition, as `0.1.0`")
+    b.add_argument("--date", default="", type=day, help="the date of the edition, as `2027-01-31`")
+    b.add_argument("--fonts", type=pathlib.Path, help="the folder in which the fonts are kept")
+    b.set_defaults(run=run_book)
     s = sub.add_parser("status", help="show what is there, what is missing and the next step")
     s.add_argument("names", nargs="*", help="only these languages")
     s.set_defaults(run=run_status)

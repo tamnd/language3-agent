@@ -1,0 +1,166 @@
+"""Write a book as PDF with Typst. The same book and the same fonts give the same bytes."""
+
+import hashlib
+import json
+import os
+import pathlib
+import urllib.request
+
+from .book import FONTS, BookError, front, used
+
+PAGE = """#set page(width: 148mm, height: 210mm, margin: (x: 17mm, top: 17mm, bottom: 19mm))
+#set text(size: 10pt)
+#set par(leading: 0.75em, spacing: 1em)
+#set table(stroke: none, inset: (x: 4pt, y: 5pt))
+#show heading: set block(above: 1.5em, below: 0.8em, sticky: true)
+#show heading.where(level: 1): set text(size: 17pt)
+#show heading.where(level: 2): set text(size: 12.5pt)
+#show heading.where(level: 3): set text(size: 10.5pt)
+#show link: set text(fill: rgb("#1a4f8b"))
+#let rb(base, reading) = context {
+  let r = text(size: 0.5em, reading)
+  let w = calc.max(measure(r).width, measure(base).width)
+  box(width: w, { place(top + center, dy: -0.85em, r); align(center, base) })
+}
+#let tall(body) = { set par(leading: 1.25em); block(above: 1.35em, body) }
+"""
+COLOUR = "#1a4f8b"
+
+
+def cache():
+    return pathlib.Path(os.environ.get("XDG_CACHE_HOME") or pathlib.Path.home() / ".cache") / "lhb/fonts"
+
+
+def fonts(scripts, folder=None):
+    """The folder with the fonts of these scripts. A font that is not there is downloaded and compared with its sum."""
+    folder = folder or cache()
+    for script in ["Latn", *scripts]:
+        for name, sha256 in entry(script)["files"].items():
+            path = folder / name.rsplit("/", 1)[1]
+            if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == sha256:
+                continue
+            repository = entry(script)["from"]
+            url = f"https://raw.githubusercontent.com/{repository}/{FONTS['commits'][repository]}/{name}"
+            with urllib.request.urlopen(url, timeout=120) as r:
+                data = r.read()
+            if hashlib.sha256(data).hexdigest() != sha256:
+                raise BookError(f"the font from {url} is not the font that fonts.json names")
+            folder.mkdir(parents=True, exist_ok=True)
+            part = path.with_suffix(f".{os.getpid()}")
+            part.write_bytes(data)
+            part.replace(path)
+    return folder
+
+
+def entry(script):
+    if script not in FONTS["scripts"]:
+        raise BookError(f"lhb/fonts.json has no font for the script `{script}`: add one to it")
+    return FONTS["scripts"][script]
+
+
+class Writer:
+    def __init__(self, book, plain=False):
+        self.book, self.plain = book, plain
+
+    def look(self, code):
+        """The settings for a text in a language: the letters of its script come from the font of the script."""
+        x, first = entry(self.book.scripts.get(code, "Latn")), FONTS["scripts"]["Latn"]["family"]
+        family = f'(name: "{first}", covers: "latin-in-cjk")' if x.get("region") else f'"{first}"'
+        names = f'({family}, "{x["family"]}")' if x["family"] != first else f'("{first}",)'
+        region = f', region: "{x["region"]}"' if x.get("region") else ""
+        return f'lang: "{code.partition("-")[0]}"{region}' + ("" if self.plain else f", font: {names}")
+
+    def inside(self, node):
+        return "".join(self.one(x) for x in node.children)
+
+    def one(self, node):
+        """The code of one node. All texts are strings, so no letter in a text can be code."""
+        if isinstance(node, str):
+            return f"#{json.dumps(node, ensure_ascii=False)};"
+        tag = node.tag
+        if tag in ("ul", "ol"):
+            return f"#{'list' if tag == 'ul' else 'enum'}({','.join(f'[{self.inside(i)}]' for i in node.children)});\n"
+        if tag == "table":
+            return self.table(node)
+        if tag == "ruby":
+            base = "".join(self.one(c) for c in node.children[:-1])
+            return f"#rb([{base}], [{self.inside(node.children[-1])}]);"
+        if tag == "code":
+            return f"#raw({json.dumps(node.children[0], ensure_ascii=False)});"
+        if tag == "br":
+            return "#linebreak();"
+        x = self.inside(node)
+        if tag == "section":
+            return f"{x}\n"
+        if tag in ("h1", "h2", "h3"):
+            new = "#pagebreak(weak: true);" if tag == "h1" else ""
+            return f"{new}#heading(level: {tag[1]})[{x}];\n"
+        if tag == "p":
+            return self.paragraph(node, x)
+        if tag == "div":
+            return f"#block(breakable: false)[{x}];\n"
+        if tag == "span":
+            return f"#text({self.look(node.attrs['lang'])})[{x}];"
+        if tag == "a":
+            return f"#link({json.dumps(node.attrs['href'])})[{x}];"
+        return {"strong": "#strong", "em": "#emph", "blockquote": "#quote(block: true)"}[tag] + f"[{x}];"
+
+    def table(self, node):
+        head, body = (n.children for n in node.children)
+        columns = len(head[0].children)
+        cells = [f"[{self.inside(c)}]" for row in body for c in row.children]
+        top = ",".join(f"strong[{self.inside(c)}]" for c in head[0].children)
+        wide = ", ".join(["auto"] * (columns - 1) + ["1fr"])
+        line = "table.hline(stroke: 0.5pt)"
+        rows = [",".join(cells[i:i + columns]) for i in range(0, len(cells), columns)]
+        return (f"#table(columns: ({wide}), table.header({top}), {line},"
+                f"{f', {line}, '.join(rows)}, {line});\n")
+
+    def paragraph(self, node, x):
+        kind = node.attrs.get("kind")
+        if "#rb(" in x:
+            return f"#tall[{x}];\n"
+        if kind == "gloss":
+            return f'#block(above: 0.6em)[#text(size: 0.85em, fill: rgb("#555555"))[{x}];];\n'
+        if kind == "meaning":
+            return f"#block(above: 0.6em)[{x}];\n"
+        if kind == "state":
+            return f"#block(stroke: 0.6pt, inset: 8pt, width: 100%)[{x}];\n"
+        return f"#par[{x}];\n"
+
+    def first(self):
+        b = self.book
+        own = f"#block(above: 1em)[#text(size: 15pt)[{self.one(b.own_title)}];];\n" if b.own_title else ""
+        return (f'#v(1fr);\n#text(size: 25pt, weight: "bold", fill: rgb("{COLOUR}"))[#par(leading: 0.5em)[{self.one(b.title)}];];\n'
+                f"{own}")
+
+    def document(self):
+        b = self.book
+        y, m, d = (int(x) for x in (b.date or "2000-01-01").split("-"))
+        title = json.dumps(b.title, ensure_ascii=False)
+        body = "".join(self.one(c) for c in b.chapters)
+        front_page = "".join(self.one(x) for x in front(b) if x)
+        return (f'{PAGE}#set text({self.look(b.language)})\n'
+                f'#set document(title: {title}, author: "Language 3.0", date: datetime(year: {y}, month: {m}, day: {d}))\n'
+                f"{self.first()}#v(2fr);\n{front_page}#v(1fr);\n#pagebreak();\n"
+                f'#set page(numbering: "1")\n#show outline.entry.where(level: 1): set block(above: 0.9em)\n'
+                f"#outline(depth: 1, title: {json.dumps(b.labels['contents'], ensure_ascii=False)});\n{body}")
+
+    def cover(self):
+        return (f"{PAGE}#set text({self.look(self.book.language)})\n{self.first()}"
+                f'#v(2fr);\n#text(size: 12pt)[#"Language 3.0";]\n')
+
+
+def render(book, folder=None, plain=False):
+    """The PDF and the picture of the cover. `plain` uses the fonts inside Typst, and tests use it."""
+    import typst
+    paths = [] if plain else [str(fonts({book.scripts.get(c, "Latn") for c in used(book)} - {"Latn"}, folder))]
+    writer = Writer(book, plain)
+    options = {"font_paths": paths, "ignore_system_fonts": True}
+    try:
+        # PDF/UA-1 is the standard for screen readers. Typst also stops when a font has no sign for a letter.
+        pdf = typst.compile(writer.document().encode(), format="pdf", pdf_standards=["ua-1"], **options)
+        cover = typst.compile(writer.cover().encode(), format="png", ppi=150, **options)
+    except typst.TypstError as e:
+        raise BookError(f"{book.name}: {e}") from e
+    return pdf, cover
