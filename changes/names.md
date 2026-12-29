@@ -1,1 +1,0 @@
-- Fixed: A book writes "a name" as the meaning of a name. The sign "…" stands only in the place of a missing text.
