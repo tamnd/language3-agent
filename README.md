@@ -2,11 +2,30 @@
 
 The tools of Language 3.0. The program `lhb` checks the course data, prepares a unit for its readers and builds packs, pages and books.
 
-Language 3.0 is a free and open way to learn a language. It has a path of small units, a handbook that explains the grammar, stories with the same people in each unit, and data that other projects can use. The first course is Vietnamese for English speakers. The second is English for Vietnamese speakers.
+Language 3.0 is a free and open way to learn a language. It has a path of small units, a handbook that explains the grammar, stories with the same people in each unit, and data that other projects can use. The first languages are Vietnamese, English, Chinese and Japanese, for people who speak English or Vietnamese.
 
 ## State
 
 Work in progress. The commands and the format can change before v1.0.
+
+## Install
+
+`lhb` needs Python 3.12 or later. Each release has a wheel:
+
+```sh
+uv tool install https://github.com/tamnd/language3-agent/releases/download/v0.0.1/lhb-0.0.1-py3-none-any.whl
+```
+
+## Use
+
+Go to a copy of [language3-courses](https://github.com/tamnd/language3-courses) and run a command there.
+
+| Command | What it does |
+| --- | --- |
+| `lhb check` | Finds mistakes in all course files |
+| `lhb check vi vi-from-en` | Shows only the mistakes of one language and one pair |
+
+The program has no rule for one language by name. It reads the rules from `language.yaml`, so a new language needs no change of the program.
 
 ## The repositories
 

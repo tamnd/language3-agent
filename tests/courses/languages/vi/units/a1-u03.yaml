@@ -1,0 +1,24 @@
+schema: 1
+unit: a1-u03
+state: checked
+words:
+  - {id: vi.w.tra, text: trà, kind: noun}
+  - {id: vi.w.cho, text: cho, kind: verb}
+  - {id: vi.w.em, text: em, kind: pronoun, unit: a1-u01}
+  - {id: vi.w.cam-on, text: cảm ơn, kind: phrase}
+patterns:
+  - id: vi.p.cho-request
+    form: cho + [person] + [thing]
+    examples: [vi-a1-u03-s01]
+sentences:
+  - {id: vi-a1-u03-s01, who: minh, text: Cho em trà., words: [cho, em, trà]}
+  - {id: vi-a1-u03-s02, text: "Cảm ơn em.", words: [cảm ơn, em]}
+scene:
+  place: a tea shop
+  lines: [vi-a1-u03-s01, vi-a1-u03-s02]
+story:
+  title: Trà
+  lines: [vi-a1-u03-s01, vi-a1-u03-s02, vi-a1-u03-s01, vi-a1-u03-s02]
+sound: vi.s.a-aa
+task:
+  model: [[vi-a1-u03-s01, vi-a1-u03-s02]]

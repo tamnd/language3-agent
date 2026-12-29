@@ -5,4 +5,7 @@ cd "$(dirname "$0")/.."
 
 python3 scripts/changes.py check ${CHANGES_BASE:+--base "$CHANGES_BASE"}
 python3 scripts/style.py
+uv sync -q --locked
+uv run -q ruff check .
+uv run -q pytest -q
 echo "ci: all checks passed"

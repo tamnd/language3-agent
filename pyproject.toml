@@ -1,0 +1,38 @@
+[project]
+name = "lhb"
+dynamic = ["version"]
+description = "The tool of Language 3.0: it checks course data and makes the files of a new language, a new pair and a new unit"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["PyYAML>=6.0.3", "jsonschema>=4.26"]
+
+[project.scripts]
+lhb = "lhb.__main__:main"
+
+[project.urls]
+Source = "https://github.com/tamnd/language3-agent"
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17.8"]
+
+[build-system]
+requires = ["hatchling>=1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "lhb/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lhb"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

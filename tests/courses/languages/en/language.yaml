@@ -1,0 +1,18 @@
+schema: 1
+code: en
+name: {own: English, en: English, vi: tiếng Anh}
+iso639_3: eng
+script: Latn
+direction: ltr
+spaces: words
+letters: {chars: abcdefghijklmnopqrstuvwxyz}
+same:
+  words: {"don't": do not, "i'm": i am}
+joined_by: "'"
+endings: [s, es, ed, ing]
+fold: NFC
+case: ignore
+typo_from: 5
+varieties: {us: United States}
+common: [the, a, is, are, of, to, and, you, it, in, for, this, that]
+state: draft
