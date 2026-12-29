@@ -8,4 +8,5 @@ python3 scripts/style.py
 uv sync -q --locked
 uv run -q ruff check .
 uv run -q pytest -q
+scripts/wheel.sh
 echo "ci: all checks passed"

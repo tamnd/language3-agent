@@ -1,0 +1,1 @@
+- Added: CI makes a language that does not exist, with its pair and its first unit, and fails when a rule in the code names one language.

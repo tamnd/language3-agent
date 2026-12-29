@@ -31,7 +31,7 @@ Go to a copy of [language3-courses](https://github.com/tamnd/language3-courses) 
 
 You can run a `new` command again at any time. It adds only what is missing and does not change your text. For example, write ten words in a unit and run `lhb new unit` again. Each pair then gets ten empty lines, and each line shows the word that needs a meaning.
 
-The program has no rule for one language by name. It reads the rules from `language.yaml`, so a new language needs no change of the program.
+The program has no rule for one language by name. It reads the rules from `language.yaml`, so a new language needs no change of the program. The tests make a language that does not exist to prove this.
 
 ## The repositories
 
