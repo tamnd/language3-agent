@@ -1,7 +1,6 @@
-"""The commands that make a new language, a new pair and a new unit."""
+"""The commands that make a new language, a new topic, new texts and a new unit."""
 
 import pytest
-import yaml
 
 from lhb import new
 from lhb.__main__ import main
@@ -16,37 +15,29 @@ def edit(path, *changes):
 
 
 def test_a_second_run_changes_no_text_of_a_person(root):
-    new.language(root, "xx", "X", "Testish", "qaa")
-    edit(root / "languages/xx/plan.yaml", ('can_do: "?"', "can_do: greet  a person"))
-    new.pair(root, "xx-from-en")
-    new.unit(root, "xx", "a1-u01")
-    unit, pair = root / "languages/xx/units/a1-u01.yaml", root / "pairs/xx-from-en/units/a1-u01.yaml"
-    edit(unit, ("words: []", "words:\n  - {id: xx.w.a, text: a, kind: noun}"))
-    new.unit(root, "xx", "a1-u01")
-    edit(pair, ('xx.w.a: ""  # a', "xx.w.a: apple  # checked by me"))
+    def run():
+        return (new.language(root, "xx", "X", "Testish", "qaa") + new.topic(root, "greet") + new.texts(root, "en")
+                + new.unit(root, "xx", "a1-u01"))
+
+    assert len(run()) == 10
+    core, texts = root / "core/topics/greet.yaml", root / "languages/en/texts/topics/greet.yaml"
+    edit(core, ("ideas: {}", "ideas:\n  apple: an apple"))
+    assert run() == ["added    languages/en/texts/topics/greet.yaml: 1 texts to write"]
+    edit(texts, ('apple: ""  # an apple', "apple: apple  # checked by me"))
     before = {p: p.read_text(encoding="utf-8") for p in root.rglob("*.yaml")}
-    assert new.language(root, "xx") + new.pair(root, "xx-from-en") + new.unit(root, "xx", "a1-u01") == []
+    assert run() == []
     assert {p: p.read_text(encoding="utf-8") for p in root.rglob("*.yaml")} == before
-    edit(unit, ("kind: noun}", "kind: noun}\n  - {id: xx.w.b, text: b, kind: noun}"))
-    assert new.unit(root, "xx", "a1-u01") == ["added    pairs/xx-from-en/units/a1-u01.yaml: 1 records to write"]
-    text = pair.read_text(encoding="utf-8")
-    assert text == before[pair].replace("# checked by me\n", '# checked by me\n  xx.w.b: ""  # b\n')
-
-
-def test_the_title_comes_from_the_language_of_the_learner(root):
-    new.language(root, "yy", "Y", "Yish", "qab")
-    edit(root / "languages/yy/language.yaml", ("en: \"Yish\"}", "en: Yish, en-x: Y}"),
-         ("state: draft", 'course: {title: "{language} yo", about: "{language} ya"}\nstate: draft'))
-    new.pair(root, "en-from-yy")
-    course = yaml.safe_load((root / "pairs/en-from-yy/course.yaml").read_text(encoding="utf-8"))
-    assert (course["title"], course["about"]) == ("English yo", "English ya")
+    edit(core, ("apple: an apple", "apple: an apple\n  pear: a pear"))
+    assert run() == ["added    languages/en/texts/topics/greet.yaml: 1 texts to write"]
+    assert texts.read_text(encoding="utf-8") == before[texts].replace(
+        "# checked by me\n", '# checked by me\n  pear: ""  # a pear\n')
 
 
 @pytest.mark.parametrize(("args", "message"), [
     (["new", "language", "Korean"], "is not a code"),
     (["new", "language", "ko"], "a new language needs --name, --english, --iso"),
-    (["new", "pair", "ko"], "is not a pair"),
-    (["new", "pair", "ko-from-en"], "languages/ko does not exist"),
+    (["new", "texts", "ko"], "languages/ko does not exist"),
+    (["new", "topic", "Order food"], "is not a name of a topic"),
     (["new", "unit", "en", "a1-u77"], "add it to the plan first"),
 ])
 def test_messages(root, capsys, args, message):
@@ -73,8 +64,8 @@ def test_status_gives_the_next_step(root, capsys):
     edit(folder / "sounds.yaml", ("[]", "[{id: xx.s.a-b, kind: vowel, items: [a, b], examples: [[a, b]]}]"))
     assert next_step().startswith("write what a learner can do")
     edit(folder / "plan.yaml", ('can_do: "?"', "can_do: greet a person"))
-    assert next_step() == "run `lhb new pair xx-from-en`, or another pair"
-    new.pair(root, "xx-from-en")
     assert next_step() == "run `lhb new unit xx a1-u01`"
     new.unit(root, "xx", "a1-u01")
-    assert next_step().startswith("write the words, the patterns and the sentences")
+    assert next_step().startswith("write the words, the patterns, the sentences and the questions")
+    edit(folder / "units/a1-u01.yaml", ("state: draft", "state: open"))
+    assert next_step() == "run `lhb check xx` and correct the errors"

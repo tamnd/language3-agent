@@ -1,0 +1,9 @@
+schema: 1
+topic: order-food
+can_do: I can order a drink and pay.
+ideas: {tea: tea, give: to give, younger-person: a younger person, you: you, thank-you: thank you}
+messages: {tea-please: "Tea, please.", thanks: Thank you.}
+situations: {tea-from-older-seller: You are 29. The seller is 40. Order tea.}
+task:
+  card: Order one drink.
+  goals: [I ordered one drink., I paid.]

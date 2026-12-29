@@ -1,0 +1,12 @@
+schema: 1
+grammar:
+  asking-for-things:
+    about: Asking for a thing
+    values: {give-me: Say the word for give first., thing-please: Say the thing first.}
+  articles:
+    about: A small word before a thing
+    values: {none: There is no such word., one-form: One small word stands before the thing.}
+sounds: {short-a: A short vowel.}
+notes:
+  older-seller: The word for you does not fit an older seller.
+  you-give: The learner gives the thing.

@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 commit="${1:?usage: scripts/schema_copy.sh COMMIT}"
-for kind in language sounds plan unit course pair-unit answers; do
+for kind in points topic language sounds plan unit texts-course texts-points texts-topic course pair-unit answers; do
   curl -fsSL "https://raw.githubusercontent.com/tamnd/language3-courses/${commit}/schema/${kind}.json" -o "lhb/schema/${kind}.json"
 done
 echo "${commit}" >lhb/schema/COMMIT

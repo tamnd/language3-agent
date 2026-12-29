@@ -1,0 +1,7 @@
+- Added: The command `lhb join` makes the course of a pair from two languages. A pair needs no files.
+- Added: The commands `lhb new topic` and `lhb new texts` make the shared ideas and the texts for learners.
+- Added: `lhb check` checks the core, the texts for learners and the questions of a language.
+- Changed: Breaking: The questions, the answers and the notes move from the pair to the unit of the language.
+- Removed: Breaking: The command `lhb new pair`. The files of a pair are optional now.
+- Fixed: The words `no`, `yes`, `on` and `off` are texts in all course files. YAML 1.1 reads them as true or false.
+- Fixed: `lhb status` gives a next step when a file has errors.

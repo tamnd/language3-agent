@@ -1,6 +1,6 @@
 schema: 1
 code: vi
-name: {own: Tiếng Việt, en: Vietnamese, vi: tiếng Việt}
+name: {own: Tiếng Việt, en: Vietnamese}
 iso639_3: vie
 script: Latn
 direction: ltr
@@ -17,5 +17,7 @@ fold: NFC
 case: ignore
 typo_from: 0
 varieties: {south: Ho Chi Minh City, north: Hanoi}
+grammar: {asking-for-things: give-me, articles: none}
+has_sounds: []
 state: draft
 common: [là, và, của, không, có, một, cho, bạn, người, này]

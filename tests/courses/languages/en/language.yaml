@@ -1,6 +1,6 @@
 schema: 1
 code: en
-name: {own: English, en: English, vi: tiếng Anh}
+name: {own: English, en: English}
 iso639_3: eng
 script: Latn
 direction: ltr
@@ -15,4 +15,6 @@ case: ignore
 typo_from: 5
 varieties: {us: United States}
 common: [the, a, is, are, of, to, and, you, it, in, for, this, that]
+grammar: {asking-for-things: thing-please, articles: none}
+has_sounds: []
 state: draft
