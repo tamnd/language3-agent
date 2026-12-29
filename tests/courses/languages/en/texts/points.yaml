@@ -1,0 +1,12 @@
+schema: 1
+state: checked
+titles: {asking-for-things: Ask for a thing, articles: The small word before a thing}
+grammar:
+  asking-for-things.give-me: Say `give`, then the word for you, then the thing that you want.
+  asking-for-things.thing-please: You say the thing and then `please`.
+  articles.none: The language has no such word.
+  articles.one-form: One small word stands before the thing.
+sounds: {short-a: This vowel is short.}
+notes:
+  older-seller: People will understand. To an older seller, say the word for a younger person.
+  you-give: This says that you give the thing.

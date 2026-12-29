@@ -8,6 +8,10 @@ import re
 from .check import POINTS, STATES
 from .grammar import read
 
+# The fields of language.yaml that a program needs to compare an answer with the correct ones.
+RULES = ("spaces", "fold", "case", "typo_from", "same", "joined_by", "marks", "plain", "marks_missing", "endings",
+         "readings")
+
 
 class JoinError(ValueError):
     pass
@@ -59,6 +63,7 @@ class Join:
             "title": extra.get("title") or d.get("title", "{language}").replace("{language}", name),
             "about": extra.get("about") or d.get("about", "").replace("{language}", name),
             "readings": {r: d.get("readings", {}).get(r) or r for r in language.get("readings", {})},
+            "rules": {k: language[k] for k in RULES if k in language},
             "state": lowest([language["state"], *states]),
             "sounds": self.sounds(extra.get("sounds", {})),
             "grammar": self.differences(),

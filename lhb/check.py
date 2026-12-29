@@ -114,7 +114,7 @@ class Check:
             elif point in self.values:
                 self.need("grammar", f"{point}.{value}", code)
         for sound in file.data.get("has_sounds", ()):
-            if sound not in self.core_ids["sounds"]:
+            if sound not in self.core_ids["sounds"] and not self.core_broken:
                 self.add(file, sound, f"core/ has no `{sound}` in `sounds`: {self.near('sounds', sound)}")
         if sounds:
             for contrast in sounds.data["contrasts"]:
@@ -285,6 +285,7 @@ class Check:
 
     def core(self):
         """Collect the ids of the core. An id is there one time in all topics."""
+        self.core_broken = any(where.startswith("core/") for where in self.broken)
         for topic, file in self.c.topics.items():
             if file.where in self.broken:
                 continue
@@ -307,6 +308,8 @@ class Check:
     def known(self, file, record, group, name):
         """True when the core has this id. It also remembers that a language needs a text for it."""
         if name not in self.core_ids[group]:
+            if self.core_broken:
+                return False        # the first error is in the core, and the others follow from it
             self.add(file, record, f"core/ has no `{name}` in `{group}`: {self.near(group, name)}")
             return False
         self.need(group, name, file.where.split("/")[1])
@@ -344,7 +347,8 @@ class Check:
             if not point:
                 self.add(f, p["id"], "the pattern has no `point`", level)
             elif point not in self.values:
-                self.add(f, p["id"], f"core/points.yaml has no point `{point}`: {self.near('titles', point)}")
+                if not self.core_broken:
+                    self.add(f, p["id"], f"core/points.yaml has no point `{point}`: {self.near('titles', point)}")
             elif point not in language.get("grammar", {}):
                 self.add(f, p["id"], f"`grammar` in language.yaml has no value for `{point}`")
         if level == "error" and not d.get("questions"):
@@ -413,7 +417,7 @@ class Check:
             topic = f.path.stem if f.kind == "texts-topic" else "points"
             for group in groups:
                 for record, text in d.get(group, {}).items():
-                    if self.core_ids[group].get(record) != topic:
+                    if self.core_ids[group].get(record) != topic and not self.core_broken:
                         self.add(f, record, f"core/ has no `{record}` in `{group}` of {topic}")
                     if text:
                         have[group].add(record)
@@ -428,8 +432,8 @@ class Check:
                     if text is not None:
                         self.text(f, code, "task", text)
             if f.kind == "texts-course":
-                self.text(f, code, "title", d["title"].replace("{language}", ""))
-                self.text(f, code, "about", d["about"].replace("{language}", ""))
+                for name in ("title", "about"):
+                    self.text(f, code, name, d[name].replace("{language}", "`name`"))
                 for name in d["names"]:
                     if name not in self.c.languages:
                         self.add(f, name, f"languages/{name} does not exist")

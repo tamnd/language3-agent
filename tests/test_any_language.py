@@ -1,6 +1,7 @@
 """A new language needs data and no code. The language of this test does not exist."""
 
 import ast
+import json
 import pathlib
 import re
 
@@ -31,45 +32,68 @@ def test_a_language_from_zero_to_a_checked_unit(root, capsys):
     folder = root / "languages/xx"
     edit(folder / "language.yaml", ('main: "?"', 'main: "Test Town"'),
          ("spaces: words", "read_by: expert\nspaces: none\n"
-          "readings:\n  latin: {name: {en: Latin letters}, accept_until: a1-u05}"))
+          "readings:\n  latin: {accept_until: a1-u05}"))
     edit(folder / "sounds.yaml", ("contrasts: []", "contrasts:\n"
          "  - {id: xx.s.t-th, kind: consonant, items: [ტ, თ], examples: [[ტა, თა]]}"))
     edit(folder / "plan.yaml", ('can_do: "?"', "can_do: greet a person"))
     capsys.readouterr()
     assert run("status", "xx") == 0
-    assert "Next: run `lhb new pair xx-from-en`" in capsys.readouterr().out
-    assert run("new", "pair", "xx-from-en") == 0
+    assert "Next: run `lhb new unit xx a1-u01`" in capsys.readouterr().out
+    assert run("new", "topic", "greet") == 0
+    edit(root / "core/topics/greet.yaml", ('can_do: "?"', "can_do: I can greet a person."),
+         ("ideas: {}", "ideas: {greet: to greet, friend: a friend}"),
+         ("messages: {}", "messages: {hello-friend: Hello friend., friend: Friend.}"),
+         ("situations: {}", "situations: {greet-friend: Greet your friend.}"))
+    edit(root / "core/points.yaml", ("grammar: {}", "grammar:\n  verb-place: {about: The place of the verb, "
+                                     "values: {first: The verb is first., last: The verb is last.}}"))
+    edit(folder / "language.yaml", ("state: draft", "grammar: {verb-place: first}\nstate: draft"))
     assert run("new", "unit", "xx", "a1-u01") == 0
     assert errors(root) == []
 
     edit(folder / "units/a1-u01.yaml",
          ("state: draft", "state: checked"),
-         ("words: []", "words:\n  - {id: xx.w.a, text: ალა, kind: verb, readings: {latin: ala}}\n"
-                       "  - {id: xx.w.b, text: ბო, kind: noun, readings: {latin: bo}}"),
-         ("patterns: []", "patterns:\n  - {id: xx.p.a-b, form: 'ალა + [thing]', examples: [xx-a1-u01-s01]}"),
+         ("unit: a1-u01", "unit: a1-u01\ntopic: greet"),
+         ("words: []", "words:\n"
+                       "  - {id: xx.w.a, text: ალა, kind: verb, means: [greet], readings: {latin: ala}}\n"
+                       "  - {id: xx.w.b, text: ბო, kind: noun, means: [friend], readings: {latin: bo}}"),
+         ("patterns: []", "patterns:\n"
+                          "  - {id: xx.p.a-b, form: 'ალა + [thing]', point: verb-place, examples: [xx-a1-u01-s01]}"),
          ("sentences: []", "sentences:\n"
-                           "  - {id: xx-a1-u01-s01, text: ალაბო., words: [ალა, ბო], readings: {latin: [ala, bo]}}\n"
-                           "  - {id: xx-a1-u01-s02, text: ბო, words: [ბო], readings: {latin: [bo]}}"),
+                           "  - {id: xx-a1-u01-s01, says: hello-friend, text: ალაბო., words: [ალა, ბო],\n"
+                           "     readings: {latin: [ala, bo]}}\n"
+                           "  - {id: xx-a1-u01-s02, says: friend, text: ბო, words: [ბო], readings: {latin: [bo]}}"),
          ("scene: {lines: []}", "scene: {lines: [xx-a1-u01-s01, xx-a1-u01-s02]}\n"
                                 "story: {title: ბო, lines: [xx-a1-u01-s01, xx-a1-u01-s02, xx-a1-u01-s01]}\n"
-                                "task: {model: [[xx-a1-u01-s01]]}"))
-    capsys.readouterr()
-    assert run("new", "unit", "xx", "a1-u01") == 0
-    assert "5 records to write" in capsys.readouterr().out
+                                "task: {model: [[xx-a1-u01-s01]]}"),
+         ("questions: []", "questions:\n  - id: xx-a1-u01-q01\n    asks: greet-friend\n    of: xx-a1-u01-s01\n"
+                           "    answers: ['ალა [ბო]']\n"
+                           "    right: [ალაბო, ალა ბო, ალა]\n    wrong: [ბო, ბოალა, აბო]"))
+    assert errors(root) == []
 
-    pair = root / "pairs/xx-from-en/units/a1-u01.yaml"
-    assert "  # ალაბო." in pair.read_text(encoding="utf-8")
-    edit(pair, ("state: draft", "state: checked"), ('can_do: ""', "can_do: I can greet a person."),
-         ('xx.w.a: ""', "xx.w.a: greet"), ('xx.w.b: ""', "xx.w.b: friend"),
-         ('{title: "", text: ""}', "{title: Greet, text: Say the verb and then the thing.}"),
-         ('s01: {meaning: ""}', "s01: {meaning: Hello friend.}"), ('s02: {meaning: ""}', "s02: {meaning: Friend.}"))
-    with pair.open("a", encoding="utf-8") as f:
-        f.write("say_in:\n  - id: xx-from-en-a1-u01-q01\n    of: xx-a1-u01-s01\n    situation: Greet your friend.\n"
-                "    answers: ['ალა [ბო]']\n    right: [ალაბო, ალა ბო, ალა]\n    wrong: [ბო, ბოალა, აბო]\n")
+    # The people who speak the language `en` get the course when somebody writes the texts. There is no file for a pair.
+    assert run("new", "texts", "en") == 0
+    texts = root / "languages/en/texts"
+    edit(texts / "topics/greet.yaml", ("state: draft", "state: checked"),
+         ('can_do: ""', "can_do: I can greet a person."),
+         ('  greet: ""', "  greet: greet"), ('  friend: ""', "  friend: friend"),
+         ('  hello-friend: ""', "  hello-friend: Hello friend."), ('  friend: ""', "  friend: Friend."),
+         ('  greet-friend: ""', "  greet-friend: Greet your friend."))
+    edit(texts / "points.yaml", ("state: draft", "state: checked"), ('  verb-place: ""', "  verb-place: The verb"),
+         ('  verb-place.first: ""', "  verb-place.first: Say the verb first."),
+         ('  verb-place.last: ""', "  verb-place.last: Say the verb last."))
+    edit(texts / "course.yaml", ("state: draft", "state: checked"), ('"?"', "You learn {language}."),
+         ('xx: ""', "xx: Testish"), ('en: ""', "en: English"))
+    capsys.readouterr()
     assert run("check") == 0, capsys.readouterr().out
     capsys.readouterr()
+    assert run("join", "--complete", "xx-from-en") == 0
+    course = json.loads(capsys.readouterr().out)
+    assert course["units"][0]["sentences"][0]["gloss"] == ["greet", "friend"]
+    assert not (root / "pairs").exists()
     run("status", "xx")
-    assert "Next: ask an expert to read a1-u01" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "for learners who speak: en" in out
+    assert "Next: ask an expert to read a1-u01" in out
 
 
 def places(node):

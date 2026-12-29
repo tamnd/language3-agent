@@ -3,6 +3,7 @@
 import json
 import re
 
+from .check import check
 from .data import Courses, load
 from .join import join
 from .scripts import first_values
@@ -202,6 +203,7 @@ def insert(text, group, extra):
 def status(root, only=()):
     """For each language: the parts that exist and the next step."""
     courses = Courses(root)
+    errors = [p.where for p in check(courses) if p.level == "error"]
     out = []
     for code, part in courses.languages.items():
         if only and code not in only:
@@ -209,6 +211,9 @@ def status(root, only=()):
         files = part["files"]
         if not all(k in files and files[k].data for k in ("language", "sounds", "plan")):
             out.append(f"{code}: files are missing. Next: run `lhb new language {code}`")
+            continue
+        if any(e.startswith((f"languages/{code}/", "core/", "shared/")) for e in errors):
+            out.append(f"{code}: the files have errors. Next: run `lhb check {code}` and correct the errors")
             continue
         info, plan = files["language"].data, files["plan"].data["units"]
         open_fields = [k for k, v in info.items() if "?" in (v.values() if isinstance(v, dict) else [v])]
@@ -222,7 +227,7 @@ def status(root, only=()):
                        f"{len(u.get('questions', ()))} questions")
         sources = [s for s in courses.sources() if s != code]
         ready = []
-        for source in sources if units else ():
+        for source in sources if units and not errors else ():
             missing = join(courses, f"{code}-from-{source}")["missing"]
             ready.append(f"{source} ({len(missing)} texts missing)" if missing else source)
         if ready:
