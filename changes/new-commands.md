@@ -1,2 +1,0 @@
-- Added: The commands `lhb new language`, `lhb new pair` and `lhb new unit` make the files. A second run adds only what is missing.
-- Added: The command `lhb status` shows what is there, what is missing and the next step.
