@@ -2,7 +2,7 @@
 
 The tools of Language 3.0. The program `lhb` checks the course data, prepares a unit for its readers and builds packs, pages and books.
 
-Language 3.0 is a free and open way to learn a language. It has a path of small units, a handbook that explains the grammar, stories with the same people in each unit, and data that other projects can use. The first languages are Vietnamese, English, Chinese and Japanese, for people who speak English or Vietnamese.
+Language 3.0 is a free and open way to learn a language. It has a path of small units, a handbook that explains the grammar, stories with the same people in each unit, and data that other projects can use. The first languages are Vietnamese, English, Chinese, Japanese, Esperanto and Latin, for people who speak English, Vietnamese or Chinese.
 
 ## State
 

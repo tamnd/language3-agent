@@ -30,7 +30,8 @@ def test_a_language_from_zero_to_a_checked_unit(root, capsys):
 
     folder = root / "languages/xx"
     edit(folder / "language.yaml", ('main: "?"', 'main: "Test Town"'),
-         ("spaces: words", "spaces: none\nreadings:\n  latin: {name: {en: Latin letters}, accept_until: a1-u05}"))
+         ("spaces: words", "read_by: expert\nspaces: none\n"
+          "readings:\n  latin: {name: {en: Latin letters}, accept_until: a1-u05}"))
     edit(folder / "sounds.yaml", ("contrasts: []", "contrasts:\n"
          "  - {id: xx.s.t-th, kind: consonant, items: [ტ, თ], examples: [[ტა, თა]]}"))
     edit(folder / "plan.yaml", ('can_do: "?"', "can_do: greet a person"))
@@ -68,7 +69,7 @@ def test_a_language_from_zero_to_a_checked_unit(root, capsys):
     assert run("check") == 0, capsys.readouterr().out
     capsys.readouterr()
     run("status", "xx")
-    assert "Next: ask a native reader to read a1-u01" in capsys.readouterr().out
+    assert "Next: ask an expert to read a1-u01" in capsys.readouterr().out
 
 
 def places(node):

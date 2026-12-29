@@ -7,6 +7,9 @@ python3 scripts/changes.py check ${CHANGES_BASE:+--base "$CHANGES_BASE"}
 python3 scripts/style.py
 uv sync -q --locked
 uv run -q ruff check .
+# The tests and the test of the wheel do not depend on each other, so they run at the same time.
+scripts/wheel.sh &
+wheel=$!
 uv run -q pytest -q
-scripts/wheel.sh
+wait "$wheel"
 echo "ci: all checks passed"
