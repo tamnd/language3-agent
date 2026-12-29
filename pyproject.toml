@@ -8,6 +8,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = ["PyYAML>=6.0.3", "jsonschema>=4.26"]
 
+[project.optional-dependencies]
+book = ["typst==0.15.2", "markdown-it-py==4.4.0"]
+
 [project.scripts]
 lhb = "lhb.__main__:main"
 
@@ -15,7 +18,7 @@ lhb = "lhb.__main__:main"
 Source = "https://github.com/tamnd/language3-agent"
 
 [dependency-groups]
-dev = ["pytest>=9.2", "ruff>=0.17.8"]
+dev = ["lhb[book]", "pytest>=9.2", "ruff>=0.17.8"]
 
 [build-system]
 requires = ["hatchling>=1.33.0"]

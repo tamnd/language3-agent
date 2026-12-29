@@ -1,0 +1,77 @@
+{
+  "about": "The fonts of the PDF, by script. All of them are under the SIL Open Font License 1.1. `subtag` puts the script into the language tag. `region` chooses the form of a character.",
+  "commits": {
+    "notofonts/notofonts.github.io": "e0ddd89f2ace818daaa29029b6f19374b8ce4d77",
+    "notofonts/noto-cjk": "9b0f1436e455d902de067a2501422e5dc71ad16b"
+  },
+  "scripts": {
+    "Latn": {
+      "family": "Noto Serif",
+      "from": "notofonts/notofonts.github.io",
+      "files": {
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Regular.ttf": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Bold.ttf": "96656aa5cec8f1d6fd0e804c1fad397e1a1cfa082e6642124e0bda68cd8363ce",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Italic.ttf": "749e80e313ef711f9373c6cce17c72297ef05490b3dcda7967d1d5d90bf1183f",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-BoldItalic.ttf": "c710c5b9cf354ae46e7a10472a08019b28220fafeb5887a482a76856f8f6fc0b"
+      }
+    },
+    "Cyrl": {
+      "family": "Noto Serif",
+      "from": "notofonts/notofonts.github.io",
+      "files": {
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Regular.ttf": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Bold.ttf": "96656aa5cec8f1d6fd0e804c1fad397e1a1cfa082e6642124e0bda68cd8363ce",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Italic.ttf": "749e80e313ef711f9373c6cce17c72297ef05490b3dcda7967d1d5d90bf1183f",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-BoldItalic.ttf": "c710c5b9cf354ae46e7a10472a08019b28220fafeb5887a482a76856f8f6fc0b"
+      }
+    },
+    "Grek": {
+      "family": "Noto Serif",
+      "from": "notofonts/notofonts.github.io",
+      "files": {
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Regular.ttf": "19e72cd8d595fae5bd74a5206f5d938512e1183d4fed7abb1ec1be1d7efa5f88",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Bold.ttf": "96656aa5cec8f1d6fd0e804c1fad397e1a1cfa082e6642124e0bda68cd8363ce",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-Italic.ttf": "749e80e313ef711f9373c6cce17c72297ef05490b3dcda7967d1d5d90bf1183f",
+        "fonts/NotoSerif/hinted/ttf/NotoSerif-BoldItalic.ttf": "c710c5b9cf354ae46e7a10472a08019b28220fafeb5887a482a76856f8f6fc0b"
+      }
+    },
+    "Hans": {
+      "family": "Noto Serif SC",
+      "from": "notofonts/noto-cjk",
+      "region": "cn",
+      "subtag": true,
+      "files": {
+        "Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf": "e8f396decc1f0963a016a989c3d8852e863d1350996f573860a80767c83a1cd3",
+        "Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf": "24693d48bdb9152f0a06b02af625638a1097abd6de4010ebba027f6e82710527"
+      }
+    },
+    "Hant": {
+      "family": "Noto Serif TC",
+      "from": "notofonts/noto-cjk",
+      "region": "tw",
+      "subtag": true,
+      "files": {
+        "Serif/SubsetOTF/TC/NotoSerifTC-Regular.otf": "63515eb0622d589a2f4062e8757c598b3da3bffd053f69abd181c210158ef10c",
+        "Serif/SubsetOTF/TC/NotoSerifTC-Bold.otf": "3ca2b3294ec84b795d0a45695e78e3612a44dce50f9fc776cd40206340a5768d"
+      }
+    },
+    "Jpan": {
+      "family": "Noto Serif JP",
+      "from": "notofonts/noto-cjk",
+      "region": "jp",
+      "files": {
+        "Serif/SubsetOTF/JP/NotoSerifJP-Regular.otf": "2c9a12dbd4f2408c4610c7ee84a108b62d7236c3775baed618c64d9cb44b2f04",
+        "Serif/SubsetOTF/JP/NotoSerifJP-Bold.otf": "1e03488a0d5e819f07fcd74f54703a7961ba466d3ae900f8a2a730541e6d4543"
+      }
+    },
+    "Kore": {
+      "family": "Noto Serif KR",
+      "from": "notofonts/noto-cjk",
+      "region": "kr",
+      "files": {
+        "Serif/SubsetOTF/KR/NotoSerifKR-Regular.otf": "5ea012e15cb7eacc1f680aee1703f3b164791b1443ea3e52b65080cca5d179cf",
+        "Serif/SubsetOTF/KR/NotoSerifKR-Bold.otf": "263408609ef416d597718ea91055379867d3e7086fa32f049996995d4e715e55"
+      }
+    }
+  }
+}
