@@ -1,2 +1,0 @@
-- Added: `lhb new language` lists each point of grammar with its possible values, and a second run adds the points that are new in the core.
-- Added: `lhb status` shows how many messages and ideas a unit shares with other languages.
