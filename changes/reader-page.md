@@ -1,2 +1,0 @@
-- Added: The command `lhb reader` makes one HTML file in which a person reads a unit, or the texts for learners, and says for each line if it is natural.
-- Added: The command `lhb reader --take` shows the answers of the reader with the file and the line. With `--sign` it writes the name of the reader and the state `read` when the reader agrees with all lines.
