@@ -1,1 +1,0 @@
-- Added: `lhb pack --strokes FOLDER` puts the strokes of the characters into the packs of the languages that need them. The folder is `strokes` of language3-data.
