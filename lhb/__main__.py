@@ -11,7 +11,9 @@ import yaml
 from . import __version__, new
 from .check import check
 from .data import Courses, find_root
+from .grammar import GrammarError
 from .join import JoinError, join, pairs
+from .reader import ReaderError, Sheet, html, report, sign, take
 
 
 def run_check(args):
@@ -83,6 +85,38 @@ def run_join(args):
     return 1 if missing and args.complete else 0
 
 
+def run_reader(args):
+    try:
+        found = take(args.take) if args.take else None
+        code, unit, source = ((found[k] for k in ("language", "unit", "from")) if found
+                              else (args.code, args.unit, args.source))
+        if not (code and unit and (found or args.out)):
+            raise ReaderError("write `lhb reader vi a1-u01 --out page.html`, or `lhb reader --take answers.json`")
+        courses = Courses(args.root)
+        names = [code, f"{code}-from-{source}"] if source else [code]
+        errors = [p for p in check(courses, names) if p.level == "error"]
+        if errors:
+            raise ReaderError(f"the data has {len(errors)} errors: run `lhb check {' '.join(names)}` first")
+        sheet = Sheet(courses, code, unit, source)
+        if found:
+            lines, reasons = report(sheet, found)
+            print("\n".join(lines))
+            if not args.sign:
+                return 0
+            if reasons:
+                raise ReaderError("this is not signed: " + ", and ".join(reasons))
+            sign(sheet, found)
+            print(f"{sheet.file.where}: the state is now `read`")
+            return 0
+        args.out.write_text(html(sheet), encoding="utf-8")
+    except (ReaderError, GrammarError, OSError) as e:
+        print(f"lhb: {e}", file=sys.stderr)
+        return 2
+    empty = f", {sheet.missing} texts are empty" if sheet.missing else ""
+    print(f"{args.out}: {len(sheet.items)} lines to read{empty}")
+    return 0
+
+
 def parser():
     ap = argparse.ArgumentParser(prog="lhb", description="The tool of Language 3.0.")
     ap.add_argument("--version", action="version", version=f"lhb {__version__}")
@@ -113,6 +147,16 @@ def parser():
     j.add_argument("--out", type=pathlib.Path, help="write one JSON file for each pair into this folder")
     j.add_argument("--complete", action="store_true", help="end with an error when a text is missing")
     j.set_defaults(run=run_join)
+    r = sub.add_parser("reader", help="make the page for a reader of a unit, or read the answers that come back")
+    r.add_argument("code", nargs="?", help="the code of the language, as `vi`")
+    r.add_argument("unit", nargs="?", help="the unit, as `a1-u01`")
+    r.add_argument("--from", dest="source", metavar="CODE",
+                   help="the reader reads the texts for learners who speak this language, and not the unit itself")
+    r.add_argument("--out", type=pathlib.Path, metavar="FILE", help="the page: one HTML file, no network needed")
+    r.add_argument("--take", type=pathlib.Path, metavar="FILE", help="show the answers from this file of a reader")
+    r.add_argument("--sign", action="store_true",
+                   help="with --take: when the reader agrees with all lines, set the state of the unit to `read`")
+    r.set_defaults(run=run_reader)
     s = sub.add_parser("status", help="show what is there, what is missing and the next step")
     s.add_argument("names", nargs="*", help="only these languages")
     s.set_defaults(run=run_status)
