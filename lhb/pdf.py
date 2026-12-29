@@ -20,9 +20,8 @@ PAGE = """#set page(width: 148mm, height: 210mm, margin: (x: 17mm, top: 17mm, bo
 #let rb(base, reading) = context {
   let r = text(size: 0.5em, reading)
   let w = calc.max(measure(r).width, measure(base).width)
-  box(width: w, { place(top + center, dy: -0.85em, r); align(center, base) })
+  box(width: w, inset: (top: 0.6em), { place(top + center, dy: -0.62em, r); align(center, base) })
 }
-#let tall(body) = { set par(leading: 1.25em); block(above: 1.35em, body) }
 """
 COLOUR = "#1a4f8b"
 
@@ -60,13 +59,16 @@ def entry(script):
 
 class Writer:
     def __init__(self, book, plain=False):
-        self.book, self.plain = book, plain
+        self.book, self.plain, self.codes = book, plain, used(book)
 
     def look(self, code):
         """The settings for a text in a language: the letters of its script come from the font of the script."""
         x, first = entry(self.book.scripts.get(code, "Latn")), FONTS["scripts"]["Latn"]["family"]
         family = f'(name: "{first}", covers: "latin-in-cjk")' if x.get("region") else f'"{first}"'
-        names = f'({family}, "{x["family"]}")' if x["family"] != first else f'("{first}",)'
+        # The other fonts of the book come last, for a word of another language that has no mark in the text.
+        others = [entry(self.book.scripts.get(c, "Latn"))["family"] for c in self.codes]
+        others = [json.dumps(f) for f in dict.fromkeys([x["family"], *others]) if f != first]
+        names = f'({", ".join([family, *others])},)'
         region = f', region: "{x["region"]}"' if x.get("region") else ""
         return f'lang: "{code.partition("-")[0]}"{region}' + ("" if self.plain else f", font: {names}")
 
@@ -118,8 +120,6 @@ class Writer:
 
     def paragraph(self, node, x):
         kind = node.attrs.get("kind")
-        if "#rb(" in x:
-            return f"#tall[{x}];\n"
         if kind == "gloss":
             return f'#block(above: 0.6em)[#text(size: 0.85em, fill: rgb("#555555"))[{x}];];\n'
         if kind == "meaning":
@@ -130,18 +130,19 @@ class Writer:
 
     def first(self):
         b = self.book
-        own = f"#block(above: 1em)[#text(size: 15pt)[{self.one(b.own_title)}];];\n" if b.own_title else ""
-        return (f'#v(1fr);\n#text(size: 25pt, weight: "bold", fill: rgb("{COLOUR}"))[#par(leading: 0.5em)[{self.one(b.title)}];];\n'
-                f"{own}")
+        own = f"#block(above: 2em)[#text(size: 15pt)[{self.one(b.own_title)}];];\n" if b.own_title else ""
+        look = f'size: 25pt, weight: "bold", fill: rgb("{COLOUR}")'
+        return f"#v(1fr);\n#text({look})[#par(leading: 0.5em)[{self.one(b.title)}];];\n{own}"
 
     def document(self):
         b = self.book
-        y, m, d = (int(x) for x in (b.date or "2000-01-01").split("-"))
+        date = "year: {}, month: {}, day: {}".format(*map(int, (b.date or "2000-01-01").split("-")))
+        look = self.look(b.language)
         title = json.dumps(b.title, ensure_ascii=False)
         body = "".join(self.one(c) for c in b.chapters)
         front_page = "".join(self.one(x) for x in front(b) if x)
-        return (f'{PAGE}#set text({self.look(b.language)})\n'
-                f'#set document(title: {title}, author: "Language 3.0", date: datetime(year: {y}, month: {m}, day: {d}))\n'
+        return (f"{PAGE}#set text({look})\n#show raw: set text(size: 1.2em, {look})\n"
+                f'#set document(title: {title}, author: "Language 3.0", date: datetime({date}))\n'
                 f"{self.first()}#v(2fr);\n{front_page}#v(1fr);\n#pagebreak();\n"
                 f'#set page(numbering: "1")\n#show outline.entry.where(level: 1): set block(above: 0.9em)\n'
                 f"#outline(depth: 1, title: {json.dumps(b.labels['contents'], ensure_ascii=False)});\n{body}")

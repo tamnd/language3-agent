@@ -1,5 +1,6 @@
 {
-  "unit": "Unit {n}",
+  "colon": ": ",
+  "unit": "{level}, Unit {n}",
   "contents": "Contents",
   "state": "State",
   "draft": "Draft. No person who speaks the language has read this book. It can have mistakes.",
@@ -28,5 +29,6 @@
   "example": "Example",
   "culture": "Around the scene",
   "key": "Key",
-  "not": "Not"
+  "not": "Not",
+  "say": "Say"
 }

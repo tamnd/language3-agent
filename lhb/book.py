@@ -6,6 +6,7 @@ All words of the book itself come from labels, because the reader reads them in 
 
 import json
 import pathlib
+import re
 from dataclasses import dataclass, field
 
 from .check import STATES
@@ -153,6 +154,9 @@ class CourseBook:
         self.labels, self.target = labels, self.join["target"]
         self.reading = next(iter(self.join["readings"]), None)
         plan = courses.languages[self.target]["files"].get("plan")
+        units = self.join["units"]
+        self.known_words = {t.lower() for u in units for w in u["words"] for t in (w["text"], *w.get("forms", ()))}
+        self.known_sentences = [s["text"].lower() for u in units for s in u["sentences"]]
         self.people = {k: v["name"] for k, v in (plan.data.get("people", {}) if plan else {}).items()}
 
     def t(self, *children):
@@ -175,20 +179,32 @@ class CourseBook:
             place = at + len(word)
         return self.t(*[x for x in (*out, text[place:]) if x])
 
-    def line(self, s, *more):
+    def told(self, text):
+        """A text for the learner. A word between `` ` `` is bold, and it has its tag when the course teaches it."""
+        parts = re.split(r"`([^`]*)`", text or "…")
+        return [p if i % 2 == 0 else el("strong", self.t(p) if self.taught(p) else p) for i, p in enumerate(parts) if p]
+
+    def taught(self, text):
+        text = text.lower().strip(" .?!。？！…")
+        return text in self.known_words or (" " in text and any(text in s for s in self.known_sentences))
+
+    def lead(self, name, text, tag="p"):
+        """A paragraph that starts with a bold label."""
+        return el(tag, el("strong", self.labels[name], self.labels["colon"]), *self.told(text)) if text else None
+
+    def line(self, s):
         name = self.people.get(s.get("who"))
-        return el("p", el("strong", self.t(name), ":") if name else None, " " if name else None, self.sentence(s), *more,
-                  kind="line")
+        return el("p", *([el("strong", self.t(name), ":"), " "] if name else []), self.sentence(s), kind="line")
 
     def meaning(self, s):
         gloss = s["gloss"] if all(s.get("gloss") or [None]) and len(s["words"]) > 1 else None
         return el("div", self.line(s), el("p", " · ".join(gloss), kind="gloss") if gloss else None,
-                  el("p", s["meaning"] or "…", kind="meaning"))
+                  el("p", *self.told(s["meaning"]), kind="meaning"))
 
     def sound(self, x):
         pairs = "; ".join(" / ".join(group) for group in x["examples"])
-        return el("p", el("strong", self.t(" / ".join(x["items"]))), ": " if x["text"] else None, x["text"],
-                  " ", self.t(pairs))
+        text = [self.labels["colon"], *self.told(x["text"])] if x["text"] else []
+        return el("p", el("strong", self.t(" / ".join(x["items"]))), *text, " ", self.t(pairs))
 
     def front(self):
         """What is different for this learner: the sounds and the grammar."""
@@ -202,14 +218,15 @@ class CourseBook:
         return out
 
     def point(self, p):
-        yours = p.get("yours")
-        return el("div", el("h2", p["title"]), el("p", el("strong", self.join["name"], ": "), p["text"]),
-                  el("p", el("strong", self.labels["yours"], ": "), yours) if yours else None)
+        name = el("strong", self.join["name"], self.labels["colon"])
+        return el("div", el("h2", *self.told(p["title"])), el("p", name, *self.told(p["text"])),
+                  self.lead("yours", p.get("yours")))
 
     def unit(self, u):
-        label, by_id = self.labels, {s["id"]: s for s in u["sentences"]}
-        out = [el("h1", self.name(u["unit"]), ": " if u["can_do"] else None, u["can_do"])]
+        label, by_id, task = self.labels, {s["id"]: s for s in u["sentences"]}, u["task"]
         scene = [by_id[i] for i in u["scene"]["lines"]]
+        can_do = [label["colon"], *self.told(u["can_do"])] if u["can_do"] else []
+        out = [el("h1", self.name(u["unit"]), *can_do)]
         if scene:
             out += [el("h2", label["dialogue"]), el("p", label["read_first"]), *map(self.line, scene),
                     el("h2", label["meaning"]), *map(self.meaning, scene)]
@@ -217,46 +234,47 @@ class CourseBook:
             out += [el("h2", label["words"]), self.words(u["words"])]
         if u["patterns"]:
             out += [el("h2", label["patterns"])]
-            for p in u["patterns"]:
-                yours = p.get("yours")
-                out += [el("h3", p.get("title") or self.t(p["form"])), el("p", el("strong", self.t(p["form"])), kind="form"),
-                        el("p", p.get("text") or "…"),
-                        el("p", el("strong", label["yours"], ": "), yours) if yours else None,
-                        *[self.meaning(by_id[i]) for i in p["examples"] if i in by_id]]
+        for p in u["patterns"]:
+            form = self.t(p["form"])
+            out += [el("h3", *self.told(p["title"])) if p.get("title") else el("h3", form),
+                    el("p", el("strong", form), kind="form"), el("p", *self.told(p.get("text"))),
+                    self.lead("yours", p.get("yours")), *[self.meaning(by_id[i]) for i in p["examples"] if i in by_id]]
         if u.get("contrast"):
             out += [el("h2", label["contrast"])]
-            for x in u["contrast"]:
-                out += [*[self.meaning(by_id[i]) for i in [x["id"]] if i in by_id], el("p", x["because"])]
+        for x in u.get("contrast", ()):
+            pair = [el("li", el("strong", label[k], label["colon"]), self.t(x[f])) for k, f in
+                    (("not", "learner_says"), ("say", "say")) if x.get(f)]
+            out += [el("p", *self.told(x["because"])), el("ul", *pair) if pair else None]
         sound = next((x for x in self.join["sounds"] if x["id"] == u.get("sound")), None)
         if sound:
             out += [el("h2", label["sound"]), self.sound(sound)]
         if u["questions"]:
             out += [el("h2", label["practice"]), el("p", label["write_answer"]),
-                    el("ol", *[el("li", q["situation"] or "…") for q in u["questions"]])]
+                    el("ol", *[el("li", *self.told(q["situation"])) for q in u["questions"]])]
         if u.get("story"):
             story = [by_id[i] for i in u["story"]["lines"]]
-            out += [el("h2", label["story"], ": ", self.t(u["story"]["title"])), *map(self.line, story),
-                    el("h3", label["meaning"]), *[el("p", s["meaning"] or "…", kind="meaning") for s in story]]
-        task = u["task"]
+            out += [el("h2", label["story"], label["colon"], self.t(u["story"]["title"])), *map(self.line, story),
+                    el("h3", label["meaning"]), *[el("p", *self.told(s["meaning"]), kind="meaning") for s in story]]
         if task.get("card"):
-            out += [el("h2", label["task"]), el("p", task["card"]), el("ul", *[el("li", g or "…") for g in task["goals"]]),
-                    el("p", el("strong", label["partner"], ": "), task["partner"]) if task.get("partner") else None]
+            out += [el("h2", label["task"]), el("p", *self.told(task["card"])),
+                    el("ul", *[el("li", *self.told(g)) for g in task["goals"]]),
+                    self.lead("partner", task.get("partner"))]
         for i, talk in enumerate(task.get("model", ()), 1):
             out += [el("h3", label["example"], f" {i}" if len(task["model"]) > 1 else None),
                     *[self.line(by_id[s]) for s in talk]]
         if u.get("culture"):
-            out += [el("h2", label["culture"]), el("p", u["culture"])]
+            out += [el("h2", label["culture"]), el("p", *self.told(u["culture"]))]
         return el("section", *out)
 
     def name(self, unit):
         level, number = unit.split("-u")
-        return f"{level.upper()}, {self.labels['unit'].format(n=int(number))}"
+        return self.labels["unit"].format(level=level.upper(), n=int(number))
 
     def words(self, words):
-        others = [r for r in self.join["readings"] if any(r in w.get("readings", {}) for w in words)]
-        head = [self.labels["word"], *[self.join["readings"][r] for r in others], self.labels["meaning"]]
+        readings = [r for r in self.join["readings"] if any(r in w.get("readings", {}) for w in words)]
+        head = [self.labels["word"], *[self.join["readings"][r] for r in readings], self.labels["meaning"]]
         rows = [el("tr", el("th", self.t(w["text"]), scope="row"),
-                   *[el("td", self.t(w.get("readings", {}).get(r, ""))) for r in others],
+                   *[el("td", self.t(w.get("readings", {}).get(r, ""))) for r in readings],
                    el("td", "; ".join(w["meanings"]) or "…")) for w in words]
         return el("table", el("thead", el("tr", *[el("th", h, scope="col") for h in head])), el("tbody", *rows))
 
@@ -264,16 +282,15 @@ class CourseBook:
         """The model answer of each question, and the mistakes that the course knows, with the reason."""
         out = [el("h1", self.labels["key"])]
         for u in self.join["units"]:
-            if not u["questions"]:
-                continue
             by_id, items = {s["id"]: s for s in u["sentences"]}, []
             for q in u["questions"]:
                 right = next(x["answers"] for x in q["lines"] if x["kind"] == "right")
                 answer = self.sentence(by_id[q["of"]]) if q["of"] in by_id else self.t(min(right, key=len))
-                wrong = [el("p", self.labels["not"], ": ", self.t(min(x["answers"], key=len)), ". ", x["text"])
-                         for x in q["lines"] if x["kind"] == "mistake" and x.get("text")]
+                wrong = [el("p", self.labels["not"], self.labels["colon"], self.t(min(x["answers"], key=len)), ". ",
+                            *self.told(x["text"])) for x in q["lines"] if x["kind"] == "mistake" and x.get("text")]
                 items.append(el("li", el("p", answer), *wrong))
-            out += [el("h2", self.name(u["unit"])), el("ol", *items)]
+            if items:
+                out += [el("h2", self.name(u["unit"])), el("ol", *items)]
         return el("section", *out) if len(out) > 1 else None
 
 
@@ -288,7 +305,8 @@ def make(courses, code=None, folder=None, labels=None, edition="", date=""):
         raise BookError(f"{labels} has labels that no book uses: {', '.join(sorted(unknown))}")
     words |= own
     info, text = chapters(folder) if folder else ({}, [])
-    scripts = {c: p["files"]["language"].data["script"] for c, p in courses.languages.items() if "language" in p["files"]}
+    files = {c: p["files"].get("language") for c, p in courses.languages.items()}
+    scripts = {c: f.data["script"] for c, f in files.items() if f and f.data}
     scripts |= info.get("scripts", {})
     missing, states = 0, [info["state"]] if info else []
     if code:
@@ -332,7 +350,7 @@ def front(book):
     """The first page: the title, the state and the edition."""
     label, missing = book.labels, book.missing
     return [el("p", book.about) if book.about else None,
-            el("p", el("strong", label["state"], ": "), label[book.state], kind="state"),
+            el("p", el("strong", label["state"], label["colon"]), label[book.state], kind="state"),
             el("p", label["missing"].format(n=missing)) if missing else None,
             el("p", label["edition"].format(edition=book.edition), f", {book.date}" if book.date else None)
             if book.edition else None,

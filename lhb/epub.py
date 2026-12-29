@@ -65,18 +65,27 @@ def write(book, path, cover=None):
     files = {"book.css": CSS}
     own = f"<p>{html(book, book.own_title)}</p>\n" if book.own_title else ""
     title = "".join(html(book, x) for x in front(book) if x)
-    files["title.xhtml"] = page(book, book.title, f"<h1>{escape(book.title, quote=False)}</h1>\n{own}{title}", "titlepage")
+    title = f"<h1>{escape(book.title, quote=False)}</h1>\n{own}{title}"
+    files["title.xhtml"] = page(book, book.title, title, "titlepage")
     links = []
     for i, chapter in enumerate(book.chapters, 1):
         name, heading = f"c{i:03}.xhtml", chapter.children[0]
         files[name] = page(book, plain(heading), html(book, chapter) + "\n", "bodymatter")
         links.append(f'<li><a href="{name}">{"".join(html(book, x) for x in heading.children)}</a></li>\n')
     label = escape(book.labels["contents"], quote=False)
-    files["nav.xhtml"] = page(book, book.labels["contents"], f'<nav epub:type="toc" id="toc" role="doc-toc">\n'
-                              f'<h1>{label}</h1>\n<ol>\n{"".join(links)}</ol>\n</nav>\n'
-                              f'<nav epub:type="landmarks" hidden="hidden">\n<ol>\n<li><a epub:type="toc" href="nav.xhtml">'
-                              f'{label}</a></li>\n<li><a epub:type="bodymatter" href="c001.xhtml">'
-                              f'{html(book, plain(book.chapters[0].children[0]))}</a></li>\n</ol>\n</nav>\n')
+    first = html(book, plain(book.chapters[0].children[0]))
+    files["nav.xhtml"] = page(book, book.labels["contents"], f"""<nav epub:type="toc" id="toc" role="doc-toc">
+<h1>{label}</h1>
+<ol>
+{"".join(links)}</ol>
+</nav>
+<nav epub:type="landmarks" hidden="hidden">
+<ol>
+<li><a epub:type="toc" href="nav.xhtml">{label}</a></li>
+<li><a epub:type="bodymatter" href="c001.xhtml">{first}</a></li>
+</ol>
+</nav>
+""")
     order = ["title", "nav", *[f"c{i:03}" for i in range(1, len(book.chapters) + 1)]]
     items = "".join(
         f'<item id="{n.rsplit(".", 1)[0]}" href="{n}" media-type="{TYPES[n.rsplit(".", 1)[1]]}"'
@@ -84,10 +93,11 @@ def write(book, path, cover=None):
     if cover:
         items += '<item id="cover" href="cover.png" media-type="image/png" properties="cover-image"/>\n'
     features = ["structuralNavigation", "tableOfContents", *(["rubyAnnotations"] if "<ruby>" in str(files) else [])]
+    number = uuid.uuid5(uuid.NAMESPACE_URL, f"language3/{book.name}/{book.language}")
     package = f"""<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="{book.tag(book.language)}">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-<dc:identifier id="id">urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, f"language3/{book.name}/{book.language}")}</dc:identifier>
+<dc:identifier id="id">urn:uuid:{number}</dc:identifier>
 <dc:title>{escape(book.title, quote=False)}</dc:title>
 <dc:language>{book.tag(book.language)}</dc:language>
 <dc:creator>Language 3.0</dc:creator>

@@ -153,7 +153,7 @@ def run_book(args):
         print(f"lhb: the data has {len(errors)} errors: run `lhb check` first", file=sys.stderr)
         return 1
     try:
-        b = book.make(courses, args.pair, args.text, args.labels, args.edition, args.date)
+        b = book.make(courses, args.pair, args.text, args.labels, args.edition, args.date or "")
         data, cover = pdf.render(b, args.fonts)
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / f"{b.name}.pdf").write_bytes(data)
@@ -164,7 +164,7 @@ def run_book(args):
     except ModuleNotFoundError as e:
         print(f"lhb: the books need `{e.name}`: install `lhb[book]`", file=sys.stderr)
         return 2
-    print(f"{b.name}: {len(b.chapters)} chapters, {b.missing} texts missing, state {b.state}, EPUB and PDF in {args.out}")
+    print(f"{b.name}: {len(b.chapters)} chapters, {b.missing} texts missing, state {b.state}")
     return 0
 
 
@@ -226,7 +226,7 @@ def parser():
     b.add_argument("--labels", type=pathlib.Path, help="the words of the book itself, in the language of the learner")
     b.add_argument("--out", type=pathlib.Path, required=True, help="the folder for the two files")
     b.add_argument("--edition", default="", help="the number of the edition, as `0.1.0`")
-    b.add_argument("--date", default="", type=day, help="the date of the edition, as `2027-01-31`")
+    b.add_argument("--date", type=day, help="the date of the edition, as `2027-01-31`")
     b.add_argument("--fonts", type=pathlib.Path, help="the folder in which the fonts are kept")
     b.set_defaults(run=run_book)
     s = sub.add_parser("status", help="show what is there, what is missing and the next step")
