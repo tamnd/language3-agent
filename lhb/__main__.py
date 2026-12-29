@@ -168,6 +168,37 @@ def run_book(args):
     return 0
 
 
+def run_export(args):
+    from . import anki, export
+    from .book import BookError
+    try:
+        if not (args.anki or args.csv):
+            raise export.ExportError("write --anki, --csv or both")
+        if args.audio and not args.audio.is_dir():
+            raise export.ExportError(f"the folder {args.audio} does not exist")
+        courses, found = Courses(args.root), {}
+        names = sorted({args.pair, *args.pair.split("-from-")})
+        errors = [p for p in check(courses, names) if p.level == "error"]
+        if errors:
+            raise export.ExportError(f"the data has {len(errors)} errors: run `lhb check` first")
+        e = export.Export(courses, args.pair, args.audio, args.labels)
+        clips, notes = sum(len(x.clips) for x in e.items), None
+        if args.anki:
+            date = args.date and datetime.datetime.fromisoformat(f"{args.date}T00:00:00+00:00")
+            found["apkg"], notes = anki.package(e, int(date.timestamp()) if date else export.changed(args.root))
+        if args.csv:
+            found["csv"] = export.table(e)
+        args.out.mkdir(parents=True, exist_ok=True)
+        for end, data in found.items():
+            (args.out / f"{args.pair}.{end}").write_bytes(data)
+    except (export.ExportError, BookError, PackError, JoinError, GrammarError, OSError) as e:
+        print(f"lhb: {e}", file=sys.stderr)
+        return 2
+    left = f", {len(e.items) - notes} with no meaning are not in the deck" if notes not in (None, len(e.items)) else ""
+    print(f"{args.pair}: {len(e.items)} words and sentences{left}, {clips} clips, state {e.state}")
+    return 0
+
+
 def day(text):
     return datetime.date.fromisoformat(text).isoformat()
 
@@ -229,6 +260,19 @@ def parser():
     b.add_argument("--date", type=day, help="the date of the edition, as `2027-01-31`")
     b.add_argument("--fonts", type=pathlib.Path, help="the folder in which the fonts are kept")
     b.set_defaults(run=run_book)
+    e = sub.add_parser("export", help="make a deck for Anki, a table as CSV, or both, from the course of a pair")
+    e.add_argument("pair", help="the pair, as `ko-from-en`")
+    e.add_argument("--anki", action="store_true", help="write the deck, as `ko-from-en.apkg`")
+    e.add_argument("--csv", action="store_true", help="write the table, as `ko-from-en.csv`")
+    e.add_argument("--out", type=pathlib.Path, default=pathlib.Path("."), metavar="FOLDER",
+                   help="write the files into this folder; the default is the folder in which you are")
+    e.add_argument("--audio", type=pathlib.Path, metavar="FOLDER",
+                   help="the clips, with one folder for each language and unit, as `ko/a1-u01`")
+    e.add_argument("--labels", type=pathlib.Path, metavar="FILE",
+                   help="the words of the deck itself, in the language of the learner, as for `lhb book`")
+    e.add_argument("--date", type=day, help="the date of the deck, as `2027-01-31`. Anki updates a note only when the "
+                   "new deck has a later date. The default is the time of the last commit in the courses")
+    e.set_defaults(run=run_export)
     s = sub.add_parser("status", help="show what is there, what is missing and the next step")
     s.add_argument("names", nargs="*", help="only these languages")
     s.set_defaults(run=run_status)
