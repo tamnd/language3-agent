@@ -16,6 +16,7 @@ from .grammar import GrammarError
 from .join import JoinError, join, pairs
 from .pack import PackError, pack
 from .reader import ReaderError, Sheet, html, report, sign, take
+from .voice import CHECKS, NOT_RUN, VoiceError, lines, speaker, voice_unit
 
 
 def run_check(args):
@@ -145,6 +146,36 @@ def run_reader(args):
     return 0
 
 
+def run_voice(args):
+    try:
+        courses = Courses(args.root)
+        language = courses.languages.get(args.code)
+        if not language or args.unit not in language["units"]:
+            raise VoiceError(f"there is no unit {args.unit} in the language {args.code}")
+        errors = [p for p in check(courses, [args.code]) if p.level == "error"]
+        if errors:
+            raise VoiceError(f"the data has {len(errors)} errors: run `lhb check {args.code}` first")
+        if not args.voice:
+            if args.out or args.engine or args.recogniser:
+                raise VoiceError("--out, --engine and --recogniser need --voice")
+            for line in lines(courses, args.code, args.unit):
+                print(f"{line.id}\t{line.text}")
+            return 0
+        if not args.out:
+            raise VoiceError("--voice needs --out: the folder with the audio of all languages")
+        found = voice_unit(courses, args.code, args.unit, speaker(args.voice, courses, args.code), args.out,
+                           args.engine, args.recogniser)
+    except (VoiceError, PackError, OSError) as e:
+        print(f"lhb: {e}", file=sys.stderr)
+        return 2
+    print("\n".join([*(f"a person accepts: {x}" for x in found.notes), *found.faults,
+                     f"{found.clips} clips, {found.made} of them new, {len(found.faults)} faults"]))
+    for name in CHECKS:
+        if left := sum(r[name] == NOT_RUN for r in found.results):
+            print(f"the check `{name}` did not run for {left} clips")
+    return 1 if found.faults else 0
+
+
 def run_book(args):
     from . import book, epub, pdf
     courses = Courses(args.root)
@@ -251,6 +282,17 @@ def parser():
     r.add_argument("--sign", action="store_true",
                    help="with --take: when the reader agrees with all lines, set the state of the unit to `read`")
     r.set_defaults(run=run_reader)
+    v = sub.add_parser("voice", help="list the clips of a unit, make them with an engine, and check them")
+    v.add_argument("code", help="the code of the language, as `vi`")
+    v.add_argument("unit", help="the unit, as `a1-u01`")
+    v.add_argument("--voice", type=pathlib.Path, metavar="FILE",
+                   help="the description of the voice. Without it, the command only lists the clips")
+    v.add_argument("--out", type=pathlib.Path, metavar="FOLDER",
+                   help="the clips, with one folder for each language and unit, as `vi/a1-u01`")
+    v.add_argument("--engine", metavar="COMMAND",
+                   help="the program that makes the clips. Without it, the command checks the clips that are there")
+    v.add_argument("--recogniser", metavar="COMMAND", help="the program that writes what it hears in each clip")
+    v.set_defaults(run=run_voice)
     b = sub.add_parser("book", help="make a book as EPUB and PDF, for a pair, from chapters in Markdown, or from both")
     b.add_argument("pair", nargs="?", help="the pair, as `ko-from-en`")
     b.add_argument("--text", type=pathlib.Path, help="a folder with book.yaml and chapters, as 01-start.md")

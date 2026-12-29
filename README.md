@@ -33,6 +33,8 @@ Go to a copy of [language3-courses](https://github.com/tamnd/language3-courses) 
 | `lhb reader ko a1-u01 --out page.html` | Makes a page for a person who speaks the language. The person reads each line of the unit and says if it is natural |
 | `lhb reader ko a1-u01 --from en --out page.html` | Makes the same page for the texts that learners read in their language |
 | `lhb reader --take answers.json` | Shows what the reader wants to change, with the file and the line |
+| `lhb voice ko a1-u01` | Lists the clips that a unit needs: each word and each sentence |
+| `lhb voice ko a1-u01 --voice s-f1.yaml --out audio --engine COMMAND` | Makes the clips with an engine of your choice, checks each clip, and writes a record for each |
 | `lhb pack ko-from-en --out packs` | Makes the files that the app downloads: the course, the audio of each unit, and an index with the size, the SHA-256 and the licence of each file |
 | `lhb book ko-from-en --out books` | Makes the course of a pair as a book, as EPUB and as PDF |
 | `lhb export ko-from-en --anki --csv` | Makes a deck for Anki and a table as CSV, with each word and each sentence of the course |
@@ -45,6 +47,40 @@ A pair, as Korean for English speakers, needs no file. The words of a language p
 The page of `lhb reader` is one HTML file. It works on a phone, needs no network and no account, and sends nothing. The reader saves a file with the answers and sends it to you. `lhb reader --take` does not change the course. When the reader agrees with all lines, add `--sign` to write their name and the state `read` into the unit. The words of the page itself are in `lhb/page/ui`, with one small file for each language.
 
 `lhb pack` takes only units that a person has read. With `--preview` it takes all units, and each file says that it is a preview. A language can have its own licence in the field `licence` of `language.yaml`, with its own file `LICENSE`. The book, the deck and the text about the licence in the pack then name it. One pack has one licence, and the command stops when a text has another one. The licence of the course is the line `SPDX-License-Identifier:` in the file `LICENSE` of the courses. When this line is not there, the pack names no licence and carries the text of `LICENSE`. The name of a pack has the hash of the file, and the same data always gives the same bytes. With `--audio FOLDER`, each folder such as `ko/a1-u01` has the clips and the file `records.yaml` with one record for each clip. [lhb/record.json](lhb/record.json) describes a record.
+
+## Clips of speech
+
+`lhb voice` has no engine and chooses no voice. An engine is a program on your computer, and a small script can connect it. The voice is a file such as `s-f1.yaml`, and [lhb/speaker.json](lhb/speaker.json) describes it:
+
+```yaml
+id: s-f1
+lang: ko
+kind: synthetic
+engine: name-of-the-engine-and-model@1.0
+licence: CC-BY-4.0
+```
+
+`--engine COMMAND` starts one time. It reads one line of JSON for each clip, with `text`, `lang`, `variety`, `voice`, `readings` and `out`. It writes each clip as a WAV file with one channel to the path `out`, and ends with the status 0. The value `variety` can be `null`, and `readings` has the pronunciation for each word when the unit has it, as pinyin.
+
+`--recogniser COMMAND` also starts one time. It reads lines of JSON with `file` and `lang`. For each clip it prints one line of JSON with `file`, the `text` that it heard, and `engine`: its own name and version. It prints nothing else.
+
+Each clip gets five checks:
+
+| Check | What it finds |
+| --- | --- |
+| `length` | Speech that is too short or too long for its text |
+| `silence` | A long silence before, after or inside the speech, or a clip with no sound |
+| `loudness` | A clip that is too quiet, too loud or clipped |
+| `ends` | A clip that starts or stops in the middle of a sound |
+| `recognised` | Other words than the text. Without a recogniser, and for a text with fewer than 6 letters, the result is `not run` |
+
+The limits are in [lhb/voice.json](lhb/voice.json), each with its reason. The checks find technical faults, and not all of them: a cut in a soft moment of the speech can pass. They do not say that a voice sounds natural, so a person who speaks the language must hear it.
+
+The clips and `records.yaml` are in a folder such as `audio/ko/a1-u01`. A second run makes only the clips that are missing, have a new text or a new engine, or failed a check. When a clip is good and a check is wrong, write the name of the person who heard it into `listener`. `lhb pack` refuses a clip with a failed check and no listener.
+
+A clip can also be the voice of a person. Then the file has `kind: person`, `release` (where the person agreed) and `made` (the day), and no `engine`. Put the WAV files into the folder and run the command without `--engine`.
+
+## Books
 
 The command `lhb book` needs two more packages, so install `lhb[book]`. The option `--text FOLDER` puts chapters in Markdown before the course, and the pair is not necessary then. The first use downloads the fonts, and `lhb` compares each font with its sha256. The same input gives the same bytes. The state of the text is on the first page.
 

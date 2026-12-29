@@ -1,0 +1,66 @@
+{
+  "silent": {
+    "value": 30,
+    "why": "dB. A moment is silence when it is this much below the loud parts of the same clip. With 35 dB, the noise of a room counted as speech in recordings of people. With 25 dB, soft ends of words counted as silence."
+  },
+  "longest": {
+    "value": 60,
+    "why": "Seconds. A clip is one word or one sentence, so a longer file is a mistake. The limit also protects the memory of the computer."
+  },
+  "letters_in_a_digit": {
+    "value": 4,
+    "why": "The English names from one to nine have 3 to 5 letters, and 4 on average."
+  },
+  "letters_in_an_ideograph": {
+    "value": 3,
+    "why": "One Chinese character is one syllable, and most syllables in pinyin have 2 to 4 letters. With this value, 200 sentences in four languages need nearly the same time for each letter."
+  },
+  "shortest_letter": {
+    "value": 0.03,
+    "why": "Seconds of speech for each letter. The fastest of 203 recordings of people had 0.044. Two voices of the engine Piper had 0.049 and more in English, and in Vietnamese nearly all words had 0.030 and more."
+  },
+  "longest_letter": {
+    "value": 0.18,
+    "why": "Seconds of speech for each letter, added to `longest_start`. Of 203 recordings of people, 2 were slower, and both were Japanese with no reading in Latin letters."
+  },
+  "longest_start": {
+    "value": 0.5,
+    "why": "Seconds. A word with one letter also needs time: people needed up to 0.42 s for it."
+  },
+  "before": {
+    "value": 1,
+    "why": "Seconds. A learner thinks that the app stopped. The clips of two voices of the engine Piper had 0.22 or less."
+  },
+  "after": {
+    "value": 1,
+    "why": "Seconds. The next line of a scene comes too late. The clips of two voices of the engine Piper had 0.29 or less."
+  },
+  "gap": {
+    "value": 1,
+    "why": "Seconds. The pause between two short sentences was 0.39 or less in the clips of two voices of the engine Piper. People who read long news sentences paused for more than 1 second in 22 of 203 recordings, so a person must hear a clip with such a pause."
+  },
+  "quietest": {
+    "value": -32,
+    "why": "dB below the loudest possible sound. The clips of two voices of the engine Piper had -20 to -9, and good recordings of words had -19 to -15. A clip below this limit is hard to hear next to the others."
+  },
+  "loudest": {
+    "value": -6,
+    "why": "dB below the loudest possible sound. The loudest good clip had -9. A pure tone has -3 at most, so speech above -6 is pressed or clipped."
+  },
+  "flat": {
+    "value": 3,
+    "why": "Samples in a row at the highest value. Good clips had 1 and recordings of people had 2 or less. Speech that is made 6 dB too loud had more than 3 in 115 of 122 clips."
+  },
+  "end": {
+    "value": -12,
+    "why": "dB against the mean level of the speech, for the first and the last 0.01 s. In 6 of 122 clips of two voices of the engine Piper the level is higher, and in 206 of 244 clips with a start or an end that we cut it is higher too. A lower limit stops many more good clips."
+  },
+  "wrong_letters": {
+    "value": 0.35,
+    "why": "The part of the letters that is different, from 0 to 1. The recogniser faster-whisper-small was above it for 6 of 88 good clips with 6 letters or more. When we compared each sentence of a unit with each other sentence, 8 of 924 pairs were below it."
+  },
+  "recognised_from": {
+    "value": 6,
+    "why": "Letters. The recogniser faster-whisper-small was wrong about 41 of 66 good clips with fewer letters, because a short word alone gives it no context. For these clips the check says `not run`, and a person must hear them."
+  }
+}
