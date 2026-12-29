@@ -1,1 +1,0 @@
-- Added: The command `lhb export` makes a deck for Anki and a table as CSV from the course of a pair, with the readings, the clips, the state and the credits. A new deck changes the notes of an old one and keeps the progress of the learner.

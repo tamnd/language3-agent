@@ -1,1 +1,0 @@
-- Added: A language can have its own licence, in the field `licence` of `language.yaml`. The check, the book, the deck and the pack use it.
