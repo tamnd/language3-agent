@@ -1,2 +1,0 @@
-- Added: The command `lhb voice` lists the clips of a unit, makes them with an engine that you choose, runs five checks on each clip, and writes one record for each clip.
-- Changed: `lhb pack` refuses a clip with a failed check when no person has heard it.
