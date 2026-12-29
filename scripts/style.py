@@ -33,7 +33,8 @@ def faults(path):
 def files(args):
     if args:
         return [pathlib.Path(a) for a in args]
-    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.md", "*.yaml", "*.yml"], check=True, capture_output=True, text=True).stdout
+    command = ["git", "ls-files", "-co", "--exclude-standard", "*.md", "*.yaml", "*.yml"]
+    out = subprocess.run(command, check=True, capture_output=True, text=True).stdout
     return [p for p in map(pathlib.Path, out.splitlines()) if p.exists()]
 
 
