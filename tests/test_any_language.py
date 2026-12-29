@@ -46,7 +46,7 @@ def test_a_language_from_zero_to_a_checked_unit(root, capsys):
          ("situations: {}", "situations: {greet-friend: Greet your friend.}"))
     edit(root / "core/points.yaml", ("grammar: {}", "grammar:\n  verb-place: {about: The place of the verb, "
                                      "values: {first: The verb is first., last: The verb is last.}}"))
-    edit(folder / "language.yaml", ("state: draft", "grammar: {verb-place: first}\nstate: draft"))
+    edit(folder / "language.yaml", ("grammar: {}", "grammar: {verb-place: first}"))
     assert run("new", "unit", "xx", "a1-u01") == 0
     assert errors(root) == []
 

@@ -13,7 +13,7 @@ Work in progress. The commands and the format can change before v1.0.
 `lhb` needs Python 3.12 or later. Each release has a wheel:
 
 ```sh
-uv tool install https://github.com/tamnd/language3-agent/releases/download/v0.0.1/lhb-0.0.1-py3-none-any.whl
+uv tool install https://github.com/tamnd/language3-agent/releases/download/v0.0.2/lhb-0.0.2-py3-none-any.whl
 ```
 
 ## Use
@@ -24,13 +24,13 @@ Go to a copy of [language3-courses](https://github.com/tamnd/language3-courses) 
 | --- | --- |
 | `lhb check` | Finds mistakes in all course files |
 | `lhb check vi vi-from-en` | Shows only the mistakes of one language and one pair |
-| `lhb new language ko --name 한국어 --english Korean --iso kor --script Kore` | Makes the files of a new language, with good first values for its script |
+| `lhb new language ko --name 한국어 --english Korean --iso kor --script Kore` | Makes the files of a new language, with good first values for its script and a list of the points of grammar to choose |
 | `lhb new unit ko a1-u01` | Makes a unit of a language |
 | `lhb new topic order-food` | Makes a topic: the ideas, the messages and the situations that all languages share |
 | `lhb new texts ko` | Makes the texts for learners who speak a language, with one empty text for each idea, message and situation |
 | `lhb join ko-from-en` | Prints the course of one pair as JSON |
 | `lhb join --out build` | Writes one JSON file for each pair into a folder |
-| `lhb status ko` | Shows what is there, what is missing and the next step |
+| `lhb status ko` | Shows what is there, what is missing, how much a unit shares with other languages, and the next step |
 
 You can run a `new` command again at any time. It adds only what is missing and does not change your text. For example, add ten ideas to a topic and run `lhb new texts ko` again. The file then gets ten empty lines, and each line has a comment that says what to write.
 
