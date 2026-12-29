@@ -1,0 +1,3 @@
+- Changed: A foreign word in a sentence of a chapter is in italics when it has the script of the book.
+- Changed: A text between two `` ` `` in a chapter, such as a key to press, has a grey background.
+- Fixed: A small table in a PDF stays on one page, and its columns use the full line.

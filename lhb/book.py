@@ -132,6 +132,15 @@ def chapters(folder):
     return info, [markdown(p.read_text(encoding="utf-8"), p.name) for p in sorted(folder.glob("[0-9]*.md"))]
 
 
+def mark(node, same):
+    """Mark each foreign word in a sentence that has the script of the book, so that the book shows it in italics."""
+    for x in node.children:
+        if isinstance(x, Node) and x.tag == "span" and x.attrs["lang"] in same:
+            x.attrs["kind"] = "word"
+        elif isinstance(x, Node) and x.tag not in ("h1", "h2", "h3", "table"):
+            mark(x, same)
+
+
 # The course of a pair
 
 def ruby(word, reading):
@@ -316,6 +325,8 @@ def make(courses, code=None, folder=None, labels=None, edition="", date=""):
     files = {c: p["files"].get("language") for c, p in courses.languages.items()}
     scripts = {c: f.data["script"] for c, f in files.items() if f and f.data}
     scripts |= info.get("scripts", {})
+    for chapter in text:
+        mark(chapter, {c for c, script in scripts.items() if script == scripts.get(info["language"], "Latn")})
     missing, states = 0, [info["state"]] if info else []
     if code:
         course = CourseBook(courses, code, words)

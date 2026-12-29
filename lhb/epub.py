@@ -20,6 +20,8 @@ h1 { font-size: 1.5em; } h2 { font-size: 1.2em; } h3 { font-size: 1em; }
 p.line { margin: 0.7em 0 0; } p.gloss { margin: 0; font-size: 0.8em; } p.meaning { margin: 0 0 0.7em; }
 p.state { border: 1px solid; padding: 0.5em; }
 p.form { font-size: 1.1em; }
+span.word { font-style: italic; }
+code { background: #e8e8e8; color: #000; padding: 0 0.2em; }
 ruby { ruby-position: over; } rt { font-size: 0.5em; }
 table { border-collapse: collapse; width: 100%; }
 th, td { border-bottom: 1px solid; padding: 0.3em 0.6em 0.3em 0; text-align: left; vertical-align: top; }
