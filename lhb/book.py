@@ -179,6 +179,10 @@ class CourseBook:
             place = at + len(word)
         return self.t(*[x for x in (*out, text[place:]) if x])
 
+    def form(self, text):
+        """The form of a pattern. A name in brackets, as `[thing]`, is in the language of the reader."""
+        return [x if x.startswith("[") else self.t(x) for x in re.split(r"(\[[^\[\]]+\])", text) if x]
+
     def told(self, text):
         """A text for the learner. A word between `` ` `` is bold, and it has its tag when the course teaches it."""
         parts = re.split(r"`([^`]*)`", text or "…")
@@ -204,7 +208,8 @@ class CourseBook:
     def sound(self, x):
         pairs = "; ".join(" / ".join(group) for group in x["examples"])
         text = [self.labels["colon"], *self.told(x["text"])] if x["text"] else []
-        return el("p", el("strong", self.t(" / ".join(x["items"]))), *text, " ", self.t(pairs))
+        items = [name if own else self.t(name) for name, own in zip(x["items"], x["named"], strict=True)]
+        return el("p", el("strong", *[y for i in items for y in (" / ", i)][1:]), *text, " ", self.t(pairs))
 
     def front(self):
         """What is different for this learner: the sounds and the grammar."""
@@ -227,6 +232,8 @@ class CourseBook:
         scene = [by_id[i] for i in u["scene"]["lines"]]
         can_do = [label["colon"], *self.told(u["can_do"])] if u["can_do"] else []
         out = [el("h1", self.name(u["unit"]), *can_do)]
+        if u["state"] in ("draft", "checked"):
+            out += [el("p", el("em", label["unread"]))]
         if scene:
             out += [el("h2", label["dialogue"]), el("p", label["read_first"]), *map(self.line, scene),
                     el("h2", label["meaning"]), *map(self.meaning, scene)]
@@ -235,9 +242,9 @@ class CourseBook:
         if u["patterns"]:
             out += [el("h2", label["patterns"])]
         for p in u["patterns"]:
-            form = self.t(p["form"])
-            out += [el("h3", *self.told(p["title"])) if p.get("title") else el("h3", form),
-                    el("p", el("strong", form), kind="form"), el("p", *self.told(p.get("text"))),
+            form = self.form(p["form"])
+            out += [el("h3", *self.told(p["title"])) if p.get("title") else el("h3", *form),
+                    el("p", el("strong", *form), kind="form"), el("p", *self.told(p.get("text"))),
                     self.lead("yours", p.get("yours")), *[self.meaning(by_id[i]) for i in p["examples"] if i in by_id]]
         if u.get("contrast"):
             out += [el("h2", label["contrast"])]

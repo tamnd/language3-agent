@@ -1,0 +1,3 @@
+- Added: A name between `[` and `]` in a pattern or a contrast of sounds, as `[thing]`, is an id of `terms` in `core/points.yaml`. `lhb join` puts the word of the learner in its place, `lhb check` finds an unknown id, and `lhb new texts` adds an empty text for it. In the joined course, `named` says which items of a sound are in the language of the learner. A single letter, as `[A]`, needs no text.
+- Fixed: In a table of a book, a long word does not touch the next column.
+- Added: In a book, each unit that no person has read says so under its title. The words come from the label `unread`.

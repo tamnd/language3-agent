@@ -45,7 +45,8 @@ def test_a_language_from_zero_to_a_checked_unit(root, capsys):
          ("messages: {}", "messages: {hello-friend: Hello friend., friend: Friend.}"),
          ("situations: {}", "situations: {greet-friend: Greet your friend.}"))
     edit(root / "core/points.yaml", ("grammar: {}", "grammar:\n  verb-place: {about: The place of the verb, "
-                                     "values: {first: The verb is first., last: The verb is last.}}"))
+                                     "values: {first: The verb is first., last: The verb is last.}}"),
+         ("terms: {}", "terms: {thing: The thing that a person sees.}"))
     edit(folder / "language.yaml", ("grammar: {}", "grammar: {verb-place: first}"))
     assert run("new", "unit", "xx", "a1-u01") == 0
     assert errors(root) == []
@@ -80,7 +81,8 @@ def test_a_language_from_zero_to_a_checked_unit(root, capsys):
          ('  greet-friend: ""', "  greet-friend: Greet your friend."))
     edit(texts / "points.yaml", ("state: draft", "state: checked"), ('  verb-place: ""', "  verb-place: The verb"),
          ('  verb-place.first: ""', "  verb-place.first: Say the verb first."),
-         ('  verb-place.last: ""', "  verb-place.last: Say the verb last."))
+         ('  verb-place.last: ""', "  verb-place.last: Say the verb last."),
+         ('  thing: ""', "  thing: the thing"))
     edit(texts / "course.yaml", ("state: draft", "state: checked"), ('"?"', "You learn {language}."),
          ('xx: ""', "xx: Testish"), ('en: ""', "en: English"))
     capsys.readouterr()

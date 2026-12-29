@@ -10,3 +10,4 @@ sounds: {short-a: A short vowel.}
 notes:
   older-seller: The word for you does not fit an older seller.
   you-give: The learner gives the thing.
+terms: {thing: The thing that a person wants., person: The person who gets it., short: A short sound.}

@@ -8,6 +8,7 @@
   "read": "A person who speaks the language has read this book.",
   "heard": "A person who speaks the language has read this book, and the sounds are recorded.",
   "tried": "A person who speaks the language has read this book, and learners have used it.",
+  "unread": "No person who speaks the language has read this unit.",
   "missing": "Texts that are not written yet: {n}. The sign … stands in their place.",
   "edition": "Edition {edition}",
   "about_language": "Your language and this language",

@@ -51,6 +51,17 @@ def test_only_the_differences_of_the_two_languages(shared):
     assert join(Courses(shared), "vi-from-en")["sounds"][0]["hard"] is False
 
 
+def test_a_name_in_brackets_is_in_the_language_of_the_learner(shared):
+    edit(shared / "languages/vi/sounds.yaml", ("items: [a, â]", "items: ['[short]', â]"))
+    course = join(Courses(shared), "vi-from-en")
+    assert course["units"][0]["patterns"][0]["form"] == "cho + [who gets it] + [the thing]"
+    assert (course["sounds"][0]["items"], course["sounds"][0]["named"]) == (["short sound", "â"], [True, False])
+    edit(shared / "languages/en/texts/points.yaml", ("thing: the thing, ", ""))
+    course = join(Courses(shared), "vi-from-en")
+    assert course["units"][0]["patterns"][0]["form"] == "cho + [who gets it] + [thing]"
+    assert "terms: thing" in course["missing"]
+
+
 def test_the_state_is_the_lower_state(shared):
     assert join(Courses(shared), "vi-from-en")["units"][0]["state"] == "checked"
     edit(shared / "languages/en/texts/topics/order-food.yaml", ("state: checked", "state: draft"))

@@ -112,7 +112,8 @@ notes: {}
         fill(root, f"{folder}/points.yaml", {
             "titles": {p: d["about"] for p, d in grammar.items()},
             "grammar": {f"{p}.{v}": text for p, d in grammar.items() for v, text in d["values"].items()},
-            "sounds": courses.points.data["sounds"], "notes": courses.points.data["notes"]}, log)
+            "sounds": courses.points.data["sounds"], "notes": courses.points.data["notes"],
+            "terms": courses.points.data.get("terms", {})}, log)
     for name, file in courses.topics.items():
         d = file.data
         task = d.get("task")
@@ -131,7 +132,7 @@ def topic(root, name):
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
         raise NewError(f"`{name}` is not a name of a topic, as `order-food`")
     log = []
-    write(root, "core/points.yaml", "schema: 1\ngrammar: {}\nsounds: {}\nnotes: {}\n", log)
+    write(root, "core/points.yaml", "schema: 1\ngrammar: {}\nsounds: {}\nnotes: {}\nterms: {}\n", log)
     write(root, f"core/topics/{name}.yaml", f"""\
 # These texts are for writers. The learner reads the texts in languages/<code>/texts/topics/{name}.yaml.
 schema: 1

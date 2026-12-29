@@ -5,7 +5,7 @@ No file has to exist for the pair. When `pairs/<pair>/` has a text, it stands in
 
 import re
 
-from .check import POINTS, STATES
+from .check import PLACE, POINTS, STATES
 from .grammar import read
 
 # The fields of language.yaml that a program needs to compare an answer with the correct ones.
@@ -55,6 +55,10 @@ class Join:
             self.missing.append(f"{group}: {name}")
         return found or None
 
+    def term(self, name):
+        """The learner's word for a name in brackets. A name with no text stays as it is."""
+        return self.text("terms", name) or name
+
     def course(self):
         language, course = self.goal["files"]["language"].data, self.learner["texts"].get("course")
         d = course.data if course else {}
@@ -81,7 +85,10 @@ class Join:
         for x in self.goal["files"]["sounds"].data["contrasts"]:
             point = x.get("point")
             text = extra.get(x["id"]) or (self.text("sounds", point) if point else None)
-            out.append({**{k: x[k] for k in ("id", "kind", "items", "examples")},
+            names = [PLACE.fullmatch(i) for i in x["items"]]
+            out.append({"id": x["id"], "kind": x["kind"], "examples": x["examples"],
+                        "items": [self.term(m[1]) if m else i for i, m in zip(x["items"], names, strict=True)],
+                        "named": [bool(m) for m in names],      # True: the item is in the language of the learner
                         "hard": x["id"] in extra or bool(point and point not in known), "text": text})
         return out
 
@@ -131,7 +138,8 @@ class Join:
         def pattern(p):
             better = extra.get("patterns", {}).get(p["id"], {})
             shared = self.point(p["point"]) if p.get("point") and not better else {}
-            return {**{k: p[k] for k in ("id", "form", "examples")}, **shared, **better}
+            form = PLACE.sub(lambda m: f"[{self.term(m[1])}]", p["form"])
+            return {"id": p["id"], "form": form, "examples": p["examples"], **shared, **better}
 
         def question(q):
             lines = [{"kind": x.kind, "note": x.note, "answers": x.answers} for x in read(q["answers"], self.c.sets)]

@@ -64,6 +64,8 @@ def test_the_small_course_has_no_errors(copy):
     (LANGUAGE, "articles: none", "articles: two-forms", "has no value `two-forms` for `articles`"),
     (LANGUAGE, "has_sounds: []", "has_sounds: [short-b]", "is it `short-a`?"),
     (SOUNDS, "point: short-a", "point: short-b", "is it `short-a`?"),
+    (SOUNDS, "items: [a, â]", "items: [a, '[shortt]']", "core/ has no `shortt` in `terms`: is it `short`?"),
+    (UNIT, "+ [thing]", "+ [things]", "core/ has no `things` in `terms`: is it `thing`?"),
     (TOPIC, "topic: order-food", "topic: order-foot", "the file is order-food.yaml"),
     (TEXTS, "tea: tea,", "tea: tea, coffee: coffee,", "core/ has no `coffee` in `ideas` of order-food"),
     (TEXTS, "tea: tea,", "tea: '',", "the text is empty"),
@@ -108,6 +110,11 @@ def change(path, old, new):
 
 def notes(root):
     return [str(p) for p in check(Courses(root)) if p.level == "note"]
+
+
+def test_a_single_letter_in_brackets_needs_no_text(copy):
+    change(copy / UNIT, "+ [thing]", "+ [A]")
+    assert errors(copy) == []
 
 
 def test_a_draft_can_have_empty_texts(copy):

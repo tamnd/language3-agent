@@ -16,7 +16,8 @@ NEW_WORDS = {"a1": 35, "a2": 35, "b1": 50, "b2": 80, "c1": 80, "c2": 80}
 SENTENCE = {"a1": 12, "a2": 18}
 NEW_PATTERNS, STORY_WORDS = 4, 5
 GROUPS = ("ideas", "messages", "situations")
-POINTS = ("titles", "grammar", "sounds", "notes")
+POINTS = ("titles", "grammar", "sounds", "notes", "terms")
+PLACE = re.compile(r"\[([^\[\]]{2,})\]")      # a name in brackets, as `[thing]`. A single letter, as `[A]`, is no name
 QUOTED = re.compile(r"`[^`]*`|\"[^\"]*\"")
 
 
@@ -125,6 +126,8 @@ class Check:
             for contrast in sounds.data["contrasts"]:
                 if contrast.get("point"):
                     self.known(sounds, contrast["id"], "sounds", contrast["point"])
+                for name in (m[1] for item in contrast["items"] if (m := PLACE.fullmatch(item))):
+                    self.known(sounds, contrast["id"], "terms", name)
                 self.identity(ids, code, sounds, contrast["id"])
                 for group in contrast["examples"]:
                     self.letters(sounds, contrast["id"], rules, group)
@@ -307,8 +310,8 @@ class Check:
                 self.core_ids["titles"][point] = "points"
                 self.values[point] = set(d["values"])
                 self.core_ids["grammar"].update({f"{point}.{v}": "points" for v in d["values"]})
-            for group in ("sounds", "notes"):
-                self.core_ids[group].update(dict.fromkeys(file.data[group], "points"))
+            for group in ("sounds", "notes", "terms"):
+                self.core_ids[group].update(dict.fromkeys(file.data.get(group, ()), "points"))
 
     def known(self, file, record, group, name):
         """True when the core has this id. It also remembers that a language needs a text for it."""
@@ -348,6 +351,8 @@ class Check:
             else:
                 self.add(f, s["id"], "the sentence has no `says`", level)
         for p in d["patterns"]:
+            for name in PLACE.findall(p["form"]):
+                self.known(f, p["id"], "terms", name)
             point = p.get("point")
             if not point:
                 self.add(f, p["id"], "the pattern has no `point`", level)
