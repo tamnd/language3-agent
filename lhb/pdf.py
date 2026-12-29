@@ -67,6 +67,8 @@ def shares(columns):
     Each of the others first gets the place for its longest word, because a word that cannot break goes over the edge.
     """
     longest = [max(map(size, column)) for column in columns]
+    if max(longest) <= 14:      # all columns are short, so they share the full line
+        return [f"{n + 4}fr" for n in longest]
     # A line can break between two wide letters, so such a text needs little place.
     words = [max((size(w) for x in column for w in re.split(r"[\s\-]+|(?<=[^\x00-\u2e7f])", x) if w), default=1)
              for column in columns]
@@ -115,7 +117,8 @@ class Writer:
             base = "".join(self.one(c) for c in node.children[:-1])
             return f"#rb([{base}], [{self.inside(node.children[-1])}]);"
         if tag == "code":
-            return f"#raw({json.dumps(node.children[0], ensure_ascii=False)});"
+            text = json.dumps(node.children[0], ensure_ascii=False)
+            return f'#highlight(fill: rgb("#e8e8e8"), extent: 1.5pt, radius: 1.5pt)[#raw({text});];'
         if tag == "br":
             return "#linebreak();"
         x = self.inside(node)
@@ -129,7 +132,8 @@ class Writer:
         if tag == "div":
             return f"#block(breakable: false)[{x}];\n"
         if tag == "span":
-            return f"#text({self.look(node.attrs['lang'])})[{x}];"
+            style = ', style: "italic"' if node.attrs.get("kind") == "word" else ""
+            return f"#text({self.look(node.attrs['lang'])}{style})[{x}];"
         if tag == "a":
             return f"#link({json.dumps(node.attrs['href'])})[{x}];"
         return {"strong": "#strong", "em": "#emph", "blockquote": "#quote(block: true)"}[tag] + f"[{x}];"
@@ -142,8 +146,10 @@ class Writer:
         wide = ", ".join(shares([[letters(row.children[i]) for row in (head[0], *body)] for i in range(columns)]))
         line = "table.hline(stroke: 0.5pt)"
         rows = [",".join(cells[i:i + columns]) for i in range(0, len(cells), columns)]
-        return (f"#table(columns: ({wide}), table.header({top}), {line},"
-                f"{f', {line}, '.join(rows)}, {line});\n")
+        # A small table stays on one page. A long one can continue on the next page, with its first line again.
+        long = "true" if len(rows) > 12 else "false"
+        return (f"#block(breakable: {long})[#table(columns: ({wide}), table.header({top}), {line},"
+                f"{f', {line}, '.join(rows)}, {line});];\n")
 
     def paragraph(self, node, x):
         kind = node.attrs.get("kind")

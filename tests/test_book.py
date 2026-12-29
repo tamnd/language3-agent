@@ -121,6 +121,18 @@ def test_the_state_is_at_the_front(root, text, tmp_path):
     assert book.make(Courses(root), "qaa-from-en", text).state == "draft"
 
 
+def test_a_foreign_word_stands_out_in_a_sentence(root, text, tmp_path):
+    (text / "01-start.md").write_text('# A <span lang="qaa">mi</span>\n\nSay <span lang="qaa">ulu</span>, `x`.\n\n'
+                                      '| A |\n| - |\n| <span lang="qaa">mi</span> |\n')
+    made = book.make(Courses(root), folder=text)
+    page = pages(made, tmp_path)["EPUB/c001.xhtml"]
+    assert page.count('class="word"') == 1 and 'class="word">ulu</span>' in page
+    assert pdf.render(made, plain=True)[0].startswith(b"%PDF")
+    # Letters of another script stand out without help.
+    (text / "book.yaml").write_text("{state: draft, language: en, name: moon, title: The moon, scripts: {qaa: Hans}}")
+    assert 'class="word"' not in pages(book.make(Courses(root), folder=text), tmp_path)["EPUB/c001.xhtml"]
+
+
 def test_a_name_needs_no_meaning(root, tmp_path):
     file = root / "languages/qaa/units/a1-u01.yaml"
     data = json.loads(file.read_text())
@@ -138,7 +150,7 @@ def test_the_files_are_well_formed_and_name_their_languages(root, text, tmp_path
         if name.endswith(("xhtml", "opf", "xml")):
             ET.fromstring(x)
     assert next(iter(parts)) == "mimetype"
-    assert '<span lang="qaa" xml:lang="qaa">ulu</span> <em>now</em>' in parts["EPUB/c001.xhtml"]
+    assert '<span lang="qaa" xml:lang="qaa" class="word">ulu</span> <em>now</em>' in parts["EPUB/c001.xhtml"]
     assert "2027-01-31T00:00:00Z" in parts["EPUB/package.opf"]
     assert "Edition 0.1.0, 2027-01-31" in parts["EPUB/title.xhtml"]
     with zipfile.ZipFile(tmp_path / "x.epub") as z:
