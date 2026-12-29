@@ -1,0 +1,1 @@
+- Fixed: The README names Sindarin as one of the first languages.
