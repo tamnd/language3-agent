@@ -13,6 +13,7 @@ from .check import check
 from .data import Courses, find_root
 from .grammar import GrammarError
 from .join import JoinError, join, pairs
+from .pack import PackError, pack
 from .reader import ReaderError, Sheet, html, report, sign, take
 
 
@@ -85,6 +86,32 @@ def run_join(args):
     return 1 if missing and args.complete else 0
 
 
+def run_pack(args):
+    courses = Courses(args.root)
+    try:
+        if args.audio and not args.audio.is_dir():
+            raise PackError(f"the folder {args.audio} does not exist")
+        found, codes = {}, args.codes or pairs(courses)
+        if not codes:
+            raise PackError("there is no pair here yet")
+        names = sorted({n for code in codes for n in (code, *code.split("-from-"))})
+        errors = [p for p in check(courses, names) if p.level == "error"]
+        if errors:
+            raise PackError(f"the data has {len(errors)} errors: run `lhb check` first")
+        for code in codes:
+            found[code] = pack(courses, code, args.audio, args.preview)
+        args.out.mkdir(parents=True, exist_ok=True)
+        for code, (files, units) in found.items():
+            for name, data in files.items():
+                (args.out / name).write_bytes(data)
+            sounds = sum(name.endswith(".zip") for name in files)
+            print(f"{code}: {len(units)} units, {sounds} of them with audio, {sum(map(len, files.values()))} bytes")
+    except (PackError, JoinError, GrammarError, OSError) as e:
+        print(f"lhb: {e}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def run_reader(args):
     try:
         found = take(args.take) if args.take else None
@@ -147,6 +174,14 @@ def parser():
     j.add_argument("--out", type=pathlib.Path, help="write one JSON file for each pair into this folder")
     j.add_argument("--complete", action="store_true", help="end with an error when a text is missing")
     j.set_defaults(run=run_join)
+    k = sub.add_parser("pack", help="make the files that the app downloads: the course, the audio and an index")
+    k.add_argument("codes", nargs="*", help="the pairs, as `ko-from-en`. No pair means all pairs")
+    k.add_argument("--out", type=pathlib.Path, required=True, metavar="FOLDER", help="write the files into this folder")
+    k.add_argument("--audio", type=pathlib.Path, metavar="FOLDER",
+                   help="the clips, with one folder for each language and unit, as `ko/a1-u01`")
+    k.add_argument("--preview", action="store_true",
+                   help="also take the units that no reader has read. The files say that they are a preview")
+    k.set_defaults(run=run_pack)
     r = sub.add_parser("reader", help="make the page for a reader of a unit, or read the answers that come back")
     r.add_argument("code", nargs="?", help="the code of the language, as `vi`")
     r.add_argument("unit", nargs="?", help="the unit, as `a1-u01`")

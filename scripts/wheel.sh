@@ -21,6 +21,7 @@ start=$SECONDS
 "$lhb" check
 "$lhb" status am
 "$lhb" join am-from-en >/dev/null
+"$lhb" pack am-from-en --preview --out packs >/dev/null
 test -f "$(dirname "$("$work/venv/bin/python" -c 'import lhb; print(lhb.__file__)')")/page/reader.html"
 seconds=$((SECONDS - start))
 test "$seconds" -lt 60 || { echo "wheel: a new language took ${seconds} seconds, and the limit is 60"; exit 1; }
