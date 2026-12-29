@@ -66,11 +66,15 @@ def course_pack(courses, code, preview=False):
         if course["missing"]:
             raise PackError(f"{code}: {len(course['missing'])} texts are missing: {', '.join(course['missing'][:5])}")
     name, text = licence(courses.root)
+    own = course.get("licence", name)
+    if own != name:
+        # The language has its own licence, and its folder says what the licence is for.
+        text = "\n".join(x for x in (text, licence(courses.root / "languages" / course["target"])[1]) if x)
     for unit in course["units"]:
         for x in (*unit["words"], *unit["sentences"]):
-            if x.get("licence", name) != name:
+            if x.get("licence", own) != own:
                 raise PackError(f"{code}: `{x['id']}` has the licence {x['licence']}, and the course has "
-                                f"{name or 'no licence yet'}: one pack has one licence")
+                                f"{own or 'no licence yet'}: one pack has one licence")
     value = {"schema": SCHEMA, "preview": preview, "licence": name, "notice": text, "course": course}
     return encode(value), name, course
 

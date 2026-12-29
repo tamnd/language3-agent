@@ -11,7 +11,7 @@ import re
 import subprocess
 from dataclasses import dataclass, field
 
-from .book import Book, CourseBook, el, labels_of, scripts_of
+from .book import Book, CourseBook, el, labels_of, licence_of, scripts_of
 from .epub import html, plain
 from .join import lowest
 from .pack import licence, ready, records
@@ -58,7 +58,7 @@ class Export:
         self.state = lowest([c["state"], *[u["state"] for u in c["units"]]])
         self.book = Book(code, c["title"], self.source, scripts_of(courses), self.labels, self.state)
         name, _ = licence(courses.root)
-        self.licence = self.labels["licence"] or name or self.labels["no_licence"]
+        self.licence = licence_of(c, self.labels, self.labels["licence"] or name or self.labels["no_licence"])
         self.items = [x for u in c["units"] for x in self.unit(u)]
         if not self.items:
             raise ExportError(f"{code}: the course has no words and no sentences yet")

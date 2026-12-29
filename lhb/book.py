@@ -326,6 +326,14 @@ def scripts_of(courses):
     return {c: f.data["script"] for c, f in files.items() if f and f.data}
 
 
+def licence_of(course, words, main):
+    """The licence of a course. When its language has a licence of its own, a second sentence says so."""
+    if "licence" not in course:
+        return main
+    own = words["licence_language"].format(language=course["name"], licence=course["licence"])
+    return f"{main}{'' if not main or main.endswith('。') else ' '}{own}"
+
+
 def make(courses, code=None, folder=None, labels=None, edition="", date=""):
     """The book of a pair, the book of a folder with chapters, or both in one book."""
     if not code and not folder:
@@ -341,7 +349,8 @@ def make(courses, code=None, folder=None, labels=None, edition="", date=""):
         c = course.join
         if info and info["language"] != c["source"]:
             raise BookError(f"the chapters are in `{info['language']}`, and the learner reads `{c['source']}`")
-        info = {"name": code, "title": c["title"], "about": c["about"], "language": c["source"]} | info
+        info = {"name": code, "title": c["title"], "about": c["about"], "language": c["source"],
+                "licence": licence_of(c, words, words["licence"])} | info
         own_title = None if c["own_name"] in info["title"] else Node("span", [c["own_name"]], {"lang": c["target"]})
         states += [c["state"], *[u["state"] for u in c["units"]]]
         text = [*text, *course.front(), *map(course.unit, c["units"]), course.key()]

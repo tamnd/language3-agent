@@ -74,6 +74,7 @@ class Join:
             "readings": {r: d.get("readings", {}).get(r) or r for r in language.get("readings", {})},
             "rules": {k: language[k] for k in RULES if k in language},
             "state": lowest([language["state"], *states]),
+            **({"licence": language["licence"]} if "licence" in language else {}),
             "sounds": self.sounds(extra.get("sounds", {})),
             "grammar": self.differences(),
         }
