@@ -79,8 +79,8 @@ def course_pack(courses, code, preview=False):
     return encode(value), name, course
 
 
-def records(folder, language):
-    """The records of a folder with audio, in the order of their ids, each with the path of its clip."""
+def listed(folder):
+    """What the file with the records says, as a list. The clips are not looked at."""
     where = f"{folder.parent.name}/{folder.name}"
     try:
         # A date in YAML becomes a text again.
@@ -93,6 +93,12 @@ def records(folder, language):
     except jsonschema.ValidationError as e:
         place = "/".join(map(str, e.absolute_path)) or "the file"
         raise PackError(f"{where}/{RECORDS}: {place}: {e.message[:200]}") from None
+    return where, found
+
+
+def records(folder, language):
+    """The records of a folder with audio, in the order of their ids, each with the path of its clip."""
+    where, found = listed(folder)
     clips = {}
     for path in sorted(folder.iterdir()):
         if path.suffix in CLIPS and clips.setdefault(path.stem, path) != path:
@@ -106,6 +112,10 @@ def records(folder, language):
             raise PackError(f"{where}: `{name}` has a record and no clip")
         if r["lang"] != language:
             raise PackError(f"{where}: `{name}` is a clip of the language `{r['lang']}`")
+        bad = [check for check, result in r.get("checks", {}).items() if result == "fail"]
+        if bad and not r.get("listener"):
+            raise PackError(f"{where}: `{name}` failed a check ({', '.join(bad)}), and the record has no `listener`: "
+                            "make the clip again, or let a person hear it")
         out[name] = (r, clips[name])
     if alone := [x for x in clips if x not in out]:
         raise PackError(f"{where}: `{alone[0]}` has a clip and no record")
