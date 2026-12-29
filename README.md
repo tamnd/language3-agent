@@ -35,6 +35,7 @@ Go to a copy of [language3-courses](https://github.com/tamnd/language3-courses) 
 | `lhb reader --take answers.json` | Shows what the reader wants to change, with the file and the line |
 | `lhb pack ko-from-en --out packs` | Makes the files that the app downloads: the course, the audio of each unit, and an index with the size, the SHA-256 and the licence of each file |
 | `lhb book ko-from-en --out books` | Makes the course of a pair as a book, as EPUB and as PDF |
+| `lhb export ko-from-en --anki --csv` | Makes a deck for Anki and a table as CSV, with each word and each sentence of the course |
 | `lhb status ko` | Shows what is there, what is missing, how much a unit shares with other languages, and the next step |
 
 You can run a `new` command again at any time. It adds only what is missing and does not change your text. For example, add ten ideas to a topic and run `lhb new texts ko` again. The file then gets ten empty lines, and each line has a comment that says what to write.
@@ -46,6 +47,12 @@ The page of `lhb reader` is one HTML file. It works on a phone, needs no network
 `lhb pack` takes only units that a person has read. With `--preview` it takes all units, and each file says that it is a preview. One pack has one licence, and the command stops when a text has another one. The licence of the course is the line `SPDX-License-Identifier:` in the file `LICENSE` of the courses. When this line is not there, the pack names no licence and carries the text of `LICENSE`. The name of a pack has the hash of the file, and the same data always gives the same bytes. With `--audio FOLDER`, each folder such as `ko/a1-u01` has the clips and the file `records.yaml` with one record for each clip. [lhb/record.json](lhb/record.json) describes a record.
 
 The command `lhb book` needs two more packages, so install `lhb[book]`. The option `--text FOLDER` puts chapters in Markdown before the course, and the pair is not necessary then. The first use downloads the fonts, and `lhb` compares each font with its sha256. The same input gives the same bytes. The state of the text is on the first page.
+
+`lhb export` takes all units, and each card and each row says when no person has read its unit. The deck has two cards for each word and each sentence: from the text to the meaning, and from the meaning to the text. A card shows the reading above the text, plays the clips, and has the credits below. A word with no meaning, such as a name, is only in the table. The licence is the text `licence` in the file of `--labels`, as in the books. When this text is not there, it is the line `SPDX-License-Identifier:` in `LICENSE`. When this line is not there, the deck says that the licence is not chosen yet. With `--audio FOLDER` the clips go into the deck, and the folder is the same as for `lhb pack`. The table has only the paths of the clips.
+
+You can import a new deck over an old one. Anki changes the notes, adds the new ones, and keeps the progress of the learner. It changes a note only when the new deck has a later date. The date is the time of the last commit in the courses, or the day of `--date 2027-01-31`. So when you add clips and the courses have no new commit, give a later `--date`. Do not change the name of the deck in Anki, because Anki finds the deck by its name. The same input and the same date give the same bytes.
+
+The table is UTF-8 with a mark at the start, so that a spreadsheet finds the right letters. A spreadsheet runs a cell that starts with `=`, `+`, `-`, `@`, a tab or a new line as a formula. The table has the sign `'` before such a cell, so the cell stays a text. A program that reads the table removes one `'` when one of these signs comes after it. In Python, read the table with the encoding `utf-8-sig`.
 
 The program has no rule for one language by name. It reads the rules from `language.yaml`, so a new language needs no change of the program. The tests make a language that does not exist to prove this.
 

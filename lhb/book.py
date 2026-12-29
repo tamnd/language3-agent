@@ -311,20 +311,28 @@ class CourseBook:
         return el("section", *out) if len(out) > 1 else None
 
 
+def labels_of(path=None):
+    """The words of the program itself, in English or in the language of a file with labels."""
+    words = json.loads((HERE / "labels.json").read_text(encoding="utf-8"))
+    own = load(path) if path else {}
+    unknown = set(own) - set(words)
+    if unknown:
+        raise BookError(f"{path} has labels that no book uses: {', '.join(sorted(unknown))}")
+    return words | own
+
+
+def scripts_of(courses):
+    files = {c: p["files"].get("language") for c, p in courses.languages.items()}
+    return {c: f.data["script"] for c, f in files.items() if f and f.data}
+
+
 def make(courses, code=None, folder=None, labels=None, edition="", date=""):
     """The book of a pair, the book of a folder with chapters, or both in one book."""
     if not code and not folder:
         raise BookError("a book needs a pair, as `ko-from-en`, or a folder with chapters: `--text FOLDER`")
-    words = json.loads((HERE / "labels.json").read_text(encoding="utf-8"))
-    own = load(labels) if labels else {}
-    unknown = set(own) - set(words)
-    if unknown:
-        raise BookError(f"{labels} has labels that no book uses: {', '.join(sorted(unknown))}")
-    words |= own
+    words = labels_of(labels)
     info, text = chapters(folder) if folder else ({}, [])
-    files = {c: p["files"].get("language") for c, p in courses.languages.items()}
-    scripts = {c: f.data["script"] for c, f in files.items() if f and f.data}
-    scripts |= info.get("scripts", {})
+    scripts = scripts_of(courses) | info.get("scripts", {})
     for chapter in text:
         mark(chapter, {c for c, script in scripts.items() if script == scripts.get(info["language"], "Latn")})
     missing, states = 0, [info["state"]] if info else []
