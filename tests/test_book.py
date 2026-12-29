@@ -197,6 +197,12 @@ def test_a_font_is_the_font_that_the_program_names(tmp_path, monkeypatch):
     assert not list(tmp_path.iterdir())
 
 
+def test_long_columns_share_the_width_of_the_page():
+    long = "One new thing: a dialogue or a pattern"
+    assert pdf.shares([["Minutes", "4"], ["What you do", long], ["Why", long]]) == ["auto", "38fr", "38fr"]
+    assert pdf.shares([["Word", "語" * 8], ["Meaning", "x" * 90]]) == ["16fr", "45fr"]
+
+
 def test_no_text_can_be_code():
     made = book.Book("x", "x", "en", {}, {}, "draft")
     assert pdf.Writer(made).one(el("p", '#read("x"); \\ "')) == '#par[#"#read(\\"x\\"); \\\\ \\"";];\n'

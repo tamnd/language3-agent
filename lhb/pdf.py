@@ -4,9 +4,11 @@ import hashlib
 import json
 import os
 import pathlib
+import unicodedata
 import urllib.request
 
 from .book import FONTS, BookError, front, used
+from .epub import plain as letters
 
 PAGE = """#set page(width: 148mm, height: 210mm, margin: (x: 17mm, top: 17mm, bottom: 19mm))
 #set text(size: 10pt)
@@ -49,6 +51,14 @@ def fonts(scripts, folder=None):
             part.write_bytes(data)
             part.replace(path)
     return folder
+
+
+def shares(columns):
+    """The widths of the columns of a table: a short column takes what it needs, the others share the rest."""
+    longest = [max(sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in x) for x in column)
+               for column in columns]
+    short = [n <= 14 for n in longest[:-1]] + [False]
+    return ["auto" if s else f"{min(n, 45)}fr" for n, s in zip(longest, short, strict=True)]
 
 
 def entry(script):
@@ -112,7 +122,7 @@ class Writer:
         columns = len(head[0].children)
         cells = [f"[{self.inside(c)}]" for row in body for c in row.children]
         top = ",".join(f"strong[{self.inside(c)}]" for c in head[0].children)
-        wide = ", ".join(["auto"] * (columns - 1) + ["1fr"])
+        wide = ", ".join(shares([[letters(row.children[i]) for row in (head[0], *body)] for i in range(columns)]))
         line = "table.hline(stroke: 0.5pt)"
         rows = [",".join(cells[i:i + columns]) for i in range(0, len(cells), columns)]
         return (f"#table(columns: ({wide}), table.header({top}), {line},"
