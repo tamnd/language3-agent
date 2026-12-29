@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import unicodedata
 import urllib.request
 
@@ -53,12 +54,28 @@ def fonts(scripts, folder=None):
     return folder
 
 
+LINE = 58       # about this number of Latin letters stands on one line of a page
+
+
+def size(text):
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
+
+
 def shares(columns):
-    """The widths of the columns of a table: a short column takes what it needs, the others share the rest."""
-    longest = [max(sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in x) for x in column)
-               for column in columns]
+    """The widths of the columns of a table: a short column takes what it needs, the others share the rest.
+
+    Each of the others first gets the place for its longest word, because a word that cannot break goes over the edge.
+    """
+    longest = [max(map(size, column)) for column in columns]
+    # A line can break between two wide letters, so such a text needs little place.
+    words = [max((size(w) for x in column for w in re.split(r"[\s\-]+|(?<=[^\x00-\u2e7f])", x) if w), default=1)
+             for column in columns]
     short = [n <= 14 for n in longest[:-1]] + [False]
-    return ["auto" if s else f"{min(n, 45)}fr" for n, s in zip(longest, short, strict=True)]
+    rest = LINE - 2 * len(columns) - sum(n for n, s in zip(longest, short, strict=True) if s)
+    rest -= sum(w for w, s in zip(words, short, strict=True) if not s)
+    more = [0 if s else min(n, LINE) - w for n, w, s in zip(longest, words, short, strict=True)]
+    part = max(rest, 0) / (sum(more) or 1)
+    return ["auto" if s else f"{w + 1 + part * m:.1f}fr" for w, m, s in zip(words, more, short, strict=True)]
 
 
 def entry(script):

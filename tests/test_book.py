@@ -19,7 +19,7 @@ LANGUAGE = {"schema": 1, "iso639_3": "und", "script": "Latn", "direction": "ltr"
 TOPIC = {"schema": 1, "topic": "greet"}
 FILES = {
     "core/points": {"schema": 1, "grammar": {"order": {"about": "The verb", "values": {"last": "a", "middle": "b"}}},
-                    "sounds": {"long": "Long vowels"}, "notes": {}},
+                    "sounds": {"long": "Long vowels"}, "notes": {}, "terms": {"thing": "A thing", "two": "Two"}},
     "core/topics/greet": {**TOPIC, "can_do": "greet", "ideas": {"sun": "sun", "see": "see"},
                           "messages": {"hello": "A greeting"}, "situations": {"meet": "Meet"},
                           "task": {"card": "Greet.", "goals": ["Greet.", "Answer."], "partner": "Greet."}},
@@ -29,7 +29,8 @@ FILES = {
                                   "names": {"qaa": "Moonish"}, "readings": {"moon": "moon sign"}},
     "languages/en/texts/points": {"schema": 1, "state": "checked", "titles": {"order": "The place of the verb"},
                                   "grammar": {"order.last": "It is last.", "order.middle": "It is in the middle."},
-                                  "sounds": {"long": "Say `ulu` for a long time."}, "notes": {}},
+                                  "sounds": {"long": "Say `ulu` for a long time."}, "notes": {},
+                                  "terms": {"thing": "what you see", "two": "two beats"}},
     "languages/en/texts/topics/greet": {
         **TOPIC, "state": "checked", "can_do": "I can greet.", "ideas": {"sun": "sun; day"},
         "messages": {"hello": "I see the <sun> & #you."}, "situations": {"meet": "You meet Tolo."},
@@ -39,7 +40,7 @@ FILES = {
     "languages/qaa/plan": {"schema": 1, "state": "draft", "people": {"tolo": {"name": "Tolo", "age": 9, "voice": "m"}},
                            "units": [{"id": "a1-u01", "can_do": "greet", "topic": "greet"}]},
     "languages/qaa/sounds": {"schema": 1, "state": "draft", "contrasts": [
-        {"id": "qaa.s.u", "kind": "vowel", "items": ["u", "uu"], "examples": [["ulu", "uulu"]], "point": "long"}]},
+        {"id": "qaa.s.u", "kind": "vowel", "items": ["u", "[two]"], "examples": [["ulu", "uulu"]], "point": "long"}]},
     "languages/qaa/units/a1-u01": {
         "schema": 1, "unit": "a1-u01", "topic": "greet", "state": "draft",
         "words": [{"id": "qaa.w.ulu", "text": "ulu", "kind": "noun", "means": ["sun"], "readings": {"moon": "olu"}},
@@ -192,6 +193,16 @@ def test_labels_are_in_the_language_of_the_learner(root, tmp_path):
         book.make(Courses(root), "qaa-from-en", labels=tmp_path / "labels.yaml")
 
 
+def test_each_unit_that_nobody_has_read_says_so(root):
+    unit, line = root / "languages/qaa/units/a1-u01.yaml", "has read this unit"
+    assert line in str(book.make(Courses(root), "qaa-from-en").chapters)
+    texts = [root / "languages/en/texts/points.yaml", root / "languages/en/texts/topics/greet.yaml"]
+    for file in (unit, *texts):
+        data = json.loads(file.read_text())
+        file.write_text(json.dumps({**data, "state": "read", "readers": ["Reader A 2027-02-01"]}))
+    assert line not in str(book.make(Courses(root), "qaa-from-en").chapters)
+
+
 def test_a_font_is_the_font_that_the_program_names(tmp_path, monkeypatch):
     monkeypatch.setattr("urllib.request.urlopen", lambda *a, **k: io.BytesIO(b"not a font"))
     with pytest.raises(BookError, match="is not the font"):
@@ -201,8 +212,16 @@ def test_a_font_is_the_font_that_the_program_names(tmp_path, monkeypatch):
 
 def test_long_columns_share_the_width_of_the_page():
     long = "One new thing: a dialogue or a pattern"
-    assert pdf.shares([["Minutes", "4"], ["What you do", long], ["Why", long]]) == ["auto", "38fr", "38fr"]
-    assert pdf.shares([["Word", "語" * 8], ["Meaning", "x" * 90]]) == ["16fr", "45fr"]
+    assert pdf.shares([["Minutes", "4"], ["What you do", long], ["Why", long]]) == ["auto", "23.5fr", "23.5fr"]
+    # Wide letters can break at each place, so their column can become narrow.
+    word, meaning = (float(x.removesuffix("fr")) for x in pdf.shares([["Word", "語" * 8], ["Meaning", "x y " * 22]]))
+    assert word < 16 < meaning
+
+
+def test_a_long_word_gets_its_place_in_a_table():
+    rows = [["いらっしゃいませ"] * 2, ["いらっしゃいませ"] * 2, ["arigatō", "gozaimashitakara"], ["yes " * 12, "no"]]
+    wide = [float(x.removesuffix("fr")) for x in pdf.shares(rows)]
+    assert wide[2] / sum(wide) * pdf.LINE > len("gozaimashitakara")
 
 
 def test_no_text_can_be_code():
