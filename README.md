@@ -24,6 +24,12 @@ Go to a copy of [language3-courses](https://github.com/tamnd/language3-courses) 
 | --- | --- |
 | `lhb check` | Finds mistakes in all course files |
 | `lhb check vi vi-from-en` | Shows only the mistakes of one language and one pair |
+| `lhb new language ko --name 한국어 --english Korean --iso kor --script Kore` | Makes the files of a new language, with good first values for its script |
+| `lhb new pair ko-from-en` | Makes the files of a new pair, with one empty text for each word, pattern and sentence |
+| `lhb new unit ko a1-u01` | Makes a unit of a language, and its file in each pair of that language |
+| `lhb status ko` | Shows what is there, what is missing and the next step |
+
+You can run a `new` command again at any time. It adds only what is missing and does not change your text. For example, write ten words in a unit and run `lhb new unit` again. Each pair then gets ten empty lines, and each line shows the word that needs a meaning.
 
 The program has no rule for one language by name. It reads the rules from `language.yaml`, so a new language needs no change of the program.
 
