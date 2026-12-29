@@ -280,9 +280,10 @@ class CourseBook:
     def words(self, words):
         readings = [r for r in self.join["readings"] if any(r in w.get("readings", {}) for w in words)]
         head = [self.labels["word"], *[self.join["readings"][r] for r in readings], self.labels["meaning"]]
+        none = {"name": self.labels["name"]}
         rows = [el("tr", el("th", self.t(w["text"]), scope="row"),
                    *[el("td", self.t(w.get("readings", {}).get(r, ""))) for r in readings],
-                   el("td", "; ".join(w["meanings"]) or "…")) for w in words]
+                   el("td", "; ".join(w["meanings"]) or none.get(w["kind"], "…"))) for w in words]
         return el("table", el("thead", el("tr", *[el("th", h, scope="col") for h in head])), el("tbody", *rows))
 
     def key(self):

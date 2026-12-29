@@ -121,6 +121,15 @@ def test_the_state_is_at_the_front(root, text, tmp_path):
     assert book.make(Courses(root), "qaa-from-en", text).state == "draft"
 
 
+def test_a_name_needs_no_meaning(root, tmp_path):
+    file = root / "languages/qaa/units/a1-u01.yaml"
+    data = json.loads(file.read_text())
+    data["words"].append({"id": "qaa.w.tolo", "text": "Tolo", "kind": "name", "readings": {"moon": "tolo"}})
+    file.write_text(json.dumps(data))
+    unit = pages(book.make(Courses(root), "qaa-from-en"), tmp_path)["EPUB/c003.xhtml"]
+    assert "<td>a name</td>" in unit
+
+
 def test_the_files_are_well_formed_and_name_their_languages(root, text, tmp_path):
     made = book.make(Courses(root), "qaa-from-en", text, edition="0.1.0", date="2027-01-31")
     _, cover = pdf.render(made, plain=True)
