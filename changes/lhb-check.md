@@ -1,0 +1,2 @@
+- Added: The command `lhb check` finds mistakes in the course files: form, letters, words, readings, answers, licences and states.
+- Added: The answer grammar, with a limit of 5,000 answers for each question.
