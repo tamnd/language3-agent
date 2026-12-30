@@ -1,0 +1,1 @@
+- Added: One issue for each language in the plan, with a list of the books of all levels.

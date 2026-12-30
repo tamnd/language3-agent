@@ -9,3 +9,9 @@ Rules for a script in this folder:
 - A script that changes something on GitHub shows first what it would do. It acts only with the option `--go`.
 - It uses the standard library of Python 3.12 where this is possible.
 - The parts that need no network have a test in `tests/`.
+
+| Folder | What it is for |
+| --- | --- |
+| `project/` | Issues, pull requests and releases |
+| `preview/` | Look at a book before the pull request |
+| `pictures/` | The faces of the people and the icons for words |
