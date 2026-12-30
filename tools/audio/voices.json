@@ -620,14 +620,6 @@
     "text": "こんにちは。今日もいいお湯ですね。お茶を一杯ください。ありがとうございます。"
    }
   },
-  "eo-f5": {
-   "engine": "kokoro",
-   "voice": "ff_siwis",
-   "language": "eo",
-   "sex": "f",
-   "variety": null,
-   "credit": "Kokoro-82M by hexgrad (Apache-2.0); SIWIS voice data, CC BY 4.0"
-  },
   "eo-f6": {
    "engine": "kokoro",
    "voice": "if_sara:0.4+af_kore:0.6",
@@ -639,22 +631,6 @@
   "eo-m5": {
    "engine": "kokoro",
    "voice": "im_nicola:0.4+am_fenrir:0.6",
-   "language": "eo",
-   "sex": "m",
-   "variety": null,
-   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
-  },
-  "eo-m6": {
-   "engine": "kokoro",
-   "voice": "if_sara:0.5+em_alex:0.5",
-   "language": "eo",
-   "sex": "m",
-   "variety": null,
-   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
-  },
-  "eo-m7": {
-   "engine": "kokoro",
-   "voice": "am_puck:0.5+em_alex:0.5",
    "language": "eo",
    "sex": "m",
    "variety": null,
@@ -691,8 +667,8 @@
   },
   "eo": {
    "petro": "eo-m1",
-   "kate": "eo-f1",
-   "ana": "eo-f2",
+   "kate": "eo-f4",
+   "ana": "eo-f6",
    "mei": "eo-f3"
   },
   "la": {
@@ -756,11 +732,11 @@
    "m3": "la-m3"
   },
   "eo": {
-   "f1": "eo-f1",
-   "f2": "eo-f2",
+   "f1": "eo-f4",
+   "f2": "eo-f6",
    "f3": "eo-f3",
    "m1": "eo-m1",
-   "m2": "eo-m2",
+   "m2": "eo-m5",
    "m3": "eo-m3"
   },
   "sjn": {

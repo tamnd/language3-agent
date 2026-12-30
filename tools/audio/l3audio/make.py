@@ -22,6 +22,7 @@ SLOW = {"vi": 0.80, "en": 0.78, "zh": 0.78, "ja": 0.78, "la": 0.78, "eo": 0.78, 
 # Whisper looks at a piece of 30 s, also for a clip of 2 s. So it first hears about ten lines in one look. A line with
 # fewer units than this gets its own look, because the other lines would help Whisper to guess it.
 TOGETHER = {"vi": 3, "en": 3, "zh": 4, "ja": 6}
+SURE = 8  # with fewer sounds than this, two wrong ones say little about the voice: the record says "unsure"
 REST, LONGEST = 0.8, 28.0  # seconds between two lines of a look, and the length of a look
 NOTE = "Synthetic voice. A program checked it. No person has listened to it for this record."
 
@@ -198,6 +199,8 @@ class Maker:
             wrong, n = hearing.sound_error(answer["phones"], heard)
             got["sound_error"] = round(wrong / max(n, 1), 3)
             got["error"] = 0.0 if wrong <= max(1, 0.25 * n) else got["sound_error"]
+            if got["error"] and wrong == 2 and n < SURE:
+                got.update(error=0.0, unsure=True)
         else:
             text = spoken(line)
             got["error"] = round(hearing.error(text, heard, line["language"]), 3)
@@ -485,7 +488,11 @@ class Maker:
                 and all(a <= b for _, a, b in words)
                 and all(p[2] <= q[1] + 0.001 for p, q in zip(words, words[1:], strict=False))
             ),
-            recognised=ok(take["error"] <= 0.15) if take["heard"] is not None else "not run",
+            recognised="not run"
+            if take["heard"] is None
+            else "unsure"
+            if take.get("unsure")
+            else ok(take["error"] <= 0.15),
         )
         if self.voice_of(line)[1].get("pitch"):
             out["register"] = ok(take["off"] <= 1.0)

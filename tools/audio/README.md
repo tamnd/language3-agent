@@ -92,7 +92,7 @@ lhb voice --engine "sh /path/to/l3audio.sh say"
 - `ends`: the engine did not cut the first or the last sound.
 - `pace`: not faster than a learner can follow. If the engine is too fast, the tool makes the clip slower and keeps the pitch.
 - `words`: each word has a time, in the right order.
-- `recognised`: Whisper large-v3-turbo writes what it hears. At most 15 percent of the words or syllables can be different. For a single Vietnamese syllable or an English letter, Whisper chooses between this word and the words with another tone, or the other letters. For Latin, Esperanto and Sindarin a second model writes the sounds in IPA, and at most a quarter of the sounds can be different. That model does not judge the length of a vowel.
+- `recognised`: Whisper large-v3-turbo writes what it hears. At most 15 percent of the words or syllables can be different. For a single Vietnamese syllable or an English letter, Whisper chooses between this word and the words with another tone, or the other letters. For Latin, Esperanto and Sindarin a second model writes the sounds in IPA, and at most a quarter of the sounds can be different. One more sound at the end of a clip does not count, because that model often adds one there. If a line has fewer than 8 sounds and two of them are different, the record says `unsure`: a person must listen to it. That model does not judge the length of a vowel.
 - `register`: the clip has the usual pitch of this voice. VieNeu can say one line much higher than the next. The tool then makes a new take and does not spend the time of Whisper on the bad one.
 - `reading`: the engine reads the Japanese or Chinese signs as the lesson writes them.
 
