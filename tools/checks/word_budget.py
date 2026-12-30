@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count the words of the lessons of the handbook, and name each part that is longer than its limit.
 
-The limits are in briefs/lean.md. The folder of a lesson says who learns: books/<target>/<learner>/NN.md.
+The limits are in briefs/lean.md. The folder of a lesson says who learns: books/<target>/<learner>/<level>/NN.md.
 """
 
 import argparse
@@ -22,6 +22,9 @@ WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 HAN = re.compile(r"[\u3400-\u9fff\U00020000-\U0003ffff]")
 
 
+LEVEL = re.compile(r"[a-cf][12](?:-\d+)?")
+
+
 @dataclasses.dataclass
 class Part:
     kind: str           # the name of the block, or `prose` for the text outside of the blocks
@@ -37,6 +40,12 @@ def words(text, learner="en"):
         signs = len(HAN.findall(text))
         return len(WORD.findall(HAN.sub(" ", text))) + round(signs / SIGNS_IN_A_WORD[learner])
     return len(WORD.findall(text))
+
+
+def learner_of(path):
+    """The language of the learner from the folders. A book has a folder for its level, as `a1`; a chapter has none."""
+    folder = path.resolve().parent
+    return (folder.parent if LEVEL.fullmatch(folder.name) else folder).name
 
 
 def parts(text):
@@ -95,11 +104,11 @@ def check(text, learner="en"):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("files", nargs="+", type=pathlib.Path, metavar="FILE")
-    ap.add_argument("--learner", help="the language of the learner (the name of the folder)")
+    ap.add_argument("--learner", help="the language of the learner (from the folder)")
     a = ap.parse_args(argv)
     status = 0
     for path in a.files:
-        total, most, found = check(path.read_text(encoding="utf-8"), a.learner or path.resolve().parent.name)
+        total, most, found = check(path.read_text(encoding="utf-8"), a.learner or learner_of(path))
         print(f"{path}: {total} of {most} words")
         for line, message in found:
             print(f"{path}:{line}: {message}")

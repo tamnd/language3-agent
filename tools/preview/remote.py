@@ -36,18 +36,19 @@ def main(argv=None):
     ap.add_argument("--name", help="the folder on the host (the name of the worktree)")
     a = ap.parse_args(argv)
     tree = a.worktree.resolve()
-    host, folder = Host.from_environment(), f"work/{a.name or tree.name}"
+    folder = f"work/{a.name or tree.name}"
     try:
+        host = Host.from_environment()
         address = subprocess.run(["git", "-C", str(tree), "remote", "get-url", "origin"], check=True,
                                  stdout=subprocess.PIPE, text=True).stdout.strip()
         if host.run(folder, prepare(public(address))):
             return 1
         host.send(tree, folder)
         # The files of the worktree change the clone, so Git there shows them as changes with no commit.
-        status = host.run(folder, f"nice bash -c {shlex.quote(a.command)}")
+        status = host.run(folder, f"nice bash -c {shlex.quote(a.command)}", heavy=True)
         if a.fetch and not status:
             host.fetch(f"{folder}/{a.fetch}", tree / a.fetch)
-    except (OSError, subprocess.CalledProcessError) as e:
+    except (OSError, ValueError, subprocess.CalledProcessError) as e:
         print(f"remote: {e}", file=sys.stderr)
         return 1
     return status

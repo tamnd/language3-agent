@@ -71,6 +71,13 @@ def test_the_limit_of_the_unit_and_of_all_prose():
                         "the unit has 1236 words, and the limit is 1100"]
 
 
+@pytest.mark.parametrize(("path", "learner"), [
+    ("books/en/vi/a1/01.md", "vi"), ("books/en/zh/b1-2/01.md", "zh"), ("books/sjn/vi/f1/01.md", "vi"),
+    ("languages/en/vi/01-final-sounds.md", "vi"), ("books/en/vi/01.md", "vi")])
+def test_the_folder_says_who_learns(tmp_path, path, learner):
+    assert word_budget.learner_of(tmp_path / path) == learner
+
+
 def test_the_words_of_each_learner():
     assert word_budget.words("{日本|にほん} is [a place](https://example.org/one-two).") == 4
     assert word_budget.words("don't stop") == 2

@@ -10,7 +10,7 @@ Each script reads files and prints what it finds. It changes nothing. Run a scri
 | `shared_messages.py` | The messages of a topic that only one language uses, and two messages with the same text |
 
 ```sh
-python3 tools/checks/word_budget.py ../language3-handbook/books/vi/en/0*.md
+python3 tools/checks/word_budget.py ../language3-handbook/books/vi/en/a1/0*.md
 python3 tools/checks/latin_stress.py amīcus tenebrae
 python3 tools/checks/latin_stress.py --check ../language3-handbook/languages/la/en/03-syllables-and-stress.md
 uv run --with fonttools python tools/checks/font_letters.py --for vi --for pinyin FONT.ttf

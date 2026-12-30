@@ -2,6 +2,7 @@
 
 import argparse
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -21,7 +22,7 @@ def home(tmp_path, monkeypatch):
 
 
 def test_the_environment_names_the_host(monkeypatch):
-    for name in ("", "_FOLDER", "_PATH"):
+    for name in ("", "_FOLDER", "_PATH", "_JOBS"):
         monkeypatch.delenv(f"LANGUAGE3_HOST{name}", raising=False)
     assert Host.from_environment().command("a", "true")[:2] == ["bash", "-c"]
     monkeypatch.setenv("LANGUAGE3_HOST", "me@build.example")
@@ -59,17 +60,19 @@ def test_a_sync_keeps_what_the_host_made(home):
 
 def test_the_design_can_come_from_another_worktree(home):
     lessons, press = home / "lessons", home / "press"
-    for path in (lessons / "books/vi/en/01.md", lessons / "press/old.py", lessons / "pictures/vi/a.svg",
-                 press / "books/vi/en/02.md", press / "books/ko/en/01.md", press / "press/new.py"):
+    for path in (lessons / "books/vi/en/a1/01.md", lessons / "books/vi/zh/a1/01.md", lessons / "press/old.py",
+                 lessons / "pictures/vi/a.svg", press / "books/vi/en/a1/02.md", press / "books/ko/en/a1/01.md",
+                 press / "press/new.py"):
         path.parent.mkdir(parents=True)
         path.write_text(path.name, encoding="utf-8")
     host = Host("", "work")
     for _ in range(2):
         host.run("p", "true")
-        preview.send(host, "p", lessons, "books/vi/en", press)
+        preview.send(host, "p", lessons, "books/vi/en/a1", press)
         there = home / "work/p"
         assert sorted(str(p.relative_to(there)) for p in there.rglob("*") if p.is_file()) == [
-            "books/ko/en/01.md", "books/vi/en/01.md", "pictures/vi/a.svg", "press/new.py"]
+            "books/ko/en/a1/01.md", "books/vi/en/a1/01.md", "books/vi/zh/a1/01.md", "pictures/vi/a.svg",
+            "press/new.py"]
 
 
 def test_the_name_of_a_book(tmp_path):
@@ -89,11 +92,41 @@ def test_pages():
 
 
 def test_the_script_of_a_preview():
-    text = preview.script("books/vi/en", "vi-from-en", (4, 9), 110)
-    assert "python -m press.check books/vi/en || faults=3" in text and "scripts/epubcheck.sh" in text
+    text = preview.script("books/vi/en/a1", "vi-from-en", (4, 9), 110)
+    for check in ("check", "levels", "method"):
+        assert f"python -m press.{check} books/vi/en/a1 || faults=3" in text
+    assert "scripts/epubcheck.sh" in text
     assert "pdftoppm -r 110 -f 4 -l 9 -png dist/vi-from-en.pdf png/p" in text
-    text = preview.script("books/vi/en", "vi-from-en", epub=False)
-    assert "--no-epub" in text and "epubcheck" not in text and " -f " not in text
+    text = preview.script("languages/vi/en", "vi-sounds", epub=False)
+    assert "--no-epub" in text and "epubcheck" not in text and "pdftoppm -r 60 -png" in text
+    assert "press.levels" not in text and "press.method" not in text
+
+
+@pytest.mark.parametrize(("pages", "first"), [(40, 25), (16, 1), (5, 1)])
+def test_the_last_pages(pages, first):
+    line = next(x for x in preview.script("books/vi/en/a1", "a", last=16).splitlines() if x.startswith("pdftoppm"))
+    out = subprocess.run(["bash", "-c", f"count={pages}; echo {line}"], check=True, capture_output=True, text=True)
+    assert out.stdout == f"pdftoppm -r 60 -f {first} -png dist/a.pdf png/p\n"
+
+
+@pytest.mark.skipif(not shutil.which("flock"), reason="this computer does not have flock")
+def test_a_heavy_command_waits_for_a_place(home):
+    host = Host("", "work", jobs="1")
+    first = subprocess.Popen(host.command("a", "echo ready; read -r line", heavy=True), stdin=subprocess.PIPE,
+                             stdout=subprocess.PIPE, text=True)
+    assert first.stdout.readline() == "ready\n"
+    second = subprocess.Popen(host.command("b", "echo done", heavy=True), stdout=subprocess.PIPE, text=True)
+    assert second.stdout.readline() == "wait for a free place on the host\n"
+    light = subprocess.run(host.command("c", "echo now"), check=True, capture_output=True, text=True)
+    assert light.stdout == "now\n"
+    first.communicate("\n", timeout=20)
+    assert second.communicate(timeout=20)[0] == "done\n" and second.returncode == 0
+
+
+@pytest.mark.parametrize("jobs", ["0", "-1", "x"])
+def test_the_number_of_places_is_a_number(jobs):
+    with pytest.raises(ValueError):
+        Host(jobs=jobs)
 
 
 @pytest.mark.parametrize("address", ["git@github.com:a/b.git", "ssh://git@github.com/a/b.git", "https://github.com/a/b"])
