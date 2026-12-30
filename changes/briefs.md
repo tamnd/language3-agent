@@ -1,0 +1,3 @@
+- Added: The folder `briefs` has the rules for a program that works alone, the method of a unit, the limits for words that explain, and the briefs for a writer and for a second reader.
+- Added: `tools/checks` has four small checks for a writer: the number of words in a lesson, the stress of Latin words, the letters that a font does not have, and the messages that the languages share.
+- Added: `tools/voice` connects `lhb voice` to Piper and to faster-whisper, and measures how often a recogniser is wrong.
