@@ -92,6 +92,10 @@ The table is UTF-8 with a mark at the start, so that a spreadsheet finds the rig
 
 The program has no rule for one language by name. It reads the rules from `language.yaml`, so a new language needs no change of the program. The tests make a language that does not exist to prove this.
 
+## Other tools
+
+[tools/strokes](tools/strokes/README.md) makes the data that shows how to write Chinese and Japanese signs and Tengwar letters, stroke by stroke. The books of [language3-handbook](https://github.com/tamnd/language3-handbook) use it. It is not a part of `lhb`.
+
 ## The repositories
 
 | Repository | Content |

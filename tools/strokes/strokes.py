@@ -9,8 +9,8 @@ Each stroke has a shape, a centre line and a place for its number. README.md des
 
 usage: uv run tools/strokes/strokes.py LESSONS [LESSONS ...] --out FOLDER [--cache build/strokes]
 
-LESSONS is a folder with the lessons of a course book, for example books of language3-handbook. The script takes the signs
-from the blocks "signs" and "strokes". It downloads each source at a fixed version and checks its sha256.
+LESSONS is a folder with the lessons of a course book, for example books of language3-handbook. The script takes the
+signs from the blocks "words", "signs" and "strokes". It downloads each source at a fixed version and checks its sha256.
 """
 
 import argparse
@@ -42,7 +42,7 @@ SOURCES = {     # name: (address, sha256)
     "kanjivg": (KANJIVG, "d4a8e5e11533fe6a5d81a158b2c153964322641d2982c90a919461f3c06dca6b"),
 }
 SIGN = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u30fc\u3005\u3400-\u9fff]")
-BLOCK = re.compile(r"^::: (signs|strokes)\b[^\n]*\n(.*?)^:::$", re.S | re.M)
+BLOCK = re.compile(r"^::: (signs|strokes|words)\b[^\n]*\n(.*?)^:::$", re.S | re.M)
 BOX = 1000      # each sign stands in a square of 1000 units, and y goes down
 FRAME = Polygon([(28, 28), (972, 28), (972, 972), (28, 972)])
 
@@ -249,20 +249,20 @@ def letters():
 
 
 def wanted(folder):
-    """The signs of the blocks "signs" and "strokes" in the lessons of a book."""
-    out = set()
-    for file in sorted(folder.rglob("[0-9][0-9].md")):
+    """The signs that the lessons below a folder teach: {"zh": signs, "ja": signs}. The path gives the language that a
+    book teaches, as in books/ja/en/01.md or books/ja/en/a1/01.md."""
+    out = {"zh": set(), "ja": set()}
+    for file in sorted(folder.resolve().rglob("[0-9][0-9].md")):
+        if "books" not in file.parts or (target := file.parts[file.parts.index("books") + 1]) not in out:
+            continue
         for kind, body in BLOCK.findall(file.read_text(encoding="utf-8")):
             for line in body.splitlines():
-                parts = re.sub(r"^\w+: ", "", line).split("|")
-                out |= set(SIGN.findall(parts[0] + (parts[-1].partition("=")[0] if kind == "signs" else "")))
+                if kind == "strokes" and line.startswith("hand: "):      # the book sets it in a font
+                    continue
+                parts = re.sub(r"^\w+: ", "", line).split(" | ")
+                more = parts[-1].partition("=")[0] if kind == "signs" else ""      # an example: 名字 = name
+                out[target] |= set(SIGN.findall(parts[0] + more))
     return out
-
-
-def target_of(folder):
-    """The language that a book teaches, from its path: books/ja/en or books/ja/en/a1."""
-    parts = folder.resolve().parts
-    return parts[parts.index("books") + 1] if "books" in parts[:-1] else ""
 
 
 def save(file, data):
@@ -284,8 +284,8 @@ def main(argv=None):
     a.out.mkdir(parents=True, exist_ok=True)
     signs = {"zh": set(), "ja": set()}
     for folder in a.lessons:
-        if target_of(folder) in signs:
-            signs[target_of(folder)] |= wanted(folder)
+        for target, found in wanted(folder).items():
+            signs[target] |= found
     for target, found in signs.items():
         if found:
             save(a.out / f"{target}.json", signs_of(target, found, a.cache))

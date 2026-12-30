@@ -18,7 +18,7 @@ lhb = "lhb.__main__:main"
 Source = "https://github.com/tamnd/language3-agent"
 
 [dependency-groups]
-dev = ["lhb[book]", "pytest>=9.2", "ruff>=0.17.8"]
+dev = ["lhb[book]", "pytest>=9.2", "ruff>=0.17.8", "shapely==2.1.2"]
 
 [build-system]
 requires = ["hatchling>=1.33.0"]

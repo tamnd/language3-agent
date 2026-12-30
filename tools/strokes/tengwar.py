@@ -1,11 +1,11 @@
 """Our own drawing of the letters and the vowel marks of the general use of Tengwar for Sindarin.
 
-A letter is a list of centre lines. The baseline is y = 0, the top of a small letter is y = -400, and y goes down. The flat
-edge of a broad pen goes along each line and makes its shape, see pen() in strokes.py.
+A letter is a list of centre lines. The baseline is y = 0, the top of a small letter is y = -400, and y goes down. The
+flat edge of a broad pen goes along each line and makes its shape, see pen() in strokes.py.
 
 All 24 main letters come from the same parts: a stem, one bow or two bows, and a bar that closes the bows. The first and
-the second letter of each row have the bows on the right side, the third and the fourth on the left side. The left bow is
-the right bow after half a turn.
+the second letter of each row have the bows on the right side, the third and the fourth on the left side. The left bow
+is the right bow after half a turn.
 
 No official source gives an order of the strokes. Our order follows the numbered arrows of the formal book hand on the
 page "Tengwar Calligraphy" of Amanye Tenceli (https://at.boktypografen.se/teng_calligraphy.htm). There the small curl at
@@ -74,7 +74,8 @@ def main_letters():
             left = [turn(bow(i, closed), 0, -200) for i in range(bows)][::-1]
             out[name] = [*left, stem(0, top, foot, not closed or top < -400)]
             if closed:
-                out[name].append(f"M{-end - 58},-326C{-end - 34},-352 {-end - 6},-367 {-end + 30},-367L{0 if top < -400 else 14},-367")
+                edge = 0 if top < -400 else 14
+                out[name].append(f"M{-end - 58},-326C{-end - 34},-352 {-end - 6},-367 {-end + 30},-367L{edge},-367")
     return out
 
 
@@ -88,14 +89,18 @@ LETTERS = main_letters() | {
     "arda": [*CROSS, "M-62,-214C-118,-190 -160,-150 -168,-112C-174,-70 -140,-54 -108,-84"],
     "lambe": [
         WAVE,
-        "M-10,-367C-110,-322 -194,-212 -194,-88C-194,52 -104,134 18,134C138,134 224,48 224,-64C224,-122 194,-146 160,-126",
+        "M-10,-367C-110,-322 -194,-212 -194,-88C-194,52 -104,134 18,134"
+        "C138,134 224,48 224,-64C224,-122 194,-146 160,-126",
     ],
     "alda": [
         WAVE,
         "M-10,-367C-110,-334 -178,-280 -178,-206C-178,-138 -132,-114 -60,-114L66,-114C146,-114 194,-90 194,-30"
         "C194,70 90,136 -18,136C-90,136 -126,94 -86,48",
     ],
-    "silme": ["M170,-604C60,-520 -132,-400 -132,-216C-132,-102 -66,-33 22,-33C108,-33 168,-90 168,-166C168,-238 106,-266 62,-222"],
+    "silme": [
+        "M170,-604C60,-520 -132,-400 -132,-216C-132,-102 -66,-33 22,-33"
+        "C108,-33 168,-90 168,-166C168,-238 106,-266 62,-222",
+    ],
     "esse": [
         "M120,-596C20,-520 -90,-444 -90,-336C-90,-256 -36,-214 24,-214C62,-214 92,-228 120,-260",
         "M10,-208C-84,-186 -140,-112 -140,-22C-140,80 -72,138 14,138C98,138 150,84 150,18C150,-42 98,-66 62,-28",
@@ -105,7 +110,8 @@ LETTERS = main_letters() | {
         "M44,-330C-6,-190 -70,-52 -116,-36C-148,-26 -174,-50 -166,-88",
     ],
     "hwesta-sindarinwa": [
-        "M0,-344C-28,-360 -58,-367 -90,-367C-204,-367 -288,-290 -288,-184C-288,-92 -224,-33 -136,-33C-84,-33 -40,-60 -6,-98",
+        "M0,-344C-28,-360 -58,-367 -90,-367C-204,-367 -288,-290 -288,-184"
+        "C-288,-92 -224,-33 -136,-33C-84,-33 -40,-60 -6,-98",
         "M-46,-656C-25,-673 -6,-684 0,-690L0,-33L96,-33C134,-33 160,-46 186,-74",
     ],
     "yanta": [
