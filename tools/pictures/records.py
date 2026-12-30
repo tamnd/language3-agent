@@ -77,6 +77,16 @@ def crop(svg):
     return BOX.sub(f'viewBox="{new}"', svg, count=1)
 
 
+OWN_PARTS = {
+    "lines": "own lines of age", "cheeks": "own lines of age", "eye-lines": "own lines of age",
+    "apron": "own drawing of an apron", "glasses-up": "own drawing of glasses on the hair",
+    "headphones": "own drawing of headphones", "helmet": "own drawing of a bicycle helmet",
+    "motor-helmet": "own drawing of a helmet", "mask": "own drawing of a mask", "towel": "own drawing of a towel",
+    "pencil": "own drawing of a pencil", "station-cap": "own drawing of a cap", "sun-hat": "own drawing of a hat",
+    "stethoscope": "own drawing of a stethoscope",
+}
+
+
 def split(stem):
     """The kind, the person and the mood in the name of a file, as body-lan or face-lan-happy."""
     kind, name, *mood = stem.split("-")
@@ -98,10 +108,12 @@ def changes(person):
     parts, mine = person["parts"], person.get("own", [])
     found = [
         ("light" in person, "hair white with a black line"),
+        ("lightBeard" in person, "beard white with a black line"),
+        ("child" in person, "smaller body and a lower face for a child"),
+        ("size" in person, "drawn in another size"),
         (f"hair-{parts['hair']}" in data("own.json"), "own drawing of the head"),
         (f"body-{parts['body']}" in data("own.json"), "own drawing of the clothes"),
-        ("lines" in mine or "cheeks" in mine, "own lines of age"),
-        ("apron" in mine, "own drawing of an apron"),
+        *((True, text) for text in sorted({OWN_PARTS[name] for name in mine}, reverse=True)),
         ("glasses" in parts, "brows moved up"),
     ]
     return "; ".join(["Parts put together, cut to size", *(text for there, text in found if there)])

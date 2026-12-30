@@ -1,0 +1,2 @@
+- Added: The drawings of the people of the Korean and Spanish books, and of Auntie Chen and Randir.
+- Added: Parts for a person that the set does not have: headphones, helmets, glasses on the hair, a pencil in the hair, a white beard, and the body of a child.
