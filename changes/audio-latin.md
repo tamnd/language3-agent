@@ -1,0 +1,1 @@
+- Fixed: The audio tool makes a Latin or Sindarin diphthong as long as a long vowel, and a line that ends in a consonant no longer has a weak vowel after it.
