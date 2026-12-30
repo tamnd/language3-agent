@@ -11,7 +11,7 @@ import tempfile
 from . import ear as hearing
 from . import phones, pitch, sound
 
-VERSION = "3"
+VERSION = "4"
 HOME = pathlib.Path(__file__).resolve().parents[1]
 HEARS = {"vi", "en", "zh", "ja"}  # the languages in which Whisper is a fair judge here
 TAKES = int(os.environ.get("L3_TAKES", "4"))

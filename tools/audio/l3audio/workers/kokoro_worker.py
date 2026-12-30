@@ -119,6 +119,10 @@ def constructed(job):
     return words, tokens, phones.ipa(words)
 
 
+EARLY = 2  # frames: the hiss of an s comes 50 to 60 ms before the time that the model planned, in each voice
+LONG = 2.4  # A long vowel against a short one. In the sound this gives about 2, because the borders are not sharp.
+
+
 def shape(tokens, length, speed, language):
     """Set the length of the sounds, in frames. `length` is what the model wants."""
     want = length.copy()
@@ -137,8 +141,8 @@ def shape(tokens, length, speed, language):
         )
         if t["kind"] == "vowel" and lengths:
             if t["long"]:
-                total = max(length[i] + length[i + 1], 2.1 * v)
-                total = min(total, 2.9 * v if last else 2.5 * v)
+                total = max(length[i] + length[i + 1], LONG * v)
+                total = min(total, 2.9 * v if last else 2.6 * v)
                 want[i] = max(total * 0.55, 1)
                 want[i + 1] = max(total * 0.45, 1)
             else:
@@ -147,6 +151,8 @@ def shape(tokens, length, speed, language):
             total = max(length[i] + length[i + 1], 2.2 * c)
             want[i] = max(total * 0.5, 1)
             want[i + 1] = max(total * 0.5, 1)
+        elif t["kind"] == "mark" and lengths:
+            want[i] = 1  # the mark of the stress sounds as a part of the vowel, so it must not make a short one long
         elif t["kind"] == "consonant":
             want[i] = min(length[i], 1.6 * c)
         elif t["kind"] == "space":
@@ -461,7 +467,7 @@ def speak(job):
         audio = model.decoder(text, f0, energy, ref[:, :128]).squeeze().numpy()
     soundfile.write(job["out"], audio, RATE, subtype="FLOAT")
     answer = dict(ok=True, phones=shown, rate=RATE, seconds=round(len(audio) / RATE, 3))
-    starts = np.cumsum([0] + count)
+    starts = np.maximum(np.cumsum([0] + count) - EARLY, 0)
     if words:
         times = []
         for k, w in enumerate(words):
