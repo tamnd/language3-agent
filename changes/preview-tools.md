@@ -1,0 +1,2 @@
+- Added: `tools/preview` makes one book of the handbook from a worktree, on this computer or on another host, and shows its pages on one sheet.
+- Added: `tools/preview/remote.py` runs a command of a repository on another host with the files of a worktree.
