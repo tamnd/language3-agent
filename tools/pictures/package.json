@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "The free sets of drawings that tools/pictures uses, with fixed versions",
+  "dependencies": {
+    "@dicebear/core": "9.4.3",
+    "@dicebear/notionists": "9.4.3",
+    "@phosphor-icons/core": "2.1.1"
+  }
+}

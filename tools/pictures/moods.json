@@ -1,0 +1,5 @@
+{
+  "normal": {},
+  "happy": {"lips": "25", "brows": "12"},
+  "surprised": {"eyes": "05", "lips": "29", "brows": "01"}
+}

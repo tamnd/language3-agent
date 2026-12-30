@@ -1,0 +1,1 @@
+- Added: `tools/pictures` draws the people of the books as line portraits on your own computer, copies one icon for each word that one can see, and writes a record with the source and the licence of each picture.
