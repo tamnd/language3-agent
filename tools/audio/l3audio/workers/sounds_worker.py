@@ -1,7 +1,8 @@
 """Write the sounds that a clip has, in IPA, with a model that knows no words. Runs in venv/speech.
 
-Reads one JSON object for each line: {"clip"}. Prints {"ok", "phones", "at"}. Whisper knows no Esperanto and no Sindarin, and
-it writes Latin badly. This model hears only the sounds one after the other, so it can judge these languages too.
+Reads one JSON object for each line: {"clip"}. Prints {"ok", "phones", "at"}. Whisper knows no Esperanto and no
+Sindarin, and it writes Latin badly. This model hears only the sounds one after the other, so it can judge these
+languages too.
 """
 
 import json
