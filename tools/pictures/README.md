@@ -1,0 +1,62 @@
+# The tools for the pictures
+
+Language 3.0 has no photos. A person is a line drawing, black on white, and a word can have one small icon. These scripts make both on your own computer, and they write one record for each picture. They send nothing to a server, and nothing comes from a random choice.
+
+| File | What it is |
+| --- | --- |
+| `avatars.mjs` | Draws each person of `people.json` with the library DiceBear and the set Notionists |
+| `records.py` | Cuts the pictures to size and writes a record for each. It also copies the icons |
+| `sheet.py` | Puts all people on one sheet, so you can compare them |
+| `people.json` | The people of the books: the name, a short text about the look in three languages, and the parts of the drawing |
+| `moods.json` | The parts that change when a person is happy or surprised |
+| `own.json` | Parts that the set does not have: a bald head, a tunic, an apron and lines of age |
+| `animals/` | The raven and the cat, drawn in the same line |
+| `icons.json` | The icon for each word, and what the icon shows in three languages |
+
+## Make the pictures
+
+You need Node (we use version 26), Python 3.12 or later, `uv`, and the program `rsvg-convert` of librsvg.
+
+```sh
+cd tools/pictures
+npm ci
+node avatars.mjs drawn
+uv run --with pillow python records.py people drawn pictures
+uv run --with pillow python records.py icons pictures
+uv run --with pillow python sheet.py pictures people.png
+```
+
+The folder `pictures` then has one folder for each language, and `all` for the pictures that each book can use. A person has `body-NAME.svg`, `face-NAME.svg`, `face-NAME-happy.svg` and `face-NAME-surprised.svg`. The record of a picture has the same name and ends with `.yaml`. Do not commit `drawn` and `pictures` here: the pictures of a book are in the repository of the lessons.
+
+## Add or change a person
+
+Write the person into `people.json`. The key is the language of the book, a slash, and the name in small Latin letters. In `parts`, the value is the name of the part in the set, as `"hair": "54"`. The page of the set shows all parts: <https://www.dicebear.com/styles/notionists/>. Look at it, but make the pictures only with this script. The page would get the choices that you make there.
+
+- `light` makes the hair white with a black line, for blond and for grey hair. The set has only black hair.
+- `own` adds parts from `own.json`: `apron`, `lines` or `cheeks`.
+- `moods` changes a part for one mood of this person.
+
+Then make the sheet and look at it in the size of the book. Two people in one book must be different in the hair and in the clothes, because the reader sees a head of 13 mm. Draw a person and not a type: no part may make fun of a people. When the set has nothing that fits, take neutral clothes.
+
+## Use the pictures in a book
+
+- Print all bodies in one scale, as 0.06 mm for each unit of the drawing. A body is then 80 to 90 mm high. With one height for all, a person with a raised hand looks too small.
+- A drawing has no ground. Put a white circle or a white area behind it on a dark page.
+- The text `alt` of the record is for a reader who does not see the picture. When the name of the person or the word stands next to the picture, leave the text empty in the page.
+
+## Icons
+
+An icon shows only a thing that one can see. When no icon fits, the word has no picture. A wrong icon teaches a wrong word. For example, the set has a logo of a company with an apple, and we do not use it for the word "apple".
+
+The icons use the colour of the text (`currentColor`).
+
+## Licences
+
+| Part | Author | Licence | Source |
+| --- | --- | --- | --- |
+| Notionists | Zoish | CC0 1.0 | <https://heyzoish.gumroad.com/l/notionists> |
+| DiceBear | Florian Körner | MIT for the code | <https://github.com/dicebear/dicebear> |
+| Phosphor Icons | Phosphor Icons | MIT | <https://github.com/phosphor-icons/core> |
+| `own.json` and `animals/` | the makers of Language 3.0 | CC0 1.0 | this folder |
+
+MIT asks for the licence text next to the copies. Put the file `LICENSE` of `@phosphor-icons/core` next to the icons. The versions in `package.json` are fixed, because the parts of a person change with a new version of the set. DiceBear 11 cannot read this version of the set.
