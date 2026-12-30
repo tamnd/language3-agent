@@ -93,3 +93,15 @@ if __name__ == "__main__":
                 bad += 1
                 print("FAIL", name, e)
     sys.exit(bad)
+
+
+def test_the_file_of_the_reader_keeps_the_ceiling(tmp_path):
+    # Short loud bursts: AAC makes their peaks higher than in the WAV file.
+    rng = np.random.default_rng(7)
+    x = rng.standard_normal(sound.RATE * 3) * np.repeat(rng.random(60) > 0.5, sound.RATE // 20) * 0.5
+    wav, file = tmp_path / "a.wav", tmp_path / "a.m4a"
+    sound.write_wav(wav, sound.limit(x))
+    peak = sound.write_m4a(wav, file)
+    assert abs(peak - sound.true_peak(sound.decoded(file))) < 0.01
+    assert peak <= -1.0, peak
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["a.m4a", "a.wav"]

@@ -67,13 +67,17 @@ def limit(x, ceiling=-1.0, look=0.005, release=0.08):
     from scipy.ndimage import minimum_filter1d
 
     low = minimum_filter1d(need, 2 * n + 1)
-    # The gain goes back up slowly.
-    a = np.exp(-1 / (release * RATE))
-    gain = np.empty_like(low)
-    g = 1.0
-    for i in range(0, len(low)):
-        g = min(low[i], 1 - (1 - g) * a)
-        gain[i] = g
+    # The gain goes back up slowly. One step is 8 samples: the smallest gain of a block counts for the whole block.
+    step = 8
+    blocks = np.pad(low, (0, -len(low) % step), mode="edge").reshape(-1, step).min(axis=1)
+    a = float(np.exp(-step / (release * RATE)))
+    g, gains = 1.0, []
+    for w in blocks.tolist():
+        g = 1 - (1 - g) * a
+        if w < g:
+            g = w
+        gains.append(g)
+    gain = np.repeat(gains, step)[: len(low)]
     window = np.hanning(2 * n + 1)
     window /= window.sum()
     smooth = np.convolve(np.pad(gain, n, mode="edge"), window, mode="valid")
@@ -248,33 +252,32 @@ def read(path):
     return to_rate(x, rate)
 
 
-def write_m4a(wav, path, bits="64k", title=""):
+def decoded(path):
+    """The samples of any sound file, as ffmpeg gives them to a player."""
+    get = [FFMPEG, "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-"]
+    return np.frombuffer(subprocess.run(get, check=True, capture_output=True).stdout, dtype="<f4").astype(np.float64)
+
+
+def write_m4a(wav, path, bits="64k", title="", ceiling=-1.0):
+    """AAC from a WAV file. AAC changes the shape of the wave, so a peak can come out higher than it went in. Then the
+    limiter takes a little more from the wave, and the encoder does it again. The answer is the peak of the file."""
     part = str(path) + ".part"
     more = ["-metadata", f"title={title}"] if title else []
-    subprocess.run(
-        [
-            FFMPEG,
-            "-v",
-            "error",
-            "-y",
-            "-i",
-            str(wav),
-            "-c:a",
-            "aac",
-            "-b:a",
-            bits,
-            "-ac",
-            "1",
-            *more,
-            "-movflags",
-            "+faststart",
-            "-f",
-            "ipod",
-            part,
-        ],
-        check=True,
-    )
+    put = [FFMPEG, "-v", "error", "-y", "-i"]
+    how = ["-c:a", "aac", "-b:a", bits, "-ac", "1", *more, "-movflags", "+faststart", "-f", "ipod", part]
+    subprocess.run([*put, str(wav), *how], check=True)
+    peak, lower = true_peak(decoded(part)), ceiling
+    for _ in range(4):
+        if peak <= ceiling:
+            break
+        lower -= peak - ceiling + 0.1
+        softer = str(path) + ".part.wav"
+        write_wav(softer, limit(read(wav), lower))
+        subprocess.run([*put, softer, *how], check=True)
+        os.remove(softer)
+        peak = true_peak(decoded(part))
     os.replace(part, path)
+    return peak
 
 
 def soft_title(seconds=1.6):

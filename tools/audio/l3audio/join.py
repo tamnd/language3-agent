@@ -105,7 +105,7 @@ def join(
         wav = named(pathlib.Path(masters or d), ".wav")
         wav.parent.mkdir(parents=True, exist_ok=True)
         sound.write_wav(wav, y)
-        sound.write_m4a(wav, m4a, title=title)
+        peak = sound.write_m4a(wav, m4a, title=title)
         y = sound.read(wav)
         files = [wav, m4a] if masters else [m4a]
         digests = {f.suffix[1:]: hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
@@ -127,7 +127,7 @@ def join(
         gaps=gaps,
         seconds=round(len(y) / sound.RATE, 3),
         lufs=round(sound.loudness(y), 2),
-        true_peak=round(sound.true_peak(y), 2),
+        true_peak=round(peak, 2),
         speaker_lufs=levels,
         speakers=voices,
         kind="synthetic",

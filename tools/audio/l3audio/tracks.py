@@ -25,7 +25,7 @@ from .join import join
 from .make import Maker
 from .phones import clean
 
-LOOK = "1"  # change this when the way to join changes
+LOOK = "2"  # change this when the way to join changes
 SLOW = {"talk", "words", "story", "examples", "tones", "say", "pitch"}
 REPEAT = SLOW
 TITLE = {"talk", "story"}  # these tracks start with the short soft sound
