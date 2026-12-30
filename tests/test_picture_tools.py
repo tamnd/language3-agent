@@ -38,7 +38,7 @@ def test_a_person_is_complete(key):
     if "parts" not in person:
         return
     assert PARTS - {"beard", "glasses", "gesture"} <= set(person["parts"]) <= PARTS
-    assert set(person.get("own", [])) <= {"apron", "lines", "cheeks"}
+    assert set(person.get("own", [])) <= set(r.OWN_PARTS) <= set(r.data("own.json"))
     assert set(person.get("moods", {})) <= {"happy", "surprised"}
     for changed in person.get("moods", {}).values():
         assert set(changed) <= PARTS

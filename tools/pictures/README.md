@@ -9,7 +9,7 @@ Language 3.0 has no photos. A person is a line drawing, black on white, and a wo
 | `sheet.py` | Puts all people on one sheet, so you can compare them |
 | `people.json` | The people of the books: the name, a short text about the look in three languages, and the parts of the drawing |
 | `moods.json` | The parts that change when a person is happy or surprised |
-| `own.json` | Parts that the set does not have: a bald head, a tunic, an apron and lines of age |
+| `own.json` | Parts that the set does not have: a bald head, a tunic, an apron, headphones, helmets, a towel, lines of age and more |
 | `animals/` | The raven and the cat, drawn in the same line |
 | `icons.json` | The icon for each word, and what the icon shows in three languages |
 
@@ -33,7 +33,9 @@ The folder `pictures` then has one folder for each language, and `all` for the p
 Write the person into `people.json`. The key is the language of the book, a slash, and the name in small Latin letters. In `parts`, the value is the name of the part in the set, as `"hair": "54"`. The page of the set shows all parts: <https://www.dicebear.com/styles/notionists/>. Look at it, but make the pictures only with this script. The page would get the choices that you make there.
 
 - `light` makes the hair white with a black line, for blond and for grey hair. The set has only black hair.
-- `own` adds parts from `own.json`: `apron`, `lines` or `cheeks`.
+- `lightBeard` makes the beard white in the same way.
+- `own` adds parts from `own.json`, as `apron`, `glasses-up` (glasses on the hair) or `helmet`. Lines of age are `lines`, `cheeks` (only at the mouth) and `eye-lines` (only at the eye). `LAYER` in `avatars.mjs` says where each part lies, and `OWN_PARTS` in `records.py` names it in the record. Write a new part in all three files.
+- `child` makes the body narrow and puts the face lower in the head. `size` makes the whole person smaller or larger, as 0.8 for a child.
 - `moods` changes a part for one mood of this person.
 
 Then make the sheet and look at it in the size of the book. Two people in one book must be different in the hair and in the clothes, because the reader sees a head of 13 mm. Draw a person and not a type: no part may make fun of a people. When the set has nothing that fits, take neutral clothes.

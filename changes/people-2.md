@@ -1,0 +1,3 @@
+- Added: The drawings of the people of all course books who had none, and of Auntie Chen and Randir.
+- Added: Parts for a person that the set does not have: headphones, helmets, glasses on the hair, a pencil in the hair, a mask, a towel, a sun hat, the cap of a station, a stethoscope, a tunic, a white beard, a wide body and the body of a child.
+- Changed: Owen has the body of a child, and the moustache of Petro is white.
