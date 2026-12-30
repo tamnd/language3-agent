@@ -1,0 +1,2 @@
+- Added: Seven issues in the plan for the new design, the method of a unit, writing by hand, levels, the new site, the lessons online and the tools.
+- Changed: The issue about photos is now about simple line faces, because the books use no photos.

@@ -622,13 +622,14 @@ done = [
 
 [[milestones.issues]]
 repo = "handbook"
-title = "Add free pictures with their sources"
+title = "Draw the people of each course as simple line faces"
 labels = ["kind/handbook", "lang/all"]
-text = "A picture shows a word or a place faster than a sentence."
+text = "The books use no photos. Each course has its own people, and simple line faces show who speaks."
 done = [
-  "Each picture has a record with the title, the author, the licence and the source",
-  "The book lists all its pictures with their sources",
-  "Each unit in this milestone has a picture at its start",
+  "The licence of the drawings is free, and the repository names the source",
+  "Each course has its own people with the same face on all pages",
+  "The units have no photos",
+  "The dialogues of units 1 to 3 show the faces",
 ]
 
 [[milestones.issues]]
@@ -752,6 +753,100 @@ done = [
   "A second writer has read each unit and has corrected it",
   "The checks of the form find no faults",
   "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Lean design of the books on A4 paper"
+labels = ["kind/handbook", "lang/all"]
+text = "Give the books a layout for A4 paper that a learner likes to open. The pages are white. Colour is only in icons, titles and lines."
+done = [
+  "The pages have two columns on A4 paper, with the six steps of a unit",
+  "Only the cover has a full page of colour",
+  "The EPUB has the same parts and the same colours",
+  "The tests cover the new blocks",
+  "The new books are in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Units that follow how people learn"
+labels = ["kind/handbook", "kind/unit", "lang/all", "level/a1"]
+text = "Each unit follows the same method: recall first, meaning before form, one new pattern, each word again and again, and a true task at the end. The text is short."
+done = [
+  "The rules and the limit of words for a unit are in the format of a lesson",
+  "Each unit from unit 2 starts with four questions about older units",
+  "The end of a unit has checks for today, for 2 days later and for 4 weeks later",
+  "A program counts how often each new word comes again",
+  "Units 1 to 3 of the seven languages keep the limit of words",
+  "The checks of the method find no missing part",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Writing by hand for Chinese, Japanese and Tengwar"
+labels = ["kind/handbook", "lang/zh", "lang/ja", "lang/sjn"]
+text = "Show how to write each new sign, stroke by stroke, with a good shape and with space to practise."
+done = [
+  "The sources of the strokes and their licences are in the repository",
+  "A block shows the strokes of a sign in order, with empty squares to write in",
+  "Units 1 to 3 of Chinese have the block",
+  "Units 1 to 3 of Japanese have the block",
+  "Units 1 to 3 of Sindarin have the block",
+  "The strokes are data that the online lessons can use",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "One book for each level from A1 to C2"
+labels = ["kind/handbook", "kind/data", "lang/all"]
+text = "Say what each level contains, with the standard frameworks as the measure, and make one book for each level."
+done = [
+  "A file for each language says what each level contains and which framework it follows",
+  "A report compares units 1 to 3 with level A1",
+  "The books have one folder and one name for each level",
+  "The site and the releases use the new names",
+]
+
+[[milestones.issues]]
+repo = "site"
+title = "New site with the books to download"
+labels = ["kind/site", "lang/all"]
+text = "Make language3.tamnd.com a place where a learner starts at once: choose a language, open the first lesson, or download the book."
+done = [
+  "The start page leads to a lesson in two clicks",
+  "Each book has a link to the PDF and to the EPUB of the newest release",
+  "The site has a light and a dark theme, and no photos",
+  "The pages exist in English, Vietnamese and Chinese",
+  "The site is online",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Lessons online from the text of the books"
+labels = ["kind/app", "lang/all"]
+text = "A learner can do the units of the books in the browser, in small steps, with an answer at once. The text of the books is the only source."
+done = [
+  "The handbook writes each unit as a JSON file",
+  "The exercises ask before they show",
+  "An item with a wrong answer comes again later in the lesson",
+  "The progress stays on the device, with no account",
+  "Units 1 to 3 are online for all books that exist",
+  "A test completes a lesson with only the keyboard",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Tools for the people who make the project"
+labels = ["kind/tool", "lang/all"]
+text = "Keep all scripts of the project in one repository, so that another person can repeat the work."
+done = [
+  "The scripts for issues, pull requests and releases are in the repository",
+  "The scripts for the preview of a book are in the repository",
+  "The instructions for writers and readers are in the repository",
+  "The program for voices is in the repository",
+  "The program for the drawings of people is in the repository",
+  "The program for strokes is in the repository",
 ]
 
 
