@@ -6,7 +6,8 @@ usage:
   python records.py icons OUT [--set FOLDER]
 
 `people` takes the files of avatars.mjs in DRAWN and the drawings in animals/. It cuts each body to its drawing.
-`icons` takes the icons of the words in icons.json from the installed package of Phosphor.
+`icons` takes the icons of the words in icons.json from the installed package of Phosphor, and the icons that Phosphor
+does not have from the folder icons/. Such an icon has the name of its set, as lucide/apple or own/olive.
 A record NAME.yaml stands next to each NAME.svg: who made it, the licence, the changes, and a text for people who
 do not see the picture, in English, Vietnamese and Chinese.
 """
@@ -37,6 +38,16 @@ PHOSPHOR = {
     "licence_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
     "made_with": "@phosphor-icons/core 2.1.1, regular",
 }
+LUCIDE = {
+    "author": "Lucide Icons and Contributors", "source": "https://github.com/lucide-icons/lucide", "licence": "ISC",
+    "licence_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE", "made_with": "lucide-static 1.97.0",
+}
+TABLER = {
+    "author": "Paweł Kuna", "source": "https://github.com/tabler/tabler-icons", "licence": "MIT",
+    "licence_url": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+    "made_with": "@tabler/icons 3.64.0, outline",
+}
+SETS = {"lucide": ("Lucide", LUCIDE), "tabler": ("Tabler", TABLER), "own": ("Drawing", OWN)}
 FEELING = {
     "normal": {"en": "", "vi": "", "zh": ""},
     "happy": {"en": " The face is happy.", "vi": " Vẻ mặt vui.", "zh": "表情高兴。"},
@@ -170,15 +181,32 @@ def icon_alt(icon):
     return {"en": f"Icon: {words['en']}.", "vi": f"Biểu tượng: {words['vi']}.", "zh": f"图标：{words['zh']}。"}
 
 
+def fit(svg):
+    """An icon of 24 units with a line of 2 in the size of Phosphor: 256 units, a line of 16 and an edge of 24."""
+    paths = re.sub(r"\s*\n\s*", "", svg[svg.index(">", svg.index("<svg")) + 1:svg.rindex("</svg>")])
+    paths = re.sub(r'<path stroke="none" d="M0 0h24v24H0z" fill="none" ?/>', "", paths)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" '
+            'stroke-linecap="round" stroke-linejoin="round"><g transform="translate(12.8 12.8) scale(9.6)" '
+            f'stroke-width="1.667">{paths}</g></svg>\n')
+
+
 def icons(out, folder, day=None):
     table, folder = data("icons.json"), pathlib.Path(folder)
     wanted = [(language, name, icon) for language, names in table["asked"].items() for name, icon in names.items()]
-    wanted += [("all", f"icon-{icon}", icon) for icon in table["icons"]]
+    wanted += [("all", f"icon-{icon.rpartition('/')[2]}", icon) for icon in table["icons"]]
     for language, name, icon in wanted:
-        if "/" in icon:     # a drawing of our own, as la/body-albus
-            who, stem = icon.split("/")
+        set_, _, stem = icon.rpartition("/")
+        if set_ in SETS:
+            title, origin = SETS[set_]
+            svg = (HERE / "icons" / f"{icon}.svg").read_text(encoding="utf-8")
+            change = "None, a new drawing"
+            if origin != OWN:
+                svg, change = fit(svg), "Size and line as the other icons"
+            write(out, language, name, svg, day, title=f"{title}: {stem}", alt=icon_alt(icon), origin=origin,
+                  change=change, role="icon")
+        elif set_:     # a drawing of our own, as la/body-albus
             kind, animal, mood = split(stem)
-            person = data("people.json")[f"{who}/{animal}"]
+            person = data("people.json")[f"{set_}/{animal}"]
             svg = (HERE / "animals" / f"{icon}.svg").read_text(encoding="utf-8")
             write(out, language, name, crop(svg), day, title=f"Drawing: {person['name']['en']}",
                   alt=describe(person, mood), origin=OWN, change=changes(person), role="icon")

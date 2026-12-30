@@ -1,3 +1,4 @@
-- Added: The drawings of 29 people of the A2 books and of the new units of the Spanish and Esperanto books.
+- Added: The drawings of 32 people of the A2 books and of the new units of the Spanish and Esperanto books.
 - Added: Parts for a person that the set does not have: a cloak, a bow tie, an earring, closed eyes and a black cap.
+- Added: Icons for the words that Phosphor does not have, from Lucide and Tabler and by our own hand, all with one size and one line.
 - Changed: The text of the Chinese shop owner fits the woman of the A1 book and the woman of the A2 book.
