@@ -1921,3 +1921,251 @@ done = [
   "Each of them has finished one unit",
   "Each barrier is an issue",
 ]
+
+[[milestones]]
+version = "v2.0.0"
+title = "Seven languages, all levels"
+goal = "Each of the seven languages has a book for each level that its framework has, for each group of learners."
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Vietnamese, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/vi"]
+text = "This is the list of all books of Vietnamese. A box gets a tick when the units are in a release. The books stay drafts until a teacher or an expert has read them."
+done = [
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 6",
+  "A1 for English speakers, units 7 to 10",
+  "A1 for English speakers, units 11 to 15",
+  "A1 for English speakers, units 16 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "The plan of the story and the words of C2",
+  "C2 for English speakers, 12 workshops",
+  "C2 for Chinese speakers, 12 workshops",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or an expert has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "English, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/en"]
+text = "This is the list of all books of English. A box gets a tick when the units are in a release. The books stay drafts until a teacher or an expert has read them."
+done = [
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 6",
+  "A1 for Vietnamese speakers, units 7 to 10",
+  "A1 for Vietnamese speakers, units 11 to 15",
+  "A1 for Vietnamese speakers, units 16 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "The plan of the story and the words of C2",
+  "C2 for Vietnamese speakers, 12 workshops",
+  "C2 for Chinese speakers, 12 workshops",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or an expert has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Chinese, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/zh"]
+text = "This is the list of all books of Chinese. A box gets a tick when the units are in a release. The books stay drafts until a teacher or an expert has read them."
+done = [
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 6",
+  "A1 for English speakers, units 7 to 10",
+  "A1 for English speakers, units 11 to 15",
+  "A1 for English speakers, units 16 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "The plan of the story and the words of C2",
+  "C2 for English speakers, 12 workshops",
+  "C2 for Vietnamese speakers, 12 workshops",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or an expert has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Japanese, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/ja"]
+text = "This is the list of all books of Japanese. A box gets a tick when the units are in a release. The books stay drafts until a teacher or an expert has read them."
+done = [
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 6",
+  "A1 for English speakers, units 7 to 10",
+  "A1 for English speakers, units 11 to 15",
+  "A1 for English speakers, units 16 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "The plan of the story and the words of C2",
+  "C2 for English speakers, 12 workshops",
+  "C2 for Vietnamese speakers, 12 workshops",
+  "C2 for Chinese speakers, 12 workshops",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or an expert has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Esperanto, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/eo"]
+text = "This is the list of all books of Esperanto. A box gets a tick when the units are in a release. The books stay drafts until a teacher or an expert has read them."
+done = [
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 6",
+  "A1 for English speakers, units 7 to 10",
+  "A1 for English speakers, units 11 to 15",
+  "A1 for English speakers, units 16 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "The plan of the story and the words of C2",
+  "C2 for English speakers, 12 workshops",
+  "C2 for Vietnamese speakers, 12 workshops",
+  "C2 for Chinese speakers, 12 workshops",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or an expert has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Latin, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/la"]
+text = "This is the list of all books of Latin. A box gets a tick when the units are in a release. The books stay drafts until a teacher or an expert has read them."
+done = [
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 6",
+  "A1 for English speakers, units 7 to 10",
+  "A1 for English speakers, units 11 to 15",
+  "A1 for English speakers, units 16 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or an expert has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Sindarin, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/sjn"]
+text = "This is the list of all books of Sindarin. A box gets a tick when the units are in a release. The books stay drafts until a teacher or an expert has read them."
+done = [
+  "F1 for English speakers, units 1 to 3",
+  "F1 for English speakers, units 4 to 6",
+  "F1 for English speakers, units 7 to 10",
+  "F1 for English speakers, units 11 to 15",
+  "F1 for English speakers, units 16 to 20",
+  "F1 for Vietnamese speakers, units 1 to 3",
+  "F1 for Vietnamese speakers, units 4 to 10",
+  "F1 for Vietnamese speakers, units 11 to 20",
+  "F1 for Chinese speakers, units 1 to 3",
+  "F1 for Chinese speakers, units 4 to 10",
+  "F1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of F2",
+  "F2 for English speakers",
+  "F2 for Vietnamese speakers",
+  "F2 for Chinese speakers",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or an expert has read the book of each level",
+]
