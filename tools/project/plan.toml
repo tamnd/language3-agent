@@ -29,11 +29,18 @@ app = "language3-app"
 "kind/tracking" = ["000000", "The checklist of one milestone"]
 "kind/unit" = ["1d76db", "A unit of a course: scene, words, answers, story and task"]
 "lang/all" = ["fbca04", "All languages"]
+"lang/de" = ["fbca04", "German"]
 "lang/en" = ["fbca04", "English"]
 "lang/eo" = ["fbca04", "Esperanto"]
+"lang/es" = ["fbca04", "Spanish"]
+"lang/fr" = ["fbca04", "French"]
+"lang/hi" = ["fbca04", "Hindi"]
+"lang/it" = ["fbca04", "Italian"]
 "lang/ja" = ["fbca04", "Japanese"]
+"lang/km" = ["fbca04", "Khmer"]
 "lang/ko" = ["fbca04", "Korean"]
 "lang/la" = ["fbca04", "Latin"]
+"lang/pt" = ["fbca04", "Portuguese"]
 "lang/sjn" = ["fbca04", "Sindarin"]
 "lang/vi" = ["fbca04", "Vietnamese"]
 "lang/zh" = ["fbca04", "Mandarin Chinese"]
@@ -2168,4 +2175,342 @@ done = [
   "F2 for Chinese speakers",
   "Each book has sound for its dialogues and its stories",
   "A teacher or an expert has read the book of each level",
+]
+
+[[milestones]]
+version = "v3.0.0"
+title = "Eight more languages"
+goal = "Korean, Spanish, Portuguese, Italian, French, German, Hindi and Khmer have books for English, Vietnamese and Chinese speakers. Each language starts with its data, its levels, its story and a voice."
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Korean, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/ko"]
+text = "More than half of the words in the list for learners have Chinese origin, so Vietnamese and Chinese speakers know many of them already. This is the list of the work for Korean. The books stay drafts until a teacher or a second reader has read them."
+done = [
+  "A named reader for Korean who agreed in writing",
+  "`languages/ko/` in language3-courses",
+  "`levels/ko.yaml` with the TOPIK column",
+  "The story of the house, checked by the reader",
+  "A voice with an open licence, heard and accepted by the reader",
+  'The "free words" lists for Vietnamese and Chinese, senses checked',
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 10",
+  "A1 for English speakers, units 11 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or a second reader has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Spanish, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/es"]
+text = "Duolingo counted Spanish as its second language in the world in 2026. We found no open course for Vietnamese or Chinese speakers, so that is where we can help most. This is the list of the work for Spanish. The books stay drafts until a teacher or a second reader has read them."
+done = [
+  "A named reader for Spanish who agreed in writing",
+  "`languages/es/` in language3-courses",
+  "`levels/es.yaml`",
+  "The story of the bus, checked by a reader from Mexico",
+  "A sheet of word choice by country",
+  "Lists of free words for English, Latin and Esperanto, senses checked",
+  "A voice with an open licence",
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 10",
+  "A1 for English speakers, units 11 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "The plan of the story and the words of C2",
+  "C2 for English speakers, 12 workshops",
+  "C2 for Vietnamese speakers, 12 workshops",
+  "C2 for Chinese speakers, 12 workshops",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or a second reader has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Portuguese, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/pt"]
+text = "We teach the language of Brazil, and one sheet shows what is different in Portugal. This is the list of the work for Portuguese. The books stay drafts until a teacher or a second reader has read them."
+done = [
+  "A named reader for Portuguese who agreed in writing",
+  "`languages/pt/` in language3-courses",
+  "`levels/pt.yaml`",
+  "A list of differences between the two standards, one owner for each",
+  "The story of the ferry, checked by a reader from northern Brazil",
+  "A second clean voice for Portugal",
+  "A voice with an open licence",
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 10",
+  "A1 for English speakers, units 11 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or a second reader has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Italian, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/it"]
+text = "Italian is the nearest large living language for people who learn Latin with us. This is the list of the work for Italian. The books stay drafts until a teacher or a second reader has read them."
+done = [
+  "A named reader for Italian who agreed in writing",
+  "`languages/it/` in language3-courses",
+  "`levels/it.yaml`",
+  "The story of the cinema, checked by the reader",
+  '"Italian after Latin": a sheet of sound rules, tested with five learners of Latin',
+  "Lists of free words for Latin, Spanish and Esperanto",
+  "A voice with an open licence",
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 10",
+  "A1 for English speakers, units 11 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or a second reader has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "French, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/fr"]
+text = "French has many words in English and Vietnamese, but the sound and the writing are far apart. This is the list of the work for French. The books stay drafts until a teacher or a second reader has read them."
+done = [
+  "A named reader for French who agreed in writing",
+  "`languages/fr/` in language3-courses",
+  "`levels/fr.yaml`",
+  "The story of the letter, checked by the reader",
+  "One line of sound for each new word to unit 20",
+  "Lists of free words for English, Vietnamese, Latin and Esperanto, senses checked",
+  "A voice with an open licence",
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 10",
+  "A1 for English speakers, units 11 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "The plan of the story and the words of C2",
+  "C2 for English speakers, 12 workshops",
+  "C2 for Vietnamese speakers, 12 workshops",
+  "C2 for Chinese speakers, 12 workshops",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or a second reader has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "German, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/de"]
+text = "Many people learn German for work in care, in kitchens and in building. This is the list of the work for German. The books stay drafts until a teacher or a second reader has read them."
+done = [
+  "A named reader for German who agreed in writing",
+  "`languages/de/` in language3-courses",
+  "`levels/de.yaml`",
+  "The story of the bakery, checked by the reader",
+  "A person has read the pages about the Goethe examinations",
+  "A workplace word list for care, kitchen and building",
+  "A voice with an open licence",
+  "A1 for English speakers, units 1 to 3",
+  "A1 for English speakers, units 4 to 10",
+  "A1 for English speakers, units 11 to 20",
+  "A1 for Vietnamese speakers, units 1 to 3",
+  "A1 for Vietnamese speakers, units 4 to 10",
+  "A1 for Vietnamese speakers, units 11 to 20",
+  "A1 for Chinese speakers, units 1 to 3",
+  "A1 for Chinese speakers, units 4 to 10",
+  "A1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of A2",
+  "A2 for English speakers, 24 units",
+  "A2 for Vietnamese speakers, 24 units",
+  "A2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of B1",
+  "B1 for English speakers, 36 units in 2 books",
+  "B1 for Vietnamese speakers, 36 units in 2 books",
+  "B1 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of B2",
+  "B2 for English speakers, 36 units in 2 books",
+  "B2 for Vietnamese speakers, 36 units in 2 books",
+  "B2 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of C1",
+  "C1 for English speakers, 32 units in 2 books",
+  "C1 for Vietnamese speakers, 32 units in 2 books",
+  "C1 for Chinese speakers, 32 units in 2 books",
+  "The plan of the story and the words of C2",
+  "C2 for English speakers, 12 workshops",
+  "C2 for Vietnamese speakers, 12 workshops",
+  "C2 for Chinese speakers, 12 workshops",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or a second reader has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Hindi, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/hi"]
+text = "Hindi and Urdu are close in speech. The words show from the start if they are in both. This is the list of the work for Hindi. The books stay drafts until a teacher or a second reader has read them."
+done = [
+  "A named reader, and a second one who reads Hindi and Urdu",
+  "`languages/hi/` in language3-courses, with a field for Urdu text",
+  "`levels/hi.yaml`, each word marked both, Hindi or Urdu",
+  "The story of the sign painter",
+  "A voice with an open licence, trained from Rasa or SYSPIN and heard by the reader",
+  "The Urdu bridge, first two units, with the cost measured",
+  "F1 for English speakers, units 1 to 3",
+  "F1 for English speakers, units 4 to 10",
+  "F1 for English speakers, units 11 to 20",
+  "F1 for Vietnamese speakers, units 1 to 3",
+  "F1 for Vietnamese speakers, units 4 to 10",
+  "F1 for Vietnamese speakers, units 11 to 20",
+  "F1 for Chinese speakers, units 1 to 3",
+  "F1 for Chinese speakers, units 4 to 10",
+  "F1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of F2",
+  "F2 for English speakers, 24 units",
+  "F2 for Vietnamese speakers, 24 units",
+  "F2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of F3",
+  "F3 for English speakers, 36 units in 2 books",
+  "F3 for Vietnamese speakers, 36 units in 2 books",
+  "F3 for Chinese speakers, 36 units in 2 books",
+  "The plan of the story and the words of F4",
+  "F4 for English speakers, 36 units in 2 books",
+  "F4 for Vietnamese speakers, 36 units in 2 books",
+  "F4 for Chinese speakers, 36 units in 2 books",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or a second reader has read the book of each level",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Khmer, all levels"
+labels = ["kind/tracking", "kind/handbook", "lang/km"]
+text = "More than one million people in Vietnam speak Khmer, and good courses for Vietnamese speakers are rare. The levels stand beside the school programme of Vietnam. This is the list of the work for Khmer. The books stay drafts until a teacher or a second reader has read them."
+done = [
+  "Two named readers, one from Cambodia and one Khmer from Vietnam",
+  "`languages/km/` in language3-courses",
+  "`levels/km.yaml` with the grades of Circular 34/2020 beside our units",
+  "The story of the boat, checked for both countries",
+  "Stacked signs and word breaks tested in web, EPUB and print",
+  "A voice with an open licence, and one recorded southern voice",
+  "F1 for English speakers, units 1 to 3",
+  "F1 for English speakers, units 4 to 10",
+  "F1 for English speakers, units 11 to 20",
+  "F1 for Vietnamese speakers, units 1 to 3",
+  "F1 for Vietnamese speakers, units 4 to 10",
+  "F1 for Vietnamese speakers, units 11 to 20",
+  "F1 for Chinese speakers, units 1 to 3",
+  "F1 for Chinese speakers, units 4 to 10",
+  "F1 for Chinese speakers, units 11 to 20",
+  "The plan of the story and the words of F2",
+  "F2 for English speakers, 24 units",
+  "F2 for Vietnamese speakers, 24 units",
+  "F2 for Chinese speakers, 24 units",
+  "The plan of the story and the words of F3",
+  "F3 for English speakers, 36 units in 2 books",
+  "F3 for Vietnamese speakers, 36 units in 2 books",
+  "F3 for Chinese speakers, 36 units in 2 books",
+  "Each book has sound for its dialogues and its stories",
+  "A teacher or a second reader has read the book of each level",
 ]

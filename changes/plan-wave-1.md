@@ -1,0 +1,1 @@
+- Added: the milestone v3.0.0 with one issue for each of the next eight languages: Korean, Spanish, Portuguese, Italian, French, German, Hindi and Khmer.
