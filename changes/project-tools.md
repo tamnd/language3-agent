@@ -1,0 +1,2 @@
+- Added: `tools/project` has the plan of the project and the scripts that keep the labels, the milestones and the issues on GitHub equal to it.
+- Added: Scripts in `tools/project` open a pull request for an issue, wait for merges, write the text for a unit, and make a release. Each script shows first what it would do.

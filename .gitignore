@@ -10,3 +10,5 @@ dist/
 node_modules/
 .wrangler/
 .DS_Store
+tools/pictures/drawn/
+tools/pictures/pictures/

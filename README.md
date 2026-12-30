@@ -109,6 +109,8 @@ The program has no rule for one language by name. It reads the rules from `langu
 
 The plan of the work is in the [milestone issues of tamnd/language3](https://github.com/tamnd/language3/issues?q=is%3Aissue+label%3Akind%2Ftracking).
 
+The folder [tools/](tools/README.md) has the scripts for the people who make Language 3.0: the plan, the issues, the pull requests, the releases and the pictures of the books. You do not need them to use `lhb`.
+
 ## Help
 
 You can help without code. A person who grew up with a language can read one unit in one or two hours. Look at the issues with the label [no-code](https://github.com/tamnd/language3-agent/labels/no-code), and read [CONTRIBUTING.md](CONTRIBUTING.md).

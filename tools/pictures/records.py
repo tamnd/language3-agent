@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Write the pictures and one record for each: the people, the animals and the icons for words.
+
+usage:
+  python records.py people DRAWN OUT [--only vi,zh]
+  python records.py icons OUT [--set FOLDER]
+
+`people` takes the files of avatars.mjs in DRAWN and the drawings in animals/. It cuts each body to its drawing.
+`icons` takes the icons of the words in icons.json from the installed package of Phosphor.
+A record NAME.yaml stands next to each NAME.svg: who made it, the licence, the changes, and a text for people who
+do not see the picture, in English, Vietnamese and Chinese.
+"""
+
+import argparse
+import datetime
+import functools
+import hashlib
+import io
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+import yaml
+
+HERE = pathlib.Path(__file__).parent
+CC0 = {"licence": "CC0 1.0", "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+NOTIONISTS = {
+    "author": "Zoish", "source": "https://heyzoish.gumroad.com/l/notionists", **CC0,
+    "made_with": "DiceBear 9.4.3 (@dicebear/core and @dicebear/notionists), MIT",
+    "made_with_url": "https://github.com/dicebear/dicebear",
+}
+OWN = {"author": "the makers of Language 3.0", "source": "drawn for Language 3.0", **CC0}
+PHOSPHOR = {
+    "author": "Phosphor Icons", "source": "https://github.com/phosphor-icons/core", "licence": "MIT",
+    "licence_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    "made_with": "@phosphor-icons/core 2.1.1, regular",
+}
+FEELING = {
+    "normal": {"en": "", "vi": "", "zh": ""},
+    "happy": {"en": " The face is happy.", "vi": " Vẻ mặt vui.", "zh": "表情高兴。"},
+    "surprised": {"en": " The face is surprised.", "vi": " Vẻ mặt ngạc nhiên.", "zh": "表情惊讶。"},
+}
+BOX = re.compile(r'viewBox="([^"]+)"')
+
+
+@functools.cache
+def data(name):
+    return json.loads((HERE / name).read_text(encoding="utf-8"))
+
+
+def box(svg):
+    return [float(n) for n in BOX.search(svg).group(1).split()]
+
+
+def sized(svg):
+    """The drawing with its own width and height, for programs that do not read the viewBox."""
+    _, _, w, h = box(svg)
+    return svg.replace("<svg ", f'<svg width="{w:.0f}" height="{h:.0f}" ', 1), int(w), int(h)
+
+
+def crop(svg):
+    """The drawing without the white space around it. A body goes to the lower edge of the paper and stays there."""
+    from PIL import Image, ImageChops
+
+    wide, edge = 600, 6
+    command = ["rsvg-convert", "-w", str(wide), "-b", "white"]
+    png = subprocess.run(command, input=svg.encode(), capture_output=True, check=True).stdout
+    image = Image.open(io.BytesIO(png)).convert("L")
+    left, top, right, bottom = ImageChops.invert(image).point(lambda v: 255 * (v > 40)).getbbox()
+    left, top, right = max(0, left - edge), max(0, top - edge), min(image.width, right + edge)
+    bottom = image.height if bottom >= image.height - 2 else min(image.height, bottom + edge)
+    x, y, w, _ = box(svg)
+    k = w / wide
+    new = f"{x + left * k:.0f} {y + top * k:.0f} {(right - left) * k:.0f} {(bottom - top) * k:.0f}"
+    return BOX.sub(f'viewBox="{new}"', svg, count=1)
+
+
+def split(stem):
+    """The kind, the person and the mood in the name of a file, as body-lan or face-lan-happy."""
+    kind, name, *mood = stem.split("-")
+    return kind, name, mood[0] if mood else "normal"
+
+
+def chosen(person, kind, mood):
+    """The names of the parts in one picture."""
+    parts = {**person["parts"], **data("moods.json")[mood], **person.get("moods", {}).get(mood, {})}
+    if kind == "face":
+        parts.pop("gesture", None)
+    return parts
+
+
+def changes(person):
+    """What is different from the set."""
+    if "parts" not in person:
+        return "None, a new drawing"
+    parts, mine = person["parts"], person.get("own", [])
+    found = [
+        ("light" in person, "hair white with a black line"),
+        (f"hair-{parts['hair']}" in data("own.json"), "own drawing of the head"),
+        (f"body-{parts['body']}" in data("own.json"), "own drawing of the clothes"),
+        ("lines" in mine or "cheeks" in mine, "own lines of age"),
+        ("apron" in mine, "own drawing of an apron"),
+        ("glasses" in parts, "brows moved up"),
+    ]
+    return "; ".join(["Parts put together, cut to size", *(text for there, text in found if there)])
+
+
+def describe(person, mood):
+    name, look, feeling = person["name"], person["look"], FEELING[mood]
+    return {
+        "en": f"Line drawing of {name['en']}: {look['en']}.{feeling['en']}",
+        "vi": f"Hình vẽ nét {name['vi']}: {look['vi']}.{feeling['vi']}",
+        "zh": f"{name['zh']}（线条画）：{look['zh']}。{feeling['zh']}",
+    }
+
+
+def write(out, language, name, svg, day, *, title, alt, origin, change, role, **more):
+    """Write one picture and its record."""
+    svg, width, height = sized(svg)
+    folder = pathlib.Path(out, language)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
+    record = {
+        "id": f"{language}/{name}", "file": f"{name}.svg", "title": title, **origin, "changes": change,
+        "width": width, "height": height, "focus": [0.5, 0.5], "alt": alt, "people": "no",
+        "language": language, "role": role, **more,
+        "sha256": hashlib.sha256(svg.encode()).hexdigest(), "retrieved": day,
+    }
+    text = yaml.safe_dump(record, allow_unicode=True, sort_keys=False, width=10**6)
+    (folder / f"{name}.yaml").write_text(text, encoding="utf-8", newline="\n")
+
+
+def people(drawn, out, only=(), day=None):
+    cast, count = data("people.json"), 0
+    for path in sorted([*pathlib.Path(drawn).glob("*/*.svg"), *(HERE / "animals").glob("*/*.svg")]):
+        language = path.parent.name
+        kind, name, mood = split(path.stem)
+        if only and language not in only:
+            continue
+        person = cast[f"{language}/{name}"]
+        svg = path.read_text(encoding="utf-8")
+        set_ = "parts" in person
+        more = {"options": chosen(person, kind, mood)} if set_ else {}
+        write(out, language, path.stem, crop(svg) if kind == "body" else svg, day,
+              title=f"{'Notionists' if set_ else 'Drawing'}: {person['name']['en']}", alt=describe(person, mood),
+              origin=NOTIONISTS if set_ else OWN, change=changes(person), role=kind, mood=mood, **more)
+        count += 1
+    return count
+
+
+def icon_alt(icon):
+    words = data("icons.json")["icons"][icon]
+    return {"en": f"Icon: {words['en']}.", "vi": f"Biểu tượng: {words['vi']}.", "zh": f"图标：{words['zh']}。"}
+
+
+def icons(out, folder, day=None):
+    table, folder = data("icons.json"), pathlib.Path(folder)
+    wanted = [(language, name, icon) for language, names in table["asked"].items() for name, icon in names.items()]
+    wanted += [("all", f"icon-{icon}", icon) for icon in table["icons"]]
+    for language, name, icon in wanted:
+        if "/" in icon:     # a drawing of our own, as la/body-albus
+            who, stem = icon.split("/")
+            kind, animal, mood = split(stem)
+            person = data("people.json")[f"{who}/{animal}"]
+            svg = (HERE / "animals" / f"{icon}.svg").read_text(encoding="utf-8")
+            write(out, language, name, crop(svg), day, title=f"Drawing: {person['name']['en']}",
+                  alt=describe(person, mood), origin=OWN, change=changes(person), role="icon")
+        else:
+            write(out, language, name, (folder / f"{icon}.svg").read_text(encoding="utf-8"), day,
+                  title=f"Phosphor: {icon}", alt=icon_alt(icon), origin=PHOSPHOR, change="None", role="icon")
+    return len(wanted)
+
+
+def main(args=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--date", default=datetime.date.today().isoformat(), help="the day in the records")
+    commands = parser.add_subparsers(dest="command", required=True)
+    c = commands.add_parser("people")
+    c.add_argument("drawn")
+    c.add_argument("out")
+    c.add_argument("--only", default="", help="languages, with a comma between them")
+    c = commands.add_parser("icons")
+    c.add_argument("out")
+    c.add_argument("--set", default=HERE / "node_modules/@phosphor-icons/core/assets/regular",
+                   help="the folder of the icons")
+    a = parser.parse_args(args)
+    if a.command == "people":
+        count = people(a.drawn, a.out, [x for x in a.only.split(",") if x], a.date)
+    else:
+        count = icons(a.out, a.set, a.date)
+    print(f"{count} pictures with their records in {a.out}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
