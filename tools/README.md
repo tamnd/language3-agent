@@ -18,3 +18,4 @@ Rules for a script in this folder:
 | `checks/` | Small checks of a lesson, a font and a topic |
 | `voice/` | Engines and recognisers for `lhb voice` |
 | `catalogue/` | Tables of all languages of the world, and the plan of the waves |
+| `audio/` | The sound of the lessons: clips, learner speed, tracks and checks, with free voices only |

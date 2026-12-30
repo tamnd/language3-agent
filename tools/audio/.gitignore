@@ -1,0 +1,7 @@
+# What setup.sh and the tool make here
+hf/
+log/
+out/
+src/
+venv/
+voices/

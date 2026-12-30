@@ -1,0 +1,789 @@
+{
+ "engines": {
+  "kokoro": {
+   "name": "Kokoro-82M",
+   "version": "v1.0, kokoro 0.9.4",
+   "venv": "speech",
+   "worker": "kokoro_worker.py",
+   "model": "v1.0",
+   "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+   "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+   "licence": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "own_pace": true
+  },
+  "kokoro-zh": {
+   "name": "Kokoro-82M-v1.1-zh",
+   "version": "v1.1-zh, kokoro 0.9.4",
+   "venv": "speech",
+   "worker": "kokoro_worker.py",
+   "model": "v1.1-zh",
+   "source": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
+   "revision": "01e7505bd6a7a2ac4975463114c3a7650a9f7218",
+   "licence": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "own_pace": true
+  },
+  "latinlingo": {
+   "name": "LatinLingo Kokoro FT v3",
+   "version": "ft v3, kokoro 0.9.4",
+   "venv": "speech",
+   "worker": "kokoro_worker.py",
+   "model": "latin",
+   "source": "https://huggingface.co/tlousky/latinlingo-classical-latin-tts",
+   "revision": "502e398ccc14a229bd68497e925c1c04d7059e2d",
+   "licence": {
+    "code": "MIT",
+    "weights": "MIT"
+   },
+   "own_pace": true
+  },
+  "vieneu": {
+   "name": "VieNeu-TTS v3 Turbo",
+   "version": "vieneu 3.9.2",
+   "venv": "main",
+   "worker": "vieneu_worker.py",
+   "source": "https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo",
+   "licence": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "own_pace": false,
+   "revision": "b5daee790bf7f94da74232259b4d8388dd2b80a7"
+  },
+  "irodori": {
+   "name": "Irodori-TTS v5 Small",
+   "version": "v5-Small int8",
+   "venv": "speech",
+   "worker": "irodori_worker.py",
+   "source": "https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized",
+   "revision": "2863dc44857293adfc90f3a54fb1480f38d6adea",
+   "licence": {
+    "code": "MIT",
+    "weights": "MIT"
+   },
+   "own_pace": true
+  }
+ },
+ "voices": {
+  "vi-s-f1": {
+   "engine": "vieneu",
+   "voice": "Thục Đoan",
+   "language": "vi",
+   "sex": "f",
+   "variety": "south",
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 246
+  },
+  "vi-s-f2": {
+   "engine": "vieneu",
+   "voice": "Mỹ Duyên",
+   "language": "vi",
+   "sex": "f",
+   "variety": "south",
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 220
+  },
+  "vi-s-f3": {
+   "engine": "vieneu",
+   "voice": "Kim Thanh",
+   "language": "vi",
+   "sex": "f",
+   "variety": "south",
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 238
+  },
+  "vi-s-f4": {
+   "engine": "vieneu",
+   "voice": "Thùy Dung",
+   "language": "vi",
+   "sex": "f",
+   "variety": "south",
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 228
+  },
+  "vi-s-m1": {
+   "engine": "vieneu",
+   "voice": "Adam",
+   "language": "vi",
+   "sex": "m",
+   "variety": "south",
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 92
+  },
+  "vi-s-m2": {
+   "engine": "vieneu",
+   "voice": "Thái Sơn",
+   "language": "vi",
+   "sex": "m",
+   "variety": "south",
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 124
+  },
+  "vi-s-m3": {
+   "engine": "vieneu",
+   "voice": "Đức Trí",
+   "language": "vi",
+   "sex": "m",
+   "variety": "south",
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)"
+  },
+  "vi-s-m4": {
+   "engine": "vieneu",
+   "voice": "Minh Triết",
+   "language": "vi",
+   "sex": "m",
+   "variety": "south",
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)"
+  },
+  "en-f1": {
+   "engine": "kokoro",
+   "voice": "af_heart",
+   "language": "en",
+   "sex": "f",
+   "variety": "us",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "en-f2": {
+   "engine": "kokoro",
+   "voice": "af_bella",
+   "language": "en",
+   "sex": "f",
+   "variety": "us",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "en-f3": {
+   "engine": "kokoro",
+   "voice": "af_kore",
+   "language": "en",
+   "sex": "f",
+   "variety": "us",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "en-f4": {
+   "engine": "kokoro",
+   "voice": "af_sarah",
+   "language": "en",
+   "sex": "f",
+   "variety": "us",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "en-f5": {
+   "engine": "kokoro",
+   "voice": "bf_emma",
+   "language": "en",
+   "sex": "f",
+   "variety": "gb",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "en-m1": {
+   "engine": "kokoro",
+   "voice": "am_michael",
+   "language": "en",
+   "sex": "m",
+   "variety": "us",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "en-m2": {
+   "engine": "kokoro",
+   "voice": "am_fenrir",
+   "language": "en",
+   "sex": "m",
+   "variety": "us",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "en-m3": {
+   "engine": "kokoro",
+   "voice": "am_puck",
+   "language": "en",
+   "sex": "m",
+   "variety": "us",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "en-m4": {
+   "engine": "kokoro",
+   "voice": "bm_george",
+   "language": "en",
+   "sex": "m",
+   "variety": "gb",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "zh-f1": {
+   "engine": "kokoro-zh",
+   "voice": "zf_001",
+   "language": "zh",
+   "sex": "f",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-f2": {
+   "engine": "kokoro-zh",
+   "voice": "zf_002",
+   "language": "zh",
+   "sex": "f",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-f3": {
+   "engine": "kokoro-zh",
+   "voice": "zf_003",
+   "language": "zh",
+   "sex": "f",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-f4": {
+   "engine": "kokoro-zh",
+   "voice": "zf_017",
+   "language": "zh",
+   "sex": "f",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-f5": {
+   "engine": "kokoro-zh",
+   "voice": "zf_032",
+   "language": "zh",
+   "sex": "f",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-f6": {
+   "engine": "kokoro-zh",
+   "voice": "zf_048",
+   "language": "zh",
+   "sex": "f",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-f7": {
+   "engine": "kokoro-zh",
+   "voice": "zf_070",
+   "language": "zh",
+   "sex": "f",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-f8": {
+   "engine": "kokoro-zh",
+   "voice": "zf_094",
+   "language": "zh",
+   "sex": "f",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-m1": {
+   "engine": "kokoro-zh",
+   "voice": "zm_009",
+   "language": "zh",
+   "sex": "m",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-m2": {
+   "engine": "kokoro-zh",
+   "voice": "zm_010",
+   "language": "zh",
+   "sex": "m",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-m3": {
+   "engine": "kokoro-zh",
+   "voice": "zm_025",
+   "language": "zh",
+   "sex": "m",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-m4": {
+   "engine": "kokoro-zh",
+   "voice": "zm_041",
+   "language": "zh",
+   "sex": "m",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-m5": {
+   "engine": "kokoro-zh",
+   "voice": "zm_066",
+   "language": "zh",
+   "sex": "m",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-m6": {
+   "engine": "kokoro-zh",
+   "voice": "zm_100",
+   "language": "zh",
+   "sex": "m",
+   "variety": "mainland",
+   "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "ja-f1": {
+   "engine": "kokoro",
+   "voice": "jf_alpha",
+   "language": "ja",
+   "sex": "f",
+   "variety": "tokyo",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); Koniwa voice data, CC BY 3.0"
+  },
+  "ja-f2": {
+   "engine": "kokoro",
+   "voice": "jf_gongitsune",
+   "language": "ja",
+   "sex": "f",
+   "variety": "tokyo",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); Koniwa voice data, CC BY 3.0"
+  },
+  "ja-f3": {
+   "engine": "kokoro",
+   "voice": "jf_tebukuro",
+   "language": "ja",
+   "sex": "f",
+   "variety": "tokyo",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); Koniwa voice data, CC BY 3.0"
+  },
+  "ja-f4": {
+   "engine": "kokoro",
+   "voice": "jf_nezumi",
+   "language": "ja",
+   "sex": "f",
+   "variety": "tokyo",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); Koniwa voice data, CC BY 3.0"
+  },
+  "ja-m1": {
+   "engine": "kokoro",
+   "voice": "jm_kumo",
+   "language": "ja",
+   "sex": "m",
+   "variety": "tokyo",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); Koniwa voice data, CC BY 3.0"
+  },
+  "la-f1": {
+   "engine": "kokoro",
+   "voice": "if_sara",
+   "language": "la",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "la-f2": {
+   "engine": "kokoro",
+   "voice": "ef_dora",
+   "language": "la",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "la-f3": {
+   "engine": "kokoro",
+   "voice": "pf_dora",
+   "language": "la",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "la-f4": {
+   "engine": "kokoro",
+   "voice": "if_sara:0.5+ff_siwis:0.5",
+   "language": "la",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); SIWIS voice data, CC BY 4.0"
+  },
+  "la-m1": {
+   "engine": "kokoro",
+   "voice": "im_nicola",
+   "language": "la",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "la-m2": {
+   "engine": "kokoro",
+   "voice": "em_alex",
+   "language": "la",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "la-m3": {
+   "engine": "kokoro",
+   "voice": "pm_alex",
+   "language": "la",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "la-m4": {
+   "engine": "kokoro",
+   "voice": "im_nicola:0.5+em_alex:0.5",
+   "language": "la",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-f1": {
+   "engine": "kokoro",
+   "voice": "if_sara",
+   "language": "eo",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-f2": {
+   "engine": "kokoro",
+   "voice": "ef_dora",
+   "language": "eo",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-f3": {
+   "engine": "kokoro",
+   "voice": "pf_dora",
+   "language": "eo",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-f4": {
+   "engine": "kokoro",
+   "voice": "if_sara:0.5+ff_siwis:0.5",
+   "language": "eo",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); SIWIS voice data, CC BY 4.0"
+  },
+  "eo-m1": {
+   "engine": "kokoro",
+   "voice": "im_nicola",
+   "language": "eo",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-m2": {
+   "engine": "kokoro",
+   "voice": "em_alex",
+   "language": "eo",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-m3": {
+   "engine": "kokoro",
+   "voice": "pm_alex",
+   "language": "eo",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-m4": {
+   "engine": "kokoro",
+   "voice": "im_nicola:0.5+em_alex:0.5",
+   "language": "eo",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "sjn-f1": {
+   "engine": "kokoro",
+   "voice": "if_sara",
+   "language": "sjn",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "sjn-f2": {
+   "engine": "kokoro",
+   "voice": "ef_dora",
+   "language": "sjn",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "sjn-f3": {
+   "engine": "kokoro",
+   "voice": "pf_dora",
+   "language": "sjn",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "sjn-f4": {
+   "engine": "kokoro",
+   "voice": "if_sara:0.5+ff_siwis:0.5",
+   "language": "sjn",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); SIWIS voice data, CC BY 4.0"
+  },
+  "sjn-m1": {
+   "engine": "kokoro",
+   "voice": "im_nicola",
+   "language": "sjn",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "sjn-m2": {
+   "engine": "kokoro",
+   "voice": "em_alex",
+   "language": "sjn",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "sjn-m3": {
+   "engine": "kokoro",
+   "voice": "pm_alex",
+   "language": "sjn",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "sjn-m4": {
+   "engine": "kokoro",
+   "voice": "im_nicola:0.5+em_alex:0.5",
+   "language": "sjn",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "la-x1": {
+   "engine": "latinlingo",
+   "voice": "la_classica",
+   "language": "la",
+   "sex": "f",
+   "variety": null,
+   "credit": "LatinLingo Kokoro FT v3 by tlousky (MIT), from Kokoro-82M (Apache-2.0)"
+  },
+  "la-x2": {
+   "engine": "latinlingo",
+   "voice": "im_nicola",
+   "language": "la",
+   "sex": "m",
+   "variety": null,
+   "credit": "LatinLingo Kokoro FT v3 by tlousky (MIT), from Kokoro-82M (Apache-2.0)"
+  },
+  "ja-i-f1": {
+   "engine": "irodori",
+   "voice": "ja-mai.wav",
+   "language": "ja",
+   "sex": "f",
+   "variety": "tokyo",
+   "credit": "Irodori-TTS v5 Small by Aratako (MIT); a voice designed from words, not from a person",
+   "design": {
+    "caption": "20代の若い女性。明るく、やさしい声。標準語で、はっきりと自然に話す。",
+    "text": "すみません、カレーパンを一つください。それと、お茶もお願いします。"
+   }
+  },
+  "ja-i-f2": {
+   "engine": "irodori",
+   "voice": "ja-tanaka.wav",
+   "language": "ja",
+   "sex": "f",
+   "variety": "tokyo",
+   "credit": "Irodori-TTS v5 Small by Aratako (MIT); a voice designed from words, not from a person",
+   "design": {
+    "caption": "60代の女性。落ち着いた、温かい声。標準語で、はっきりと自然に話す。",
+    "text": "いらっしゃいませ。飲み物は何にしますか。今日はとても暑いですね。"
+   }
+  },
+  "ja-i-m1": {
+   "engine": "irodori",
+   "voice": "ja-ken.wav",
+   "language": "ja",
+   "sex": "m",
+   "variety": "tokyo",
+   "credit": "Irodori-TTS v5 Small by Aratako (MIT); a voice designed from words, not from a person",
+   "design": {
+    "caption": "20代後半の男性。穏やかで、親しみやすい声。標準語で、はっきりと自然に話す。",
+    "text": "コーヒーを一つください。ミルクは入れないでください。ありがとうございます。"
+   }
+  },
+  "ja-i-m2": {
+   "engine": "irodori",
+   "voice": "ja-mori.wav",
+   "language": "ja",
+   "sex": "m",
+   "variety": "tokyo",
+   "credit": "Irodori-TTS v5 Small by Aratako (MIT); a voice designed from words, not from a person",
+   "design": {
+    "caption": "70代の男性。低く、落ち着いた、少しかすれた声。標準語で、ゆっくりと自然に話す。",
+    "text": "こんにちは。今日もいいお湯ですね。お茶を一杯ください。ありがとうございます。"
+   }
+  },
+  "eo-f5": {
+   "engine": "kokoro",
+   "voice": "ff_siwis",
+   "language": "eo",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); SIWIS voice data, CC BY 4.0"
+  },
+  "eo-f6": {
+   "engine": "kokoro",
+   "voice": "if_sara:0.4+af_kore:0.6",
+   "language": "eo",
+   "sex": "f",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-m5": {
+   "engine": "kokoro",
+   "voice": "im_nicola:0.4+am_fenrir:0.6",
+   "language": "eo",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-m6": {
+   "engine": "kokoro",
+   "voice": "if_sara:0.5+em_alex:0.5",
+   "language": "eo",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "eo-m7": {
+   "engine": "kokoro",
+   "voice": "am_puck:0.5+em_alex:0.5",
+   "language": "eo",
+   "sex": "m",
+   "variety": null,
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  }
+ },
+ "cast": {
+  "vi": {
+   "minh": "vi-s-m1",
+   "anna": "vi-s-f3",
+   "lan": "vi-s-f1",
+   "tu": "vi-s-f2"
+  },
+  "en": {
+   "ruth": "en-f1",
+   "linh": "en-f2",
+   "huong": "en-f2",
+   "sam": "en-m1",
+   "wei": "en-m2"
+  },
+  "zh": {
+   "xiaolan": "zh-f1",
+   "xiaomei": "zh-f2",
+   "tom": "zh-m1",
+   "wang": "zh-m2"
+  },
+  "ja": {
+   "emma": "ja-f1",
+   "haru": "ja-m1",
+   "tanaka": "ja-f2",
+   "mori": "ja-i-m2",
+   "mai": "ja-f1",
+   "ken": "ja-m1"
+  },
+  "eo": {
+   "petro": "eo-m1",
+   "kate": "eo-f1",
+   "ana": "eo-f2",
+   "mei": "eo-f3"
+  },
+  "la": {
+   "felix": "la-m1",
+   "tacita": "la-f1",
+   "hilara": "la-f2",
+   "albus": "la-m3",
+   "livia": "la-f1",
+   "marcus": "la-m1",
+   "syra": "la-f2"
+  },
+  "sjn": {
+   "nora": "sjn-f1",
+   "idris": "sjn-m1",
+   "mair": "sjn-f2",
+   "owen": "sjn-m2",
+   "savel": "sjn-m1",
+   "toren": "sjn-m2",
+   "neda": "sjn-f1"
+  }
+ },
+ "slots": {
+  "vi": {
+   "f1": "vi-s-f3",
+   "f2": "vi-s-f1",
+   "f3": "vi-s-f2",
+   "f4": "vi-s-f4",
+   "m1": "vi-s-m1",
+   "m2": "vi-s-m2",
+   "m3": "vi-s-m3"
+  },
+  "en": {
+   "f1": "en-f1",
+   "f2": "en-f2",
+   "f3": "en-f3",
+   "m1": "en-m1",
+   "m2": "en-m2",
+   "m3": "en-m3"
+  },
+  "zh": {
+   "f1": "zh-f1",
+   "f2": "zh-f2",
+   "f3": "zh-f3",
+   "m1": "zh-m1",
+   "m2": "zh-m2",
+   "m3": "zh-m3"
+  },
+  "ja": {
+   "f1": "ja-f1",
+   "f2": "ja-f2",
+   "f3": "ja-f3",
+   "m1": "ja-m1",
+   "m2": "ja-i-m2"
+  },
+  "la": {
+   "f1": "la-f1",
+   "f2": "la-f2",
+   "f3": "la-f3",
+   "m1": "la-m1",
+   "m2": "la-m2",
+   "m3": "la-m3"
+  },
+  "eo": {
+   "f1": "eo-f1",
+   "f2": "eo-f2",
+   "f3": "eo-f3",
+   "m1": "eo-m1",
+   "m2": "eo-m2",
+   "m3": "eo-m3"
+  },
+  "sjn": {
+   "f1": "sjn-f1",
+   "f2": "sjn-f2",
+   "f3": "sjn-f3",
+   "m1": "sjn-m1",
+   "m2": "sjn-m2",
+   "m3": "sjn-m3"
+  }
+ },
+ "listeners": {
+  "sounds": {
+   "name": "wav2vec2 XLSR-53 espeak",
+   "version": "2c733782",
+   "venv": "speech",
+   "worker": "sounds_worker.py",
+   "source": "https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+   "revision": "2c733782da5604684829819a5eb744c193fe9398",
+   "licence": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   }
+  }
+ }
+}
