@@ -140,13 +140,9 @@ def broad(ipa):
 
 
 def sound_error(want, heard):
-    """(wrong sounds, all sounds). A quarter of the sounds of a line can be wrong before the voice gets the blame.
-
-    The model that hears the sounds often writes one more sound where a clip ends, so one more sound there is no fault.
-    """
+    """(wrong sounds, all sounds). A quarter of the sounds of a line can be wrong before the voice gets the blame."""
     a, b = broad(want), broad(heard)
-    wrong = edits(a, b)
-    return min(wrong, edits(a, b[:-1])) if len(b) > len(a) else wrong, len(a)
+    return edits(a, b), len(a)
 
 
 def by_line(texts, heard, language):

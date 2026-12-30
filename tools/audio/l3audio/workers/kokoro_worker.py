@@ -273,7 +273,7 @@ def japanese_pitch(f0, tokens, count, beats, question, amount=0.85):
     if voiced.sum() < 4:
         return f0
     base = float(np.exp(np.mean(np.log(f0[voiced]))))
-    starts = np.cumsum([0] + count)[:-1]
+    starts = np.maximum(np.cumsum([0] + count)[:-1] - EARLY, 0)  # the pitch must sit on the sound, not on the plan
     spans = {}
     for i, t in enumerate(tokens):
         if t["kind"] == "mora":
@@ -409,6 +409,47 @@ def syllables(pinyin, count):
     return out if len(out) == count else None
 
 
+def rests_of(tokens, starts):
+    """Where nobody must speak, in seconds: (end of a sound, start of the next sound or None at the end of the line)."""
+    out, last = [], None
+    for i, t in enumerate(tokens):
+        if t["s"] in ".,!?;:…—。，！？、 " or t["kind"] in ("pause", "space"):
+            continue
+        if last is not None and any(q["s"] in ".,!?;:…—。，！？、" for q in tokens[last + 1 : i]):
+            out.append((last, i))
+        last = i
+    if last is not None:
+        out.append((last, None))
+    late = [0.08 if tokens[a]["s"] in "ptkbdɡg" else 0.0 for a, _ in out]  # a stop opens a little later
+    ends = [None if b is None else starts[b + 1] * FRAME / RATE for _, b in out]
+    return [(starts[a + 2] * FRAME / RATE + x, e) for (a, _), x, e in zip(out, late, ends, strict=True)]
+
+
+def quiet(audio, rests, low=-30.0, end=False):
+    """Take away what the voice says in a rest. After a short line Kokoro often adds a click and a weak syllable.
+
+    A rest starts at the first moment that is `low` dB below the loudest one. What comes after it is no part of a word.
+    With `end`, the voice also fades out in 0.12 s after the last sound, because a weak murmur can follow a last vowel.
+    """
+    step = RATE // 200
+    n = len(audio) // step
+    level = np.sqrt(np.mean(audio[: n * step].reshape(n, step) ** 2, axis=1))
+    level = 20 * np.log10(level / max(level.max(), 1e-9) + 1e-9)
+    gain = np.ones(len(audio))
+    for a, b in rests:
+        first, last = max(int(a * 200) - 4, 0), n if b is None else min(int(b * 200) + 4, n)
+        low_ones = [k for k in range(first, last) if level[k] < low]
+        if low_ones:
+            i, j = low_ones[0] * step, len(audio) if b is None else (low_ones[-1] + 1) * step
+            if j - i > 4 * step:
+                gain[i:j] = 0
+    fade = np.hanning(2 * step + 1)
+    gain = np.convolve(gain, fade / fade.sum(), mode="same")
+    if end and rests:
+        gain *= np.clip((rests[-1][0] + 0.16 - np.arange(len(audio)) / RATE) / 0.12, 0, 1)
+    return audio * gain
+
+
 def speak(job):
     language, voice = job["language"], job["voice"]
     repo = {"v1.1-zh": V11, "latin": LATIN}.get(job.get("model"), V10)
@@ -465,9 +506,10 @@ def speak(job):
             f0 = torch.from_numpy(f.astype(np.float32)).unsqueeze(0)
         text = model.text_encoder(ids, size, mask) @ align
         audio = model.decoder(text, f0, energy, ref[:, :128]).squeeze().numpy()
-    soundfile.write(job["out"], audio, RATE, subtype="FLOAT")
     answer = dict(ok=True, phones=shown, rate=RATE, seconds=round(len(audio) / RATE, 3))
     starts = np.maximum(np.cumsum([0] + count) - EARLY, 0)
+    audio = quiet(audio, rests_of(tokens, starts), end=language in phones.RULES).astype(np.float32)
+    soundfile.write(job["out"], audio, RATE, subtype="FLOAT")
     if words:
         times = []
         for k, w in enumerate(words):

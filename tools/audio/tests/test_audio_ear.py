@@ -61,5 +61,4 @@ def test_sounds_of_a_language_that_whisper_does_not_know():
     assert ear.sound_error("ˈsal.weː", "s a l v e") == (1, 5)  # w and v are not the same sound
     assert ear.sound_error("ˈɡraːtɪa", "ɡ r a t i ɑː") == (0, 6)
     assert ear.sound_error("tʃu", "tʃ uː")[0] == 0
-    assert ear.sound_error("ˈkaweː", "k aː w e d") == (0, 4)  # one more sound at the end is a habit of the model
-    assert ear.sound_error("ˈkaweː", "d k aː w e") == (1, 4)
+    assert ear.sound_error("ˈkaweː", "k aː w e d") == (1, 4)  # one more sound at the end is a fault
