@@ -68,8 +68,8 @@ def course_pack(courses, code, preview=False):
             raise PackError(f"{code}: {len(course['missing'])} texts are missing: {', '.join(course['missing'][:5])}")
     name, text = licence(courses.root)
     own = course.get("licence", name)
-    if own != name:
-        # The language has its own licence, and its folder says what the licence is for.
+    if "licence" in course:
+        # The folder of the language says what the licence is for, and it can have limits and credits, as for Sindarin.
         text = "\n".join(x for x in (text, licence(courses.root / "languages" / course["target"])[1]) if x)
     for unit in course["units"]:
         for x in (*unit["words"], *unit["sentences"]):

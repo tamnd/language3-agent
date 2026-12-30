@@ -130,6 +130,16 @@ def test_the_licence_of_the_language_is_in_the_course_and_in_the_notice(made, ro
     assert course(files)["notice"] == "Nobody has chosen a licence.\n\nOwn text: CC BY-SA 4.0.\n"
 
 
+def test_a_language_with_the_licence_of_all_courses_keeps_its_own_text(made, root):
+    (root / "LICENSE").write_text("Our text.\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n", encoding="utf-8")
+    (root / "languages/vi/LICENSE").write_text("Own text only, and not the names from old books.\n", encoding="utf-8")
+    edit(root / LANGUAGE, ("fold: NFC", "fold: NFC\nlicence: CC-BY-SA-4.0"))
+    files = made(PAIR, "--preview")
+    assert index(files)["files"][0]["licence"] == course(files)["licence"] == "CC-BY-SA-4.0"
+    assert course(files)["notice"] == ("Our text.\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n\n"
+                                       "Own text only, and not the names from old books.\n")
+
+
 def test_a_text_with_another_licence_stops_the_pack(made, root, capsys):
     more = "source: 'tatoeba:1', licence: CC-BY-2.0, credit: A person"
     edit(root / UNIT, ("{id: vi-a1-u03-s01, ", f"{{id: vi-a1-u03-s01, {more}, "))
