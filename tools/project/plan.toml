@@ -1,0 +1,1828 @@
+# The plan of Language 3.0: the labels, the milestones and their issues. `tools/project/issues.py` brings GitHub to this state.
+# The README in this folder says how to change the plan. The numbers of the issues are not here: the tools find an issue by its milestone and its title.
+
+owner = "tamnd"
+home = "site" # the repository with the tracking issue of each milestone
+
+# A short name for each repository.
+[repos]
+site = "language3"
+courses = "language3-courses"
+handbook = "language3-handbook"
+data = "language3-data"
+agent = "language3-agent"
+app = "language3-app"
+
+# The name of a label, its colour and what it means. Each repository has all labels.
+[labels]
+"kind/app" = ["006b75", "The app or its engine"]
+"kind/audio" = ["5319e7", "Voices, recordings and checks of sound"]
+"kind/bug" = ["d73a4a", "Something is wrong"]
+"kind/ci" = ["ededed", "Workflows, releases and settings of the repository"]
+"kind/data" = ["bfdadc", "Course data, sources and licences"]
+"kind/docs" = ["0075ca", "Documents for people who work on the project"]
+"kind/handbook" = ["0052cc", "A section or a book of the handbook"]
+"kind/people" = ["f9d0c4", "Work to find or to help readers, teachers and learners"]
+"kind/review" = ["fef2c0", "A person reads, listens or tests"]
+"kind/site" = ["0b7285", "The website"]
+"kind/tool" = ["0e8a16", "The program lhb, the schema or a script"]
+"kind/tracking" = ["000000", "The checklist of one milestone"]
+"kind/unit" = ["1d76db", "A unit of a course: scene, words, answers, story and task"]
+"lang/all" = ["fbca04", "All languages"]
+"lang/en" = ["fbca04", "English"]
+"lang/eo" = ["fbca04", "Esperanto"]
+"lang/ja" = ["fbca04", "Japanese"]
+"lang/ko" = ["fbca04", "Korean"]
+"lang/la" = ["fbca04", "Latin"]
+"lang/sjn" = ["fbca04", "Sindarin"]
+"lang/vi" = ["fbca04", "Vietnamese"]
+"lang/zh" = ["fbca04", "Mandarin Chinese"]
+"pair/en-from-vi" = ["c5def5", "English for Vietnamese speakers"]
+"pair/en-from-zh" = ["c5def5", "English for Chinese speakers"]
+"pair/eo-from-en" = ["c5def5", "Esperanto for English speakers"]
+"pair/eo-from-vi" = ["c5def5", "Esperanto for Vietnamese speakers"]
+"pair/eo-from-zh" = ["c5def5", "Esperanto for Chinese speakers"]
+"pair/ja-from-en" = ["c5def5", "Japanese for English speakers"]
+"pair/ja-from-vi" = ["c5def5", "Japanese for Vietnamese speakers"]
+"pair/ja-from-zh" = ["c5def5", "Japanese for Chinese speakers"]
+"pair/la-from-en" = ["c5def5", "Latin for English speakers"]
+"pair/la-from-vi" = ["c5def5", "Latin for Vietnamese speakers"]
+"pair/la-from-zh" = ["c5def5", "Latin for Chinese speakers"]
+"pair/vi-from-en" = ["c5def5", "Vietnamese for English speakers"]
+"pair/vi-from-zh" = ["c5def5", "Vietnamese for Chinese speakers"]
+"pair/zh-from-en" = ["c5def5", "Chinese for English speakers"]
+"pair/zh-from-vi" = ["c5def5", "Chinese for Vietnamese speakers"]
+"level/a1" = ["d4c5f9", "Level A1"]
+"level/a2" = ["d4c5f9", "Level A2"]
+"state/blocked" = ["b60205", "Waits for another issue"]
+"state/needs-listener" = ["e99695", "Waits for a native listener"]
+"state/needs-owner" = ["e99695", "Waits for a decision of the owner"]
+"state/needs-reader" = ["e99695", "Waits for a native reader, an expert or a teacher"]
+"no-code" = ["7057ff", "You need no knowledge of code"]
+"one-hour" = ["7057ff", "A person can do this in about one hour"]
+
+
+[[milestones]]
+version = "v0.1.0"
+title = "The ground"
+goal = "The repositories, the format and the checks exist. Six languages are in the data from the start, and the program makes 15 courses from them for English, Vietnamese and Chinese speakers. One sample unit for each language passes the checks. Sindarin is the seventh language, and it waits for permission. All sample units are drafts."
+
+[[milestones.issues]]
+repo = "site"
+title = "Create the six repositories"
+labels = ["kind/ci"]
+text = "All six repositories have the same rules, so that a person who knows one of them knows them all."
+done = [
+  "Each repository has a README, a licence, a guide for changes and a security policy",
+  "CI, the audit of the workflows and the release workflow run on GitHub Actions, and each action is pinned to a commit",
+  "The branch `main` accepts only pull requests with a green check",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Define schema 1 for all course records"
+labels = ["kind/data", "lang/all"]
+text = "The schema says what a course file may contain. The checker, the engine, the site and the books depend on it."
+done = [
+  "A JSON Schema exists for each kind of file",
+  "For each kind there is one good file and at least one bad file, and CI proves that the bad file fails",
+  "All rules of a language are fields in `language.yaml`",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Add the command lhb check"
+labels = ["kind/tool", "lang/all"]
+text = "The checker finds machine mistakes, so that readers can use their time for the language."
+done = [
+  "It checks form, links, known words, answers, licences and states",
+  "Each error shows the file, the record and a way to correct it",
+  "The check of one unit takes less than 10 seconds",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Add commands that make a new language, a new topic and a new unit"
+labels = ["kind/tool", "lang/all"]
+text = "A new language must need data and no code. These commands write the files, and they tell the person what to do next."
+done = [
+  "`lhb new language`, `lhb new topic`, `lhb new texts` and `lhb new unit` write files that pass the schema",
+  "A second run adds what is missing and does not change the text of a person",
+  "`lhb status` shows what is missing and the next step",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Prove in CI that a new language needs no code"
+labels = ["kind/tool", "kind/ci", "lang/all"]
+text = "A test makes a language that does not exist, with its own script, and joins it with the texts of the learners."
+done = [
+  "The test runs on each pull request and takes less than one minute",
+  "A second test fails if the source has a rule for one language by name",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Add six languages with their rules, sounds and plans"
+labels = ["kind/data", "lang/vi", "lang/en", "lang/zh", "lang/ja", "lang/eo", "lang/la"]
+text = "The languages are Vietnamese, English, Chinese, Japanese, Esperanto and Latin. Each one gets its folder with the rules for text, the list of sounds and the plan of level A1."
+done = [
+  "`language.yaml` and `sounds.yaml` exist for the six languages",
+  "The plan of the 20 units of level A1 exists for the six languages as a draft",
+  "`lhb check` finds no errors",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Write the shared texts in English, Vietnamese and Chinese"
+labels = ["kind/data", "lang/all"]
+text = "Each group of learners has one set of texts, and the set works for all languages. A pair needs no files."
+done = [
+  "Each idea, each message and each point of grammar in use has a text in the three languages",
+  "`lhb join` makes 15 courses",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Add the sample unit for Vietnamese: order food and drink"
+labels = ["kind/unit", "lang/vi", "level/a1", "pair/vi-from-en", "pair/vi-from-zh"]
+text = "This unit shows how a complete unit looks. It is a draft until a native reader has read it."
+done = [
+  "The unit has a scene, words, patterns, sentences, a story, a task and answers",
+  "It passes `lhb check`",
+  "The meanings and answers exist for English and for Chinese speakers",
+  "Its state is `checked`, and the README says that no person has read it",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Add the sample unit for Chinese: order food and drink"
+labels = ["kind/unit", "lang/zh", "level/a1", "pair/zh-from-en", "pair/zh-from-vi"]
+text = "The unit tests characters, pinyin and text with no spaces. The two pairs use the same target data."
+done = [
+  "The unit passes `lhb check` with pinyin for each sentence",
+  "The meanings and answers exist for English and for Vietnamese speakers",
+  "Its state is `checked`, and the README says that no person has read it",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Add the sample unit for Japanese: order food and drink"
+labels = ["kind/unit", "lang/ja", "level/a1", "pair/ja-from-en", "pair/ja-from-vi", "pair/ja-from-zh"]
+text = "The unit tests three scripts in one sentence and the reading above a character."
+done = [
+  "The unit passes `lhb check` with kana for each sentence",
+  "The meanings and answers exist for English, Vietnamese and Chinese speakers",
+  "Its state is `checked`, and the README says that no person has read it",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Add the sample unit for English: order food and drink"
+labels = ["kind/unit", "lang/en", "level/a1", "pair/en-from-vi", "pair/en-from-zh"]
+text = "The unit tests word endings and source languages that are not English."
+done = [
+  "The unit passes `lhb check`",
+  "The meanings and answers exist for Vietnamese and for Chinese speakers",
+  "The learner sees no English text as an explanation",
+  "Its state is `checked`, and the README says that no person has read it",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Add the answer check"
+labels = ["kind/app", "lang/all"]
+text = "The engine compares an answer with the answers of the course, and it says what kind of mistake was made."
+done = [
+  "It reads the rules from the language data and has no rule for one language by name",
+  "Test vectors exist for the six languages",
+  "The engine uses the list of answers from `lhb`, and both programs bring a text to the same normal form",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Write the guides for a new language and a new group of learners"
+labels = ["kind/docs", "lang/all", "no-code"]
+text = "A person from outside must be able to start with these guides alone."
+done = [
+  "Each guide fits on a few pages and has one full example",
+  "Each field of `language.yaml` is explained with a value from a real language",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Run the checker in the CI of the courses"
+labels = ["kind/ci", "kind/data"]
+text = "A pull request with a mistake in the data must not reach `main`."
+done = [
+  "CI runs a fixed version of `lhb`",
+  "CI checks all languages in less than two minutes",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Support languages with few or no native speakers"
+labels = ["kind/data", "kind/tool", "lang/eo", "lang/la", "lang/sjn"]
+text = "Latin has no native speakers and Esperanto has few. A small language can have high quality when each word shows where it comes from and a person who teaches the language reads each unit."
+done = [
+  "`language.yaml` says who reads the units: a native speaker or an expert",
+  "A language can demand a source for each word, and `lhb check` finds a word with no source",
+  "A word can say if it is attested, built by rule or new",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Add the sample unit for Esperanto: order food and drink"
+labels = ["kind/unit", "lang/eo", "level/a1", "pair/eo-from-en", "pair/eo-from-vi", "pair/eo-from-zh"]
+text = "The unit tests a language with regular endings and letters such as ĉ and ŭ, which many keyboards do not have."
+done = [
+  "The unit passes `lhb check`, and each word has a source",
+  "A learner can type `cx` or `ch` for ĉ",
+  "The meanings and answers exist for English, Vietnamese and Chinese speakers",
+  "Its state is `checked`, and the README says that no person has read it",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Add the sample unit for Latin: order food and drink"
+labels = ["kind/unit", "lang/la", "level/a1", "pair/la-from-en", "pair/la-from-vi", "pair/la-from-zh"]
+text = "The unit tests long vowels, cases and a free order of words. The scene is a tavern in Ostia."
+done = [
+  "The unit passes `lhb check`, and each word has a source",
+  "An answer with no marks for long vowels is right",
+  "The meanings and answers exist for English, Vietnamese and Chinese speakers",
+  "Its state is `checked`, and the README says that no person has read it",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Make each pair from two languages, with no files for a pair"
+labels = ["kind/tool", "kind/data", "lang/all"]
+text = "With 200 languages there are 39,800 pairs, and nobody can write a file for each of them. Each language points to one shared core of ideas, messages and situations. Each group of learners has one text for each of them, and a program joins the two sides."
+done = [
+  "`lhb join` makes the course of a pair, and no file has to exist for the pair",
+  "A new language works for all groups of learners with no text about them",
+  "A pair can still have extra texts, and they stand in the place of the shared texts",
+  "`docs/format.md` explains the core, the texts and the join",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Release the handbook as EPUB and PDF with each version"
+labels = ["kind/handbook", "kind/ci", "lang/all"]
+text = "A reader can take the newest handbook with each release. The program makes the books from the same data as the app, so the books and the app say the same things."
+done = [
+  "Each release of language3-handbook has one EPUB and one PDF for each language of learners or each course",
+  "The CI checks each EPUB with EPUBCheck and looks for missing letters in each PDF",
+  "The first page shows the version, the date and the state of the text",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Share more messages between the languages of a topic"
+labels = ["kind/data", "lang/all"]
+text = "The first drafts of the sample units share only about half of their messages with another language. A message that only one language uses makes new work for each group of learners."
+done = [
+  "Each sample unit shares half of its messages or more with another language, or a written reason says why not",
+  "Two messages with the same use are one message",
+  "No sentence is worse because of this change",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Show how many messages a unit shares"
+labels = ["kind/tool", "lang/all"]
+text = "A writer must see if a unit uses the shared core or makes new work for each group of learners."
+done = [
+  "`lhb status` shows the number of shared messages and ideas for each unit",
+  "The guide for a new language tells the writer to read the messages of the topic first",
+]
+
+
+[[milestones]]
+version = "v0.2.0"
+title = "Three units on paper"
+goal = "The first units can be read and heard on the web and in a PDF. The first readers and teachers are part of the project."
+
+[[milestones.issues]]
+repo = "courses"
+title = "Decide the licence of the course data"
+labels = ["kind/data", "state/needs-owner"]
+text = "All rights in the course data are reserved for now. The plan is CC BY 4.0. A free licence cannot be taken back, so the owner decides before the first release for learners."
+done = [
+  "The owner has written the decision in this issue",
+  "`LICENSE` and `CONTRIBUTING.md` agree with the decision",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Find readers and a teacher for Vietnamese"
+labels = ["kind/people", "lang/vi", "state/needs-reader", "no-code"]
+text = "The course needs a teacher of Vietnamese, one reader from the south and one reader from the north."
+done = [
+  "Three people have agreed",
+  "The page of credits has their names in the form that they want",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Find readers and a teacher for Chinese"
+labels = ["kind/people", "lang/zh", "state/needs-reader", "no-code"]
+text = "The course needs a teacher of Chinese and one more native reader."
+done = [
+  "Two people have agreed",
+  "The page of credits has their names in the form that they want",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Find readers and a teacher for Japanese"
+labels = ["kind/people", "lang/ja", "state/needs-reader", "no-code"]
+text = "The course needs a teacher of Japanese and one more native reader."
+done = [
+  "Two people have agreed",
+  "The page of credits has their names in the form that they want",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Let teachers read the A1 plans"
+labels = ["kind/review", "lang/all", "state/needs-reader"]
+text = "The order of the units decides if a course works. A teacher of each language reads the plan before new units are written."
+done = [
+  "Each plan has the changes of the teacher and a date",
+  "The state of each plan is `read`",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Vietnamese units 1 to 3"
+labels = ["kind/unit", "lang/vi", "level/a1", "state/needs-reader"]
+text = "Write the units 1 to 3 of level A1 for Vietnamese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Chinese units 1 to 2"
+labels = ["kind/unit", "lang/zh", "level/a1", "state/needs-reader"]
+text = "Write the units 1 to 2 of level A1 for Chinese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Vietnamese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Japanese units 1 to 2"
+labels = ["kind/unit", "lang/ja", "level/a1", "state/needs-reader"]
+text = "Write the units 1 to 2 of level A1 for Japanese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Write the plot of the first long story for each language"
+labels = ["kind/unit", "lang/all", "level/a1", "state/needs-reader"]
+text = "The same people are in each unit. A plot of 20 parts makes the learner want the next part."
+done = [
+  "One line for each of the 20 parts exists for the six languages",
+  "A person who knows the place has read the plot",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Test voices with native listeners"
+labels = ["kind/audio", "lang/vi", "lang/zh", "lang/ja", "state/needs-listener"]
+text = "We choose the voices by a test and not by the claims of the makers."
+done = [
+  "200 short items for each language from at least three engines",
+  "Two native listeners for each language have judged them",
+  "The results are public, and one engine is chosen for each language",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Add the command lhb voice"
+labels = ["kind/audio", "kind/tool"]
+text = "The command makes the audio of a unit and finds bad clips before a person hears them."
+done = [
+  "Five checks run on each clip: length, silence, loudness, cut ends and recognised text",
+  "A clip with a planted fault is found",
+  "Each clip has a record with voice, engine and date",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Add the page for readers"
+labels = ["kind/tool", "kind/review"]
+text = "A native reader reads a unit on a phone and answers with one tap for each line."
+done = [
+  "One HTML file works offline and needs no account",
+  "The answers come back as a file that `lhb` can read",
+  "A reader finishes a unit with no help",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Add the command lhb book"
+labels = ["kind/tool", "kind/handbook"]
+text = "The command makes a PDF and an EPUB from the same data as the app."
+done = [
+  "The PDF has correct Vietnamese, Chinese and Japanese text with readings",
+  "Ten pages have been looked at",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Write sounds and script of Vietnamese, chapters 1 to 4"
+labels = ["kind/handbook", "lang/vi", "state/needs-reader"]
+text = "The chapters explain tones, vowels, typing and final sounds."
+done = [
+  "Each chapter has sound examples and exercises",
+  "The teacher has read the chapters",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Write sounds and script of Chinese, chapters 1 to 4"
+labels = ["kind/handbook", "lang/zh", "state/needs-reader"]
+text = "The chapters explain tones, pinyin, tone pairs and how characters are built."
+done = [
+  "Each chapter has sound examples and exercises",
+  "The teacher has read the chapters",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Write sounds and script of Japanese, chapters 1 to 4"
+labels = ["kind/handbook", "lang/ja", "state/needs-reader"]
+text = "The chapters explain the beat, hiragana, katakana and how characters are read."
+done = [
+  "Each chapter has sound examples and exercises",
+  "The teacher has read the chapters",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Write the grammar sections for the first units"
+labels = ["kind/handbook", "lang/vi", "lang/zh", "lang/ja", "state/needs-reader"]
+text = "Each pattern in a unit has a section that explains it."
+done = [
+  "A section exists for each pattern of the units in this milestone",
+  "Each section follows the standard: question, examples, rule, common mistake, exercises",
+]
+
+[[milestones.issues]]
+repo = "site"
+title = "Build the site shell"
+labels = ["kind/site"]
+text = "The site shows the languages, the handbook and the credits. It works without a script in the browser."
+done = [
+  "The first page has one exercise that works",
+  "Pages for the six languages exist in English, in Vietnamese and in Chinese",
+  "A page of a language has the address `/learn/<language>/`, so it is not mixed with the language of the site",
+  "The site passes the check for links and the check for accessibility",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Decide how Sindarin can be published"
+labels = ["kind/data", "lang/sjn"]
+text = "The owner decided on 29 December 2026 to publish the course. Our own Sindarin text has the licence CC BY-SA 4.0. The licence is for our own work only. The course is not official, and the Tolkien Estate has not approved it. Its position is in its [questions and answers](https://www.tolkienestate.com/frequently-asked-questions-and-links/)."
+done = [
+  "The decision is written in this issue",
+  "The folder of Sindarin has its own licence file and a notice about the sources",
+  "The course has no copied sentence, name, map or picture from the books",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Find teachers for Esperanto and Latin"
+labels = ["kind/people", "lang/eo", "lang/la", "state/needs-reader", "no-code"]
+text = "These languages have few or no native speakers. A teacher and a second expert read each unit."
+done = [
+  "Two people for each language have agreed",
+  "The page of credits has their names in the form that they want",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Find readers for the texts in Chinese and in Vietnamese"
+labels = ["kind/people", "lang/vi", "lang/zh", "state/needs-reader", "no-code"]
+text = "The meanings and the explanations for Chinese and Vietnamese speakers need a native reader too."
+done = [
+  "One reader for each of the two languages has agreed",
+  "The reader does not need to know the target language, because the English text is beside it",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Check each book before a release"
+labels = ["kind/handbook", "kind/ci", "lang/all"]
+text = "A reader must be able to trust that each file opens and says how far the work is."
+done = [
+  "CI makes all books on each pull request in less than five minutes",
+  "Each unit that no person has read says so in the book",
+  "The address of the newest book stays the same",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Write sounds and script of Esperanto, Latin and English"
+labels = ["kind/handbook", "lang/eo", "lang/la", "lang/en", "state/needs-reader"]
+text = "These three languages need chapters on sounds too."
+done = [
+  "Each chapter has sound examples and exercises",
+  "A teacher has read the chapters",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Write the grammar sections for the first units of Esperanto, Latin and English"
+labels = ["kind/handbook", "lang/eo", "lang/la", "lang/en", "state/needs-reader"]
+text = "Each pattern in a unit has a section that explains it."
+done = [
+  "A section exists for each pattern of the first units",
+  "Each section follows the standard: question, examples, rule, common mistake, exercises",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Let a language have its own licence"
+labels = ["kind/tool", "lang/sjn"]
+text = "Sindarin has the licence CC BY-SA 4.0, and the other languages do not have it. A reader must see the correct licence in each book and each pack."
+done = [
+  "A field in `language.yaml` gives the licence of a language",
+  "The book, the pack and the check use this field",
+  "The other languages stay as they are",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Add Sindarin with its rules, sounds, plan and sample unit"
+labels = ["kind/data", "kind/unit", "lang/sjn", "state/needs-reader"]
+text = "Sindarin joins the other languages. It is a small language, and many words of today are rebuilt by its learners."
+done = [
+  "Each word has a source, and the data says if a word is attested or rebuilt",
+  "`lhb check` finds no errors, and `lhb join` makes the courses for English, Vietnamese and Chinese speakers",
+  "The course says that it is not official and that experts do not agree on all forms",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Write sounds and spelling of Sindarin"
+labels = ["kind/handbook", "lang/sjn", "state/needs-reader"]
+text = "The chapters explain the letters, the stress and the change of the first sound of a word."
+done = [
+  "The chapters exist for English, Vietnamese and Chinese speakers",
+  "Each chapter has examples and exercises",
+  "An expert has read the chapters",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Find two experts for Sindarin"
+labels = ["kind/people", "lang/sjn", "state/needs-reader", "no-code"]
+text = "Nobody speaks Sindarin from birth. Two people who know the language well read each unit."
+done = [
+  "Two people have agreed",
+  "The page of credits has their names in the form that they want",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Make a new design for the course books"
+labels = ["kind/handbook", "kind/tool", "lang/all"]
+text = "The first books were lists of phrases on plain pages. A learner needs a book that is a joy to open and quick to learn from."
+done = [
+  "One Markdown file for each unit makes the PDF and the EPUB",
+  "Each unit has six steps, and each step trains one skill",
+  "The design is quiet: the content comes first",
+  "The EPUB files pass EPUBCheck",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Make only the books that changed"
+labels = ["kind/handbook", "kind/ci", "lang/all"]
+text = "A release must be fast when only one book changed."
+done = [
+  "Each release has a list with a hash of the inputs of each book",
+  "The build takes the books that did not change from the last release and checks their sha256",
+  "A change in one unit makes only the books of that unit",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Add free pictures with their sources"
+labels = ["kind/handbook", "lang/all"]
+text = "A picture shows a word or a place faster than a sentence."
+done = [
+  "Each picture has a record with the title, the author, the licence and the source",
+  "The book lists all its pictures with their sources",
+  "Each unit in this milestone has a picture at its start",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Add the voices of the first units"
+labels = ["kind/handbook", "kind/audio", "lang/all", "state/needs-listener"]
+text = "The reader must hear each dialogue, each word and each story."
+done = [
+  "Each track of the units 1 to 3 has a sound file",
+  "The EPUB plays the sound, and the PDF has a code that opens the listen page",
+  "A person who speaks the language well has heard the sound",
+]
+
+[[milestones.issues]]
+repo = "site"
+title = "Add the listen pages for the books"
+labels = ["kind/site", "lang/all"]
+text = "A reader of the PDF scans a code and hears the track."
+done = [
+  "There is one page for each unit with all its tracks",
+  "The page works on a phone and shows the text of each track",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Vietnamese course book, units 1 to 3"
+labels = ["kind/handbook", "lang/vi", "level/a1"]
+text = "Write the units 1 to 3 of the Vietnamese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The plan of the story for 20 units exists",
+  "The units 1 to 3 exist for English speakers",
+  "The units 1 to 3 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "English course book, units 1 to 3"
+labels = ["kind/handbook", "lang/en", "level/a1"]
+text = "Write the units 1 to 3 of the English course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The plan of the story for 20 units exists",
+  "The units 1 to 3 exist for Vietnamese speakers",
+  "The units 1 to 3 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Chinese course book, units 1 to 3"
+labels = ["kind/handbook", "lang/zh", "level/a1"]
+text = "Write the units 1 to 3 of the Chinese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The plan of the story for 20 units exists",
+  "The units 1 to 3 exist for English speakers",
+  "The units 1 to 3 exist for Vietnamese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Japanese course book, units 1 to 3"
+labels = ["kind/handbook", "lang/ja", "level/a1"]
+text = "Write the units 1 to 3 of the Japanese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The plan of the story for 20 units exists",
+  "The units 1 to 3 exist for English speakers",
+  "The units 1 to 3 exist for Vietnamese speakers",
+  "The units 1 to 3 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Esperanto course book, units 1 to 3"
+labels = ["kind/handbook", "lang/eo", "level/a1"]
+text = "Write the units 1 to 3 of the Esperanto course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The plan of the story for 20 units exists",
+  "The units 1 to 3 exist for English speakers",
+  "The units 1 to 3 exist for Vietnamese speakers",
+  "The units 1 to 3 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Latin course book, units 1 to 3"
+labels = ["kind/handbook", "lang/la", "level/a1"]
+text = "Write the units 1 to 3 of the Latin course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The plan of the story for 20 units exists",
+  "The units 1 to 3 exist for English speakers",
+  "The units 1 to 3 exist for Vietnamese speakers",
+  "The units 1 to 3 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Sindarin course book, units 1 to 3"
+labels = ["kind/handbook", "lang/sjn", "level/a1"]
+text = "Write the units 1 to 3 of the Sindarin course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The plan of the story for 20 units exists",
+  "The units 1 to 3 exist for English speakers",
+  "The units 1 to 3 exist for Vietnamese speakers",
+  "The units 1 to 3 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+
+[[milestones]]
+version = "v0.3.0"
+title = "One unit in the hand"
+goal = "A person learns the first unit on a phone with no network."
+
+[[milestones.issues]]
+repo = "app"
+title = "Make 14 types of exercises from the data"
+labels = ["kind/app", "lang/all"]
+text = "No person writes an exercise by hand. The engine makes it from words, sentences and answers."
+done = [
+  "The sample units of the six languages have all 14 types, or a written reason says why a language cannot have a type",
+  "The same unit and the same start value give the same exercises",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Build one screen in two ways and choose"
+labels = ["kind/app"]
+text = "We compare plain components with Preact before we build all screens."
+done = [
+  "Both have the same screen",
+  "The choice is written down with size and working time",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Build the lesson player"
+labels = ["kind/app"]
+text = "The player leads a learner through one unit from start to end."
+done = [
+  "All 14 types work with a finger, with a keyboard and with a screen reader",
+  "A mistake gets a hint first and the answer second",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Add exercises for a new script"
+labels = ["kind/app", "lang/zh", "lang/ja"]
+text = "Chinese and Japanese learners meet new signs in unit 1. They read, write and type them."
+done = [
+  "Kana, pinyin and characters have exercises for reading and typing",
+  "A learner can switch each reading on and off",
+  "The feature works from fields in the language data",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Build packs for offline use"
+labels = ["kind/tool", "kind/app"]
+text = "A pack is one file with the data of a course. Audio is in packs of one unit each."
+done = [
+  "One pack has one licence",
+  "Each file has a hash, and the app refuses a file with a wrong hash",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Work offline after the first load"
+labels = ["kind/app"]
+text = "A learner on a bus with no network must be able to finish a unit."
+done = [
+  "The unit works with sound in airplane mode",
+  "An update never breaks a lesson that is open",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Save progress as a log of events"
+labels = ["kind/app"]
+text = "The app writes what happened and computes the rest. Two logs can be joined with no conflict."
+done = [
+  "The format is documented",
+  "The union of the logs of two devices gives the same state on both",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Watch three people do the first unit"
+labels = ["kind/people", "kind/review", "no-code", "state/needs-reader"]
+text = "We sit beside three learners and write down each place where they stop."
+done = [
+  "Three people have done unit 1",
+  "Each problem is an issue",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Vietnamese units 4 to 5"
+labels = ["kind/unit", "lang/vi", "level/a1", "state/needs-reader"]
+text = "Write the units 4 to 5 of level A1 for Vietnamese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Chinese units 3 to 4"
+labels = ["kind/unit", "lang/zh", "level/a1", "state/needs-reader"]
+text = "Write the units 3 to 4 of level A1 for Chinese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Vietnamese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Japanese units 3 to 4"
+labels = ["kind/unit", "lang/ja", "level/a1", "state/needs-reader"]
+text = "Write the units 3 to 4 of level A1 for Japanese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Esperanto units 1 to 3"
+labels = ["kind/unit", "lang/eo", "level/a1", "state/needs-reader"]
+text = "Write the units 1 to 3 of level A1 for Esperanto. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Latin units 1 to 2"
+labels = ["kind/unit", "lang/la", "level/a1", "state/needs-reader"]
+text = "Write the units 1 to 2 of level A1 for Latin. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Vietnamese course book, units 4 to 10"
+labels = ["kind/handbook", "lang/vi", "level/a1"]
+text = "Write the units 4 to 10 of the Vietnamese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 4 to 10 exist for English speakers",
+  "The units 4 to 10 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "English course book, units 4 to 10"
+labels = ["kind/handbook", "lang/en", "level/a1"]
+text = "Write the units 4 to 10 of the English course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 4 to 10 exist for Vietnamese speakers",
+  "The units 4 to 10 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Chinese course book, units 4 to 10"
+labels = ["kind/handbook", "lang/zh", "level/a1"]
+text = "Write the units 4 to 10 of the Chinese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 4 to 10 exist for English speakers",
+  "The units 4 to 10 exist for Vietnamese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Japanese course book, units 4 to 10"
+labels = ["kind/handbook", "lang/ja", "level/a1"]
+text = "Write the units 4 to 10 of the Japanese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 4 to 10 exist for English speakers",
+  "The units 4 to 10 exist for Vietnamese speakers",
+  "The units 4 to 10 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Esperanto course book, units 4 to 10"
+labels = ["kind/handbook", "lang/eo", "level/a1"]
+text = "Write the units 4 to 10 of the Esperanto course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 4 to 10 exist for English speakers",
+  "The units 4 to 10 exist for Vietnamese speakers",
+  "The units 4 to 10 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Latin course book, units 4 to 10"
+labels = ["kind/handbook", "lang/la", "level/a1"]
+text = "Write the units 4 to 10 of the Latin course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 4 to 10 exist for English speakers",
+  "The units 4 to 10 exist for Vietnamese speakers",
+  "The units 4 to 10 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Sindarin course book, units 4 to 10"
+labels = ["kind/handbook", "lang/sjn", "level/a1"]
+text = "Write the units 4 to 10 of the Sindarin course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 4 to 10 exist for English speakers",
+  "The units 4 to 10 exist for Vietnamese speakers",
+  "The units 4 to 10 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+
+[[milestones]]
+version = "v0.4.0"
+title = "A daily habit"
+goal = "A person can learn for two weeks, with review."
+
+[[milestones.issues]]
+repo = "app"
+title = "Plan the reviews with FSRS-7"
+labels = ["kind/app"]
+text = "The app shows an item again shortly before the learner forgets it."
+done = [
+  "An item can have a memory for hearing, reading, saying and writing",
+  "Review takes at most 60 per cent of a day",
+  "A year of test events is planned in less than one second",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Build the screens Today and Path"
+labels = ["kind/app"]
+text = "The learner sees what to do now and the whole way."
+done = [
+  "A day is planned in minutes",
+  "Any unit can be opened",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Show the line of the voice"
+labels = ["kind/app", "lang/vi", "lang/zh", "lang/ja"]
+text = "The learner sees the pitch of the own voice beside the model."
+done = [
+  "It works for the tones of Vietnamese and Chinese and for the pitch of Japanese on five phones",
+  "No recording leaves the device",
+  "The screen never says that a tone is correct",
+]
+
+[[milestones.issues]]
+repo = "data"
+title = "Add stroke data for Chinese and Japanese"
+labels = ["kind/data", "lang/zh", "lang/ja"]
+text = "The data shows how a character is written. It keeps the licence of its source, so it has its own repository."
+done = [
+  "Make Me a Hanzi and KanjiVG are fetched by a script with a fixed version and a hash",
+  "Each source has its licence text and its credit",
+  "CI fails when a file has no source",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Add writing of characters by hand"
+labels = ["kind/app", "lang/zh", "lang/ja"]
+text = "Writing helps the memory of a new script. It is an option after the first weeks."
+done = [
+  "The order and the direction of strokes are checked",
+  "The stroke pack loads only for courses that need it",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Start the table of Sino-Vietnamese words"
+labels = ["kind/data", "lang/vi", "lang/zh", "lang/ja", "pair/zh-from-vi", "pair/ja-from-vi", "state/needs-reader"]
+text = "Many Vietnamese words share a root with a Chinese and a Japanese word. The table shows the learner words that are nearly free."
+done = [
+  "100 characters with sources",
+  "Each false friend has a mark",
+  "Two people have read the table",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "English units 1 to 3"
+labels = ["kind/unit", "lang/en", "level/a1", "state/needs-reader"]
+text = "Write the units 1 to 3 of level A1 for English. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "The explanations were written in Vietnamese and not translated",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Vietnamese units 6"
+labels = ["kind/unit", "lang/vi", "level/a1", "state/needs-reader"]
+text = "Write the units 6 of level A1 for Vietnamese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Chinese units 5 to 6"
+labels = ["kind/unit", "lang/zh", "level/a1", "state/needs-reader"]
+text = "Write the units 5 to 6 of level A1 for Chinese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Vietnamese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Japanese units 5 to 6"
+labels = ["kind/unit", "lang/ja", "level/a1", "state/needs-reader"]
+text = "Write the units 5 to 6 of level A1 for Japanese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Write the first ten pages of How to learn a language"
+labels = ["kind/handbook", "lang/all"]
+text = "The book tells a learner how to use an hour well, with the evidence."
+done = [
+  "The ten pages exist in English, in Vietnamese and in Chinese",
+  "Each claim has a source or says that it is our own view",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Esperanto units 4 to 7"
+labels = ["kind/unit", "lang/eo", "level/a1", "state/needs-reader"]
+text = "Write the units 4 to 7 of level A1 for Esperanto. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Latin units 3 to 4"
+labels = ["kind/unit", "lang/la", "level/a1", "state/needs-reader"]
+text = "Write the units 3 to 4 of level A1 for Latin. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Help the learner type letters that the keyboard does not have"
+labels = ["kind/app", "lang/vi", "lang/eo", "lang/la"]
+text = "A learner has no key for ĉ, ŭ or ā. The app shows a row of these letters, and it accepts the common ways to type them."
+done = [
+  "The row of letters comes from fields in the language data",
+  "The app accepts `cx` for ĉ and a vowel with no mark in Latin",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Sindarin units 1 to 2"
+labels = ["kind/unit", "lang/sjn", "level/a1", "state/needs-reader"]
+text = "Write the units 1 to 2 of level A1 for Sindarin. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Vietnamese course book, units 11 to 20"
+labels = ["kind/handbook", "lang/vi", "level/a1"]
+text = "Write the units 11 to 20 of the Vietnamese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 11 to 20 exist for English speakers",
+  "The units 11 to 20 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "English course book, units 11 to 20"
+labels = ["kind/handbook", "lang/en", "level/a1"]
+text = "Write the units 11 to 20 of the English course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 11 to 20 exist for Vietnamese speakers",
+  "The units 11 to 20 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Chinese course book, units 11 to 20"
+labels = ["kind/handbook", "lang/zh", "level/a1"]
+text = "Write the units 11 to 20 of the Chinese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 11 to 20 exist for English speakers",
+  "The units 11 to 20 exist for Vietnamese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Japanese course book, units 11 to 20"
+labels = ["kind/handbook", "lang/ja", "level/a1"]
+text = "Write the units 11 to 20 of the Japanese course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 11 to 20 exist for English speakers",
+  "The units 11 to 20 exist for Vietnamese speakers",
+  "The units 11 to 20 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Esperanto course book, units 11 to 20"
+labels = ["kind/handbook", "lang/eo", "level/a1"]
+text = "Write the units 11 to 20 of the Esperanto course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 11 to 20 exist for English speakers",
+  "The units 11 to 20 exist for Vietnamese speakers",
+  "The units 11 to 20 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Latin course book, units 11 to 20"
+labels = ["kind/handbook", "lang/la", "level/a1"]
+text = "Write the units 11 to 20 of the Latin course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 11 to 20 exist for English speakers",
+  "The units 11 to 20 exist for Vietnamese speakers",
+  "The units 11 to 20 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Sindarin course book, units 11 to 20"
+labels = ["kind/handbook", "lang/sjn", "level/a1"]
+text = "Write the units 11 to 20 of the Sindarin course book. Each unit has six short steps: listen, words, build, speak, read and write. The story goes on from unit to unit. All units are drafts until a teacher has read them."
+done = [
+  "The units 11 to 20 exist for English speakers",
+  "The units 11 to 20 exist for Vietnamese speakers",
+  "The units 11 to 20 exist for Chinese speakers",
+  "A second writer has read each unit and has corrected it",
+  "The checks of the form find no faults",
+  "The book is in a release",
+]
+
+
+[[milestones]]
+version = "v0.5.0"
+title = "Stories, words and your own data"
+goal = "The app has all eight screens, and a learner cannot lose anything."
+
+[[milestones.issues]]
+repo = "app"
+title = "Add stories with audio and meanings"
+labels = ["kind/app"]
+text = "A learner reads or hears a story and taps a word to see its meaning."
+done = [
+  "Six stories work in three modes: hear, read and both",
+  "The text shows the word that is spoken",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Add the screens Words, Handbook, Speak and Me"
+labels = ["kind/app"]
+text = "These screens complete the app."
+done = [
+  "Search works offline in all languages, with and without marks",
+  "The walk mode works with the screen off",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Save progress to a file and load it"
+labels = ["kind/app"]
+text = "The data of the learner belongs to the learner."
+done = [
+  "A log moves from a phone to a laptop",
+  "Loading the same file two times changes nothing",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Export a course to Anki and CSV"
+labels = ["kind/tool"]
+text = "Some learners like their own tools."
+done = [
+  "The deck opens in Anki with sound",
+  "The credits are in the deck",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Vietnamese units 7 to 10"
+labels = ["kind/unit", "lang/vi", "level/a1", "state/needs-reader"]
+text = "Write the units 7 to 10 of level A1 for Vietnamese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Chinese units 7 to 9"
+labels = ["kind/unit", "lang/zh", "level/a1", "state/needs-reader"]
+text = "Write the units 7 to 9 of level A1 for Chinese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Vietnamese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Japanese units 7 to 9"
+labels = ["kind/unit", "lang/ja", "level/a1", "state/needs-reader"]
+text = "Write the units 7 to 9 of level A1 for Japanese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "English units 4 to 6"
+labels = ["kind/unit", "lang/en", "level/a1", "state/needs-reader"]
+text = "Write the units 4 to 6 of level A1 for English. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Esperanto units 8 to 12"
+labels = ["kind/unit", "lang/eo", "level/a1", "state/needs-reader"]
+text = "Write the units 8 to 12 of level A1 for Esperanto. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Latin units 5 to 7"
+labels = ["kind/unit", "lang/la", "level/a1", "state/needs-reader"]
+text = "Write the units 5 to 7 of level A1 for Latin. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+
+[[milestones]]
+version = "v0.6.0"
+title = "Ten learners"
+goal = "We find out if the courses work. This milestone adds no new function to the app."
+
+[[milestones.issues]]
+repo = "courses"
+title = "Test Vietnamese with ten learners for four weeks"
+labels = ["kind/people", "lang/vi", "pair/vi-from-en", "state/needs-reader"]
+text = "Four weeks with real learners show more than all our checks."
+done = [
+  "The report says who stayed, who can do the task with a stranger and what broke",
+  "The report is public and has no names",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Test Chinese and Japanese with five learners each for four weeks"
+labels = ["kind/people", "lang/zh", "lang/ja", "state/needs-reader"]
+text = "The new scripts can stop a learner in the first week. We need to see it."
+done = [
+  "Five learners of Chinese and five of Japanese have taken part",
+  "The report says how the script lessons went",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Correct the first six units after the test"
+labels = ["kind/bug", "kind/unit"]
+text = "We repair before we add."
+done = [
+  "Each problem that two people had is gone",
+  "The change log says what was changed and why",
+]
+
+[[milestones.issues]]
+repo = "site"
+title = "Add a page for each language of the world"
+labels = ["kind/site", "lang/all"]
+text = "A small page says what a language is, where it is spoken and which free resources exist. It does not promise a course."
+done = [
+  "The pages come from open data with a source for each fact",
+  "The site has fewer than 15,000 files",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Vietnamese units 11 to 12"
+labels = ["kind/unit", "lang/vi", "level/a1", "state/needs-reader"]
+text = "Write the units 11 to 12 of level A1 for Vietnamese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Chinese units 10 to 12"
+labels = ["kind/unit", "lang/zh", "level/a1", "state/needs-reader"]
+text = "Write the units 10 to 12 of level A1 for Chinese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Vietnamese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Japanese units 10 to 12"
+labels = ["kind/unit", "lang/ja", "level/a1", "state/needs-reader"]
+text = "Write the units 10 to 12 of level A1 for Japanese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Esperanto units 13 to 16"
+labels = ["kind/unit", "lang/eo", "level/a1", "state/needs-reader"]
+text = "Write the units 13 to 16 of level A1 for Esperanto. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Latin units 8 to 10"
+labels = ["kind/unit", "lang/la", "level/a1", "state/needs-reader"]
+text = "Write the units 8 to 10 of level A1 for Latin. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Test Esperanto and Latin with five learners each for four weeks"
+labels = ["kind/people", "lang/eo", "lang/la", "state/needs-reader"]
+text = "Esperanto is regular, so its test shows if the path itself is good. Latin shows if a language of reading fits the app."
+done = [
+  "Five learners of each language have taken part",
+  "The report compares the time for a unit in all languages",
+]
+
+
+[[milestones]]
+version = "v0.7.0"
+title = "A1 of Vietnamese"
+goal = "The first level is complete."
+
+[[milestones.issues]]
+repo = "courses"
+title = "Vietnamese units 13 to 20"
+labels = ["kind/unit", "lang/vi", "level/a1", "state/needs-reader"]
+text = "Write the units 13 to 20 of level A1 for Vietnamese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Publish the A1 books of Vietnamese"
+labels = ["kind/handbook", "lang/vi", "state/needs-reader"]
+text = "The course book and the grammar are made from the course data and the handbook sections."
+done = [
+  "PDF, EPUB and web pages exist, and the books have no preview mark",
+  "The teacher has read both books",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Add two small games"
+labels = ["kind/app"]
+text = "The games use only words that the learner knows. Nobody has to play."
+done = [
+  "The games Who said it and Market work in all languages of the app",
+  "The learner can switch them off",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Build a small test language from start to end"
+labels = ["kind/tool", "lang/all"]
+text = "Toki Pona has about 120 words and a small public community. We use it to find each place where a new language still needs a change of code."
+done = [
+  "The course was made with `lhb` alone",
+  "Each problem is an issue",
+  "A person from the community has read it",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "English units 7 to 12"
+labels = ["kind/unit", "lang/en", "level/a1", "state/needs-reader"]
+text = "Write the units 7 to 12 of level A1 for English. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Chinese units 13 to 16"
+labels = ["kind/unit", "lang/zh", "level/a1", "state/needs-reader"]
+text = "Write the units 13 to 16 of level A1 for Chinese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Vietnamese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Japanese units 13 to 16"
+labels = ["kind/unit", "lang/ja", "level/a1", "state/needs-reader"]
+text = "Write the units 13 to 16 of level A1 for Japanese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Esperanto units 17 to 20"
+labels = ["kind/unit", "lang/eo", "level/a1", "state/needs-reader"]
+text = "Write the units 17 to 20 of level A1 for Esperanto. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Latin units 11 to 14"
+labels = ["kind/unit", "lang/la", "level/a1", "state/needs-reader"]
+text = "Write the units 11 to 14 of level A1 for Latin. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Publish the A1 books of Esperanto"
+labels = ["kind/handbook", "lang/eo", "state/needs-reader"]
+text = "The grammar of Esperanto is small, so this can be the first complete book for all three groups of speakers."
+done = [
+  "PDF, EPUB and web pages exist in English, in Vietnamese and in Chinese, and the books have no preview mark",
+  "A teacher has read the books",
+]
+
+
+[[milestones]]
+version = "v0.8.0"
+title = "Android and sync"
+goal = "The app is in the first store, and two devices of one person agree."
+
+[[milestones.issues]]
+repo = "app"
+title = "Send events to a server when the learner wants it"
+labels = ["kind/app", "state/needs-owner"]
+text = "Sync is an option. The app works fully without an account."
+done = [
+  "The same event sent two times does no harm",
+  "A learner can delete all data on the server",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Publish the Android app"
+labels = ["kind/app", "state/needs-owner"]
+text = "The Android app has the same files as the web app."
+done = [
+  "12 testers have used it for 14 days",
+  "The app is in the store",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Add reminders"
+labels = ["kind/app"]
+text = "A reminder is a help and not a pressure."
+done = [
+  "Reminders are off at the start",
+  "They stop after seven days with no lesson",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "English units 13 to 20"
+labels = ["kind/unit", "lang/en", "level/a1", "state/needs-reader"]
+text = "Write the units 13 to 20 of level A1 for English. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Chinese units 17 to 20"
+labels = ["kind/unit", "lang/zh", "level/a1", "state/needs-reader"]
+text = "Write the units 17 to 20 of level A1 for Chinese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English and Vietnamese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Publish the A1 books of English and Chinese"
+labels = ["kind/handbook", "lang/en", "lang/zh", "state/needs-reader"]
+text = "The books are made from the course data and the handbook sections."
+done = [
+  "PDF, EPUB and web pages exist, and the books have no preview mark",
+  "A teacher of each language has read the books",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Latin units 15 to 17"
+labels = ["kind/unit", "lang/la", "level/a1", "state/needs-reader"]
+text = "Write the units 15 to 17 of level A1 for Latin. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+
+[[milestones]]
+version = "v0.9.0"
+title = "iPhone and the next language"
+goal = "The app works on iPhone. The plan of the next language is ready."
+
+[[milestones.issues]]
+repo = "app"
+title = "Publish the iPhone app"
+labels = ["kind/app", "state/needs-owner"]
+text = "An iPhone app needs a Mac for the build. The owner decides which one."
+done = [
+  "The app is in the store",
+  "The app works with no network",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Japanese units 17 to 20"
+labels = ["kind/unit", "lang/ja", "level/a1", "state/needs-reader"]
+text = "Write the units 17 to 20 of level A1 for Japanese. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a native reader has read it and a listener has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Publish the A1 books of Japanese"
+labels = ["kind/handbook", "lang/ja", "state/needs-reader"]
+text = "The books are made from the course data and the handbook sections."
+done = [
+  "PDF, EPUB and web pages exist, and the books have no preview mark",
+  "A teacher has read the books",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Plan Korean as the next language"
+labels = ["kind/unit", "lang/ko", "level/a1", "state/needs-reader"]
+text = "Korean uses the same commands as each other language. This issue is only the plan."
+done = [
+  "A teacher of Korean has read the plan of level A1",
+  "Two readers have agreed",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Complete the table of Sino-Vietnamese words"
+labels = ["kind/data", "lang/vi", "lang/zh", "lang/ja", "lang/ko", "state/needs-reader"]
+text = "The table grows with the units and gets the Korean readings."
+done = [
+  "300 characters with sources",
+  "Two people have read the table",
+]
+
+[[milestones.issues]]
+repo = "agent"
+title = "Add a server for AI assistants"
+labels = ["kind/tool"]
+text = "An assistant can look up words, sentences and grammar in the released data through MCP."
+done = [
+  "Six tools work",
+  "The answers come only from released packs",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Latin units 18 to 20"
+labels = ["kind/unit", "lang/la", "level/a1", "state/needs-reader"]
+text = "Write the units 18 to 20 of level A1 for Latin. The scenes and the patterns come from the plan of the course. Work starts when a teacher has read the plan."
+done = [
+  "Each unit is in the state `heard`: a person who teaches it has read it and a listener who speaks it well has heard its audio",
+  "The texts of the topics exist for English, Vietnamese and Chinese speakers, and `lhb join` makes each course",
+  "`lhb check` finds no errors in the units",
+  "Each word has a source",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Publish the A1 books of Latin"
+labels = ["kind/handbook", "lang/la", "state/needs-reader"]
+text = "The books are made from the course data and the handbook sections."
+done = [
+  "PDF, EPUB and web pages exist, and the books have no preview mark",
+  "A teacher has read the books",
+]
+
+
+[[milestones]]
+version = "v1.0.0"
+title = "Six courses that work"
+goal = "We make a promise that we can keep."
+
+[[milestones.issues]]
+repo = "courses"
+title = "Test the end of level A1 in all six languages"
+labels = ["kind/people", "lang/all", "state/needs-reader"]
+text = "The last task of level A1 is a talk with a stranger."
+done = [
+  "Ten learners of each course have finished level A1",
+  "Most of them pass the last task",
+  "The report is public",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Have 200 test answers for each language"
+labels = ["kind/app", "lang/all"]
+text = "Real answers of learners find mistakes in the answer check."
+done = [
+  "200 vectors for each language",
+  "At most 2 of 100 right answers are refused",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Make format 1 stable"
+labels = ["kind/data"]
+text = "A course that is made with version 1.0 must open in all later versions."
+done = [
+  "The promise is written in the guide",
+  "CI opens the packs of the last release with the new engine",
+]
+
+[[milestones.issues]]
+repo = "courses"
+title = "Let a team from outside add a language"
+labels = ["kind/people", "lang/all", "state/needs-reader"]
+text = "This is the real test of our promise that a new language is easy."
+done = [
+  "The team has made one unit with the guide alone",
+  "The time and the problems are written down",
+]
+
+[[milestones.issues]]
+repo = "app"
+title = "Test the app with a blind person and a deaf person"
+labels = ["kind/app", "kind/people", "kind/review"]
+text = "A machine check does not find each barrier."
+done = [
+  "Each of them has finished one unit",
+  "Each barrier is an issue",
+]
