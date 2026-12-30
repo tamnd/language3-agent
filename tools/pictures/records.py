@@ -83,7 +83,8 @@ OWN_PARTS = {
     "headphones": "own drawing of headphones", "helmet": "own drawing of a bicycle helmet",
     "motor-helmet": "own drawing of a helmet", "mask": "own drawing of a mask", "towel": "own drawing of a towel",
     "pencil": "own drawing of a pencil", "station-cap": "own drawing of a cap", "sun-hat": "own drawing of a hat",
-    "stethoscope": "own drawing of a stethoscope",
+    "stethoscope": "own drawing of a stethoscope", "bow-tie": "own drawing of a bow tie",
+    "earrings": "own drawing of an earring",
 }
 
 
@@ -108,11 +109,13 @@ def changes(person):
     parts, mine = person["parts"], person.get("own", [])
     found = [
         ("light" in person, "hair white with a black line"),
+        ("darkHat" in person, "the cap in black"),
         ("lightBeard" in person, "beard white with a black line"),
         ("child" in person, "smaller body and a lower face for a child"),
         ("size" in person, "drawn in another size"),
         (f"hair-{parts['hair']}" in data("own.json"), "own drawing of the head"),
         (f"body-{parts['body']}" in data("own.json"), "own drawing of the clothes"),
+        (f"eyes-{parts.get('eyes')}" in data("own.json"), "own drawing of the eyes"),
         *((True, text) for text in sorted({OWN_PARTS[name] for name in mine}, reverse=True)),
         ("glasses" in parts, "brows moved up"),
     ]

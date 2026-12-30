@@ -31,8 +31,8 @@ const WIDE = '-200 -200 2144 1944' // for a person with a size of their own
 
 // Where our own parts lie: on the clothes, behind the hair, on the hair, or on the face.
 const LAYER = {
-  apron: 'clothes', headphones: 'top', stethoscope: 'clothes',
-  pencil: 'behind',
+  apron: 'clothes', headphones: 'top', stethoscope: 'clothes', 'bow-tie': 'clothes',
+  pencil: 'behind', earrings: 'top',
   'glasses-up': 'top', helmet: 'top', 'motor-helmet': 'top', towel: 'top', 'station-cap': 'top', 'sun-hat': 'top',
   lines: 'face', 'eye-lines': 'face', cheeks: 'face', mask: 'face',
 }
@@ -76,7 +76,7 @@ function draw(person, parts) {
     drawn[part] = group(svg.slice(from))
     from += drawn[part].length
   }
-  for (const part of ['body', 'hair']) {
+  for (const part of ['body', 'hair', 'eyes']) {
     const mine = own[`${part}-${parts[part]}`]
     if (mine) drawn[part] = pen(mine)
   }
@@ -84,6 +84,7 @@ function draw(person, parts) {
   const white = drawing => drawing.replaceAll('fill="#000"',
     'fill="#fff" stroke="#000" stroke-width="15" stroke-linejoin="round"')
   if (person.light && parts.hair !== 'bald') drawn.hair = white(drawn.hair)
+  if (person.darkHat) drawn.hair = drawn.hair.replaceAll('#fff', '#-').replaceAll('#000', '#fff').replaceAll('#-', '#000')
   if (person.lightBeard) drawn.beard = white(drawn.beard)
   if (person.child) child(drawn)
   return drawn
