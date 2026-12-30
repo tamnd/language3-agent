@@ -1,0 +1,2 @@
+- Added: `tools/project/update_branch.py` merges the newest main into a branch and solves the conflicts that have a clear answer.
+- Added: `tools/project/wave_issues.py` writes the issues of new languages from their language plans, and `tools/catalogue/language_index.py` prints the index of these plans.

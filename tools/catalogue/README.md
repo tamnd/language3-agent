@@ -17,6 +17,14 @@ python3 tools/catalogue/catalogue.py make DATA OUT
 | `catalogue.tpl.md` | The text of `catalogue.md`, with places for the numbers such as `{{n_all}}` |
 | `tables.tpl.md` | The two paragraphs at the start of each table |
 
+## The index of the language plans
+
+`language_index.py` reads the head of each language plan and prints one table for each wave. It also names each plan that has no checklist.
+
+```sh
+python3 tools/catalogue/language_index.py ../plans/languages
+```
+
 ## Change the plan
 
 Change `waves.toml` and run `make` again. The names there are only for the reader, and the code counts. A code that Glottolog does not have stops the program. `catalogue.md` explains the rule for wave 4. Read its lists before you use them, because the rule sees only data. Some sentences of `catalogue.tpl.md` name single languages. Read them again when you take a new version of a source.
