@@ -1,0 +1,2 @@
+- Fixed: A pack has the text of the file `LICENSE` of the language also when the language has the same licence as all courses. So the limits and the credits of Sindarin stay in its pack.
+- Changed: The schemas are the ones of language3-courses in which each language names its licence. The course data there is under CC BY-SA 4.0.
