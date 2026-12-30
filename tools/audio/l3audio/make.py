@@ -240,9 +240,10 @@ class Maker:
             if raw["off"] > 0:  # not the usual pitch of this voice: do not spend the time of Whisper on it
                 aside.append(raw)
                 continue
+            before = choice
             choice, kept = self.better(choice, line, raw, fastest, own, gap), kept + 1
-            if choice["score"] < 0.02 or kept == takes:
-                break
+            if choice["score"] < 0.02 or kept == takes or (own and before is choice):
+                break  # the takes of an engine that is not random differ little: stop when one more does not help
         if choice is None:
             for raw in sorted(aside, key=lambda r: r["off"])[:2]:
                 choice, kept = self.better(choice, line, raw, fastest, own, gap), kept + 1

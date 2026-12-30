@@ -398,7 +398,7 @@
   },
   "la-m1": {
    "engine": "kokoro",
-   "voice": "im_nicola",
+   "voice": "im_nicola:0.4+am_fenrir:0.6",
    "language": "la",
    "sex": "m",
    "variety": null,
@@ -462,7 +462,7 @@
   },
   "eo-m1": {
    "engine": "kokoro",
-   "voice": "im_nicola",
+   "voice": "im_nicola:0.4+am_fenrir:0.6",
    "language": "eo",
    "sex": "m",
    "variety": null,
@@ -526,7 +526,7 @@
   },
   "sjn-m1": {
    "engine": "kokoro",
-   "voice": "im_nicola",
+   "voice": "im_nicola:0.4+am_fenrir:0.6",
    "language": "sjn",
    "sex": "m",
    "variety": null,
@@ -625,14 +625,6 @@
    "voice": "if_sara:0.4+af_kore:0.6",
    "language": "eo",
    "sex": "f",
-   "variety": null,
-   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
-  },
-  "eo-m5": {
-   "engine": "kokoro",
-   "voice": "im_nicola:0.4+am_fenrir:0.6",
-   "language": "eo",
-   "sex": "m",
    "variety": null,
    "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
   }
@@ -736,7 +728,7 @@
    "f2": "eo-f6",
    "f3": "eo-f3",
    "m1": "eo-m1",
-   "m2": "eo-m5",
+   "m2": "eo-m2",
    "m3": "eo-m3"
   },
   "sjn": {
