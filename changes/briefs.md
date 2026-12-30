@@ -1,0 +1,5 @@
+- Added: The folder `briefs` has the rules for a program that works alone, the method of a unit, the limits for words that explain, and the briefs for a writer of the first or of the next units, for a version for other learners, for a second reader, and for the plan of a language.
+- Added: `tools/checks` has four small checks for a writer: the number of words in a lesson, the stress of Latin words, the letters that a font does not have, and the messages that the languages share.
+- Added: `tools/voice` connects `lhb voice` to Piper and to faster-whisper, and measures how often a recogniser is wrong.
+- Added: `tools/catalogue` makes tables with all languages of the world from open data, and gives each language its place in the plan of the waves.
+- Added: `tools/preview/preview.py` also runs the checks of the level and of the method, and `--last 16` shows only the last pages. With `LANGUAGE3_HOST_JOBS`, commands on a host that many people use wait for each other.
