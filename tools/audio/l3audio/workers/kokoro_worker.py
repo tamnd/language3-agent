@@ -147,6 +147,9 @@ def shape(tokens, length, speed, language):
                 want[i + 1] = max(total * 0.45, 1)
             else:
                 want[i] = min(max(length[i], 0.8 * v), 1.2 * v)
+                if i + 1 < len(tokens) and tokens[i + 1]["kind"] == "glide":  # a diphthong is as long as a long vowel
+                    total = min(max(length[i] + length[i + 1], LONG * v), 2.9 * v)
+                    want[i], want[i + 1] = total * 0.55, total * 0.45
         elif t["kind"] == "consonant" and t["long"] and i + 1 < len(tokens) and tokens[i + 1]["kind"] == "length":
             total = max(length[i] + length[i + 1], 2.2 * c)
             want[i] = max(total * 0.5, 1)
