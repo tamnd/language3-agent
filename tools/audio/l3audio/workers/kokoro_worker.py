@@ -157,7 +157,8 @@ def shape(tokens, length, speed, language):
         elif t["kind"] == "mark" and lengths:
             want[i] = 1  # the mark of the stress sounds as a part of the vowel, so it must not make a short one long
         elif t["kind"] == "consonant":
-            want[i] = min(length[i], 1.6 * c)
+            # A long hum at the end sounds as if a vowel or a p follows.
+            want[i] = min(length[i], (1.1 if last and t["s"] in "mn" else 1.6) * c)
         elif t["kind"] == "space":
             want[i] = min(max(length[i], 1), 3 / speed)
     return want
@@ -432,7 +433,8 @@ def quiet(audio, rests, low=-30.0, end=False):
     """Take away what the voice says in a rest. After a short line Kokoro often adds a click and a weak syllable.
 
     A rest starts at the first moment that is `low` dB below the loudest one. What comes after it is no part of a word.
-    With `end`, the voice also fades out in 0.12 s after the last sound, because a weak murmur can follow a last vowel.
+    With `end` the voice also fades out after the last sound, because a weak murmur can follow: in 0.12 s after a vowel,
+    and in 0.06 s after a consonant (`end` is "consonant"), where the Italian voices like to add a vowel.
     """
     step = RATE // 200
     n = len(audio) // step
@@ -449,7 +451,8 @@ def quiet(audio, rests, low=-30.0, end=False):
     fade = np.hanning(2 * step + 1)
     gain = np.convolve(gain, fade / fade.sum(), mode="same")
     if end and rests:
-        gain *= np.clip((rests[-1][0] + 0.16 - np.arange(len(audio)) / RATE) / 0.12, 0, 1)
+        stop, long = (0.03, 0.06) if end == "consonant" else (0.16, 0.12)
+        gain *= np.clip((rests[-1][0] + stop - np.arange(len(audio)) / RATE) / long, 0, 1)
     return audio * gain
 
 
@@ -511,7 +514,9 @@ def speak(job):
         audio = model.decoder(text, f0, energy, ref[:, :128]).squeeze().numpy()
     answer = dict(ok=True, phones=shown, rate=RATE, seconds=round(len(audio) / RATE, 3))
     starts = np.maximum(np.cumsum([0] + count) - EARLY, 0)
-    audio = quiet(audio, rests_of(tokens, starts), end=language in phones.RULES).astype(np.float32)
+    sounds = [t.get("of") or t["kind"] for t in tokens if t["kind"] not in ("pause", "space", "mark")]
+    end = language in phones.RULES and sounds and sounds[-1]
+    audio = quiet(audio, rests_of(tokens, starts), end=end).astype(np.float32)
     soundfile.write(job["out"], audio, RATE, subtype="FLOAT")
     if words:
         times = []
