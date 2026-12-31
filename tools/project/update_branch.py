@@ -3,17 +3,20 @@
 A squash merge makes one new commit on main. A branch that started from the
 merged branch then has conflicts with its own old text. The script keeps the
 file of the branch when the file of main is in the history of the branch. It
-also removes the change notes that are already in a release, and it writes the
-table of the books in the README. It never guesses: when a conflict is left,
+also removes the change notes that are already in a release, and it takes the
+table of the books in the README from main: a release writes that table. It never guesses: when a conflict is left,
 it names the file, makes no commit and ends with the status 1.
 """
 
 import argparse
 import pathlib
+import re
 import subprocess
 import sys
 
 MAIN = "origin/main"
+# The rows of a table that has links to the files of the latest release.
+TABLE = re.compile(r"(?:^\|.*\n)*^\|.*/releases/latest/download/.*\n(?:^\|.*\n)*", re.M)
 
 
 def git(folder, *args, ok=(0,)):
@@ -32,6 +35,17 @@ def book_links(folder):
     if done.returncode:
         raise SystemExit(f"{script} failed\n{done.stdout[-600:]}{done.stderr[-900:]}".rstrip())
     return bool(git(folder, "diff", "--name-only", "--", "README.md"))
+
+
+def main_table(folder, main=MAIN):
+    """Put the table of the books of main into the README. True when the README changed."""
+    file = pathlib.Path(folder) / "README.md"
+    if not file.is_file() or not git(folder, "rev-parse", "--verify", "-q", f"{main}:README.md", ok=(0, 1)):
+        return False
+    old, found = file.read_text(encoding="utf-8"), TABLE.search(git(folder, "show", f"{main}:README.md") + "\n")
+    new = TABLE.sub(lambda _: found[0], old, count=1) if found else old
+    file.write_text(new, encoding="utf-8")
+    return new != old
 
 
 def conflicts(folder):
@@ -72,9 +86,9 @@ def update(folder, fetch=True, main=MAIN):
         git(folder, "checkout", "--theirs", "--", "README.md")
         git(folder, "add", "--", "README.md")
         print("took the README of main")
-    if book_links(folder):
+    if main_table(folder, main):
         git(folder, "add", "--", "README.md")
-        print("set the links to the books in the README")
+        print("took the table of the books from main")
     for note in released_notes(folder, main):
         git(folder, "rm", "-q", "-f", "--", note)
         print(f"removed a note that is in a release: {note}")
