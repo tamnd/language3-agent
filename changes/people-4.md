@@ -1,0 +1,3 @@
+- Added: The drawings of the people of the French, Italian and Portuguese books.
+- Added: Parts for a person that the set does not have, for example a hat with a brim, a head wrap, braids, a plait, stubble, freckles, a badge, a guitar and a microphone.
+- Fixed: Helen has the earring that her text names, and the pencil of Huw is behind his ear.

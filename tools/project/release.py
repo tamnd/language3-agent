@@ -15,6 +15,7 @@ import time
 import plan as p
 from github import CommandError, GitHub, Shell, repository
 from pr import open_pull, wait
+from update_branch import book_links
 
 TEXT = """## Changes
 
@@ -106,7 +107,9 @@ def merge(shell, gh, plan, version, milestone, minutes):
     number, branch = version.removeprefix("v"), f"release-{version.removeprefix('v')}"
     if not shell.go:
         for step in (f"make the branch {branch} from origin/main", f"run python3 scripts/changes.py join {number}",
-                     f"write {number} into the files that have the version", f"open and merge \"Release {number}\""):
+                     f"write {number} into the files that have the version",
+                     "write the table of the books into the README, when the repository has one",
+                     f"open and merge \"Release {number}\""):
             print(f"would {step}")
         return
     before = shell.read("git", "branch", "--show-current") or shell.read("git", "rev-parse", "HEAD")
@@ -114,6 +117,7 @@ def merge(shell, gh, plan, version, milestone, minutes):
     try:
         shell.do(sys.executable, "scripts/changes.py", "join", number)
         set_version(pathlib.Path(shell.folder), number)
+        book_links(shell.folder)
         shell.do("git", "add", "-A")
         shell.do("git", "commit", "-q", "-m", f"Release {number}")
         address = open_pull(shell, gh, plan, milestone, f"Release {number}", ["kind/ci"], TEXT.format(version=number))
