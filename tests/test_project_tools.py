@@ -1,5 +1,7 @@
 """The tools of tools/project: the plan, the boxes, the order of versions, and a dry run that sends nothing."""
 
+import hashlib
+import json
 import pathlib
 import shutil
 import subprocess
@@ -14,6 +16,7 @@ import github  # noqa: E402
 import issues  # noqa: E402
 import plan as p  # noqa: E402
 import pr  # noqa: E402
+import regular  # noqa: E402
 import release  # noqa: E402
 import unit_text  # noqa: E402
 import update_branch  # noqa: E402
@@ -308,6 +311,35 @@ def test_the_dry_run_of_a_release(clone, hub, capsys):
     for version, message in (("v0.1.9", "exists"), ("v0.3.0", "cannot come after"), ("0.2", "is not a version")):
         with pytest.raises(p.PlanError, match=message):
             release.release(Local(clone), hub, plan, version, "v0.9.0", 1)
+
+
+def test_a_regular_release_needs_a_note(clone, hub, capsys, tmp_path):
+    plan = p.parse(PLAN)
+    assert regular.one_round(Local(clone), hub, plan, "v0.9.0", tmp_path, 1, 1)
+    out = capsys.readouterr().out
+    assert "someone/project-app: v0.1.9 -> v0.1.10" in out and "would bring the books of v0.1.10" in out
+    assert "would run: gh workflow run refresh.yml -R tamnd/language3" in out and hub.sent == []
+    assert not regular.one_round(Local(clone), hub, plan, "v0.9.0", tmp_path, 1, 2)
+    assert capsys.readouterr().out == "v0.1.9: 1 new notes, so no release\n"
+
+
+def test_only_new_books_come_into_the_folder(tmp_path):
+    files = {"ko-a1.pdf": b"new", "ko-a1.epub": b"book", "la-a1.pdf": b"same", "books.json": b"{}"}
+    assets = [{"name": n, "digest": "sha256:" + hashlib.sha256(b).hexdigest()} for n, b in files.items()]
+
+    class Release:
+        def read(self, *args):
+            if args[:3] == ("gh", "release", "view"):
+                return json.dumps({"assets": assets})
+            pathlib.Path(args[-1], args[7]).write_bytes(files[args[7]])
+            return ""
+
+    for name, content in (("ko-a1.pdf", b"old"), ("la-a1.pdf", b"same"), ("my.pdf", b"mine")):
+        (tmp_path / name).write_bytes(content)
+    changed, old = regular.bring(Release(), "someone/project", "v0.1.2", tmp_path)
+    assert (changed, old) == (["ko-a1.epub", "ko-a1.pdf"], ["my.pdf"])
+    assert (tmp_path / "ko-a1.pdf").read_bytes() == b"new" and (tmp_path / "epub/ko-a1.epub").read_bytes() == b"book"
+    assert sorted(x.name for x in tmp_path.iterdir()) == ["epub", "ko-a1.pdf", "la-a1.pdf", "my.pdf"]
 
 
 def test_the_version_goes_into_the_files(tmp_path):
