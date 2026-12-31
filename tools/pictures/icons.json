@@ -1,14 +1,21 @@
 {
   "asked": {
-    "vi": {"ca-phe": "coffee", "tra": "tea-bag", "ly": "pint-glass", "giao-vien": "chalkboard-teacher", "ky-su": "hard-hat"},
-    "zh": {"noodle-bowl": "bowl-food", "ten-yuan": "currency-cny", "chili": "pepper", "water": "pint-glass", "teacher": "chalkboard-teacher", "friends": "users", "tea": "tea-bag", "bowl": "bowl-steam"},
-    "en": {"cook": "chef-hat", "bus-driver": "steering-wheel", "teacher": "chalkboard-teacher", "student": "student", "office": "building-office", "coffee": "coffee", "tea": "tea-bag", "soup": "bowl-steam", "egg": "egg"},
-    "ja": {"word-e": "image", "word-mizu": "pint-glass", "word-ocha": "tea-bag", "word-koohii": "coffee", "word-biiru": "beer-stein", "word-onna": "gender-female", "word-otoko": "gender-male"},
+    "vi": {"ca-phe": "coffee", "tra": "tea-bag", "ly": "pint-glass", "giao-vien": "chalkboard-teacher", "ky-su": "hard-hat", "sua-dac": "own/condensed-milk", "da": "own/ice-glass", "duong": "own/sugar-bowl", "banh-mi": "own/banh-mi", "ao-dai": "own/ao-dai", "banh-tet": "own/banh-tet", "li-xi": "own/li-xi"},
+    "zh": {"noodle-bowl": "bowl-food", "ten-yuan": "currency-cny", "chili": "pepper", "water": "pint-glass", "teacher": "chalkboard-teacher", "friends": "users", "tea": "tea-bag", "bowl": "bowl-steam", "soy-milk": "own/soy-milk", "lift": "elevator", "traffic-light": "tabler/traffic-lights", "fridge": "tabler/fridge"},
+    "en": {"cook": "chef-hat", "bus-driver": "steering-wheel", "teacher": "chalkboard-teacher", "student": "student", "office": "building-office", "coffee": "coffee", "tea": "tea-bag", "soup": "bowl-steam", "egg": "egg", "sandwich": "lucide/sandwich"},
+    "ja": {"word-e": "image", "word-mizu": "pint-glass", "word-ocha": "tea-bag", "word-koohii": "coffee", "word-biiru": "beer-stein", "word-onna": "gender-female", "word-otoko": "gender-male", "word-gyuunyuu": "lucide/milk", "word-yu": "own/hot-water"},
     "eo": {"word-kato": "cat", "word-urbo": "city", "word-dentisto": "tooth", "word-postisto": "mailbox", "word-muzikisto": "music-notes", "word-kafo": "coffee", "word-teo": "tea-bag", "word-kuko": "cake", "word-supo": "bowl-steam"},
-    "la": {"word-aqua": "drop", "word-vir": "gender-male", "word-femina": "gender-female", "word-nauta": "anchor", "word-panis": "bread", "word-caseus": "cheese", "word-vinum": "wine", "word-as": "coin", "word-corvus": "la/body-albus"},
-    "sjn": {"word-suithlas": "tea-bag", "word-bast": "bread", "word-nen": "pint-glass", "word-cur": "cheese"}
+    "la": {"word-aqua": "drop", "word-vir": "gender-male", "word-femina": "gender-female", "word-nauta": "anchor", "word-panis": "bread", "word-caseus": "cheese", "word-vinum": "wine", "word-as": "coin", "word-corvus": "la/body-albus", "word-malum": "lucide/apple", "word-gallus": "own/cock", "word-oliva": "own/olive", "word-mel": "own/honey-jar"},
+    "sjn": {"word-suithlas": "tea-bag", "word-bast": "bread", "word-nen": "pint-glass", "word-cur": "cheese", "word-gli": "own/honey-spoon"},
+    "ko": {"word-uyu": "lucide/milk", "word-banana": "tabler/banana", "word-oi": "own/cucumber", "word-sagwa": "lucide/apple"}
   },
   "icons": {
+    "elevator": {"en": "the doors of a lift", "vi": "cửa thang máy", "zh": "电梯门"},
+    "tabler/traffic-lights": {"en": "a traffic light", "vi": "đèn giao thông", "zh": "红绿灯"},
+    "tabler/fridge": {"en": "a fridge", "vi": "một cái tủ lạnh", "zh": "一台冰箱"},
+    "own/ao-dai": {"en": "an áo dài, the long dress of Vietnam", "vi": "một chiếc áo dài", "zh": "一件奥黛，越南的长衣"},
+    "own/banh-tet": {"en": "a long roll of sticky rice in leaves, and a slice of it", "vi": "một đòn bánh tét và một khoanh đã cắt", "zh": "一条越南粽子和切下来的一片"},
+    "own/li-xi": {"en": "an envelope for lucky money", "vi": "một bao lì xì", "zh": "一个红包"},
     "coffee": {"en": "a hot cup of coffee", "vi": "một tách cà phê nóng", "zh": "一杯热咖啡"},
     "tea-bag": {"en": "a tea bag", "vi": "một túi trà", "zh": "一个茶包"},
     "pint-glass": {"en": "a glass of water", "vi": "một ly nước", "zh": "一杯水"},
@@ -157,6 +164,21 @@
     "users-three": {"en": "three people", "vi": "ba người", "zh": "三个人"},
     "baby": {"en": "the face of a baby", "vi": "mặt em bé", "zh": "婴儿的脸"},
     "soccer-ball": {"en": "a football", "vi": "một quả bóng đá", "zh": "一个足球"},
-    "stethoscope": {"en": "a stethoscope", "vi": "ống nghe của bác sĩ", "zh": "听诊器"}
+    "stethoscope": {"en": "a stethoscope", "vi": "ống nghe của bác sĩ", "zh": "听诊器"},
+    "lucide/apple": {"en": "an apple", "vi": "một quả táo", "zh": "一个苹果"},
+    "lucide/milk": {"en": "a bottle of milk", "vi": "một chai sữa", "zh": "一瓶牛奶"},
+    "lucide/sandwich": {"en": "a sandwich", "vi": "một cái bánh sandwich", "zh": "一个三明治"},
+    "tabler/banana": {"en": "a banana", "vi": "một quả chuối", "zh": "一根香蕉"},
+    "own/cucumber": {"en": "a cucumber and a slice of it", "vi": "một quả dưa chuột và một lát dưa", "zh": "一根黄瓜和一片黄瓜"},
+    "own/condensed-milk": {"en": "a can of thick sweet milk that runs over the edge", "vi": "một lon sữa đặc, sữa chảy qua miệng lon", "zh": "一罐炼乳，炼乳从罐口流下来"},
+    "own/ice-glass": {"en": "a glass with ice cubes", "vi": "một ly nước có đá viên", "zh": "一杯加冰块的水"},
+    "own/sugar-bowl": {"en": "a bowl with cubes of sugar", "vi": "một hũ đường viên", "zh": "一碗方糖"},
+    "own/banh-mi": {"en": "a filled bánh mì", "vi": "một ổ bánh mì kẹp", "zh": "一个越南法棍三明治"},
+    "own/soy-milk": {"en": "a glass of soy milk and a soybean pod", "vi": "một ly sữa đậu nành và một quả đậu nành", "zh": "一杯豆浆和一个豆荚"},
+    "own/hot-water": {"en": "a tub of hot water with steam", "vi": "một bồn nước nóng bốc hơi", "zh": "一桶冒着热气的热水"},
+    "own/cock": {"en": "a cock from the side", "vi": "một con gà trống nhìn từ bên cạnh", "zh": "一只公鸡的侧面"},
+    "own/olive": {"en": "two olives with leaves", "vi": "hai quả ô liu có lá", "zh": "两颗带叶子的橄榄"},
+    "own/honey-jar": {"en": "a jar of honey", "vi": "một hũ mật ong", "zh": "一罐蜂蜜"},
+    "own/honey-spoon": {"en": "an open jar of honey with a spoon", "vi": "một hũ mật ong mở nắp có cái thìa", "zh": "一罐打开的蜂蜜，里面有一把勺子"}
   }
 }

@@ -6,7 +6,8 @@ usage:
   python records.py icons OUT [--set FOLDER]
 
 `people` takes the files of avatars.mjs in DRAWN and the drawings in animals/. It cuts each body to its drawing.
-`icons` takes the icons of the words in icons.json from the installed package of Phosphor.
+`icons` takes the icons of the words in icons.json from the installed package of Phosphor, and the icons that Phosphor
+does not have from the folder icons/. Such an icon has the name of its set, as lucide/apple or own/olive.
 A record NAME.yaml stands next to each NAME.svg: who made it, the licence, the changes, and a text for people who
 do not see the picture, in English, Vietnamese and Chinese.
 """
@@ -37,6 +38,16 @@ PHOSPHOR = {
     "licence_url": "https://github.com/phosphor-icons/core/blob/main/LICENSE",
     "made_with": "@phosphor-icons/core 2.1.1, regular",
 }
+LUCIDE = {
+    "author": "Lucide Icons and Contributors", "source": "https://github.com/lucide-icons/lucide", "licence": "ISC",
+    "licence_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE", "made_with": "lucide-static 1.97.0",
+}
+TABLER = {
+    "author": "Paweł Kuna", "source": "https://github.com/tabler/tabler-icons", "licence": "MIT",
+    "licence_url": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+    "made_with": "@tabler/icons 3.64.0, outline",
+}
+SETS = {"lucide": ("Lucide", LUCIDE), "tabler": ("Tabler", TABLER), "own": ("Drawing", OWN)}
 FEELING = {
     "normal": {"en": "", "vi": "", "zh": ""},
     "happy": {"en": " The face is happy.", "vi": " Vẻ mặt vui.", "zh": "表情高兴。"},
@@ -82,8 +93,21 @@ OWN_PARTS = {
     "apron": "own drawing of an apron", "glasses-up": "own drawing of glasses on the hair",
     "headphones": "own drawing of headphones", "helmet": "own drawing of a bicycle helmet",
     "motor-helmet": "own drawing of a helmet", "mask": "own drawing of a mask", "towel": "own drawing of a towel",
-    "pencil": "own drawing of a pencil", "station-cap": "own drawing of a cap", "sun-hat": "own drawing of a hat",
-    "stethoscope": "own drawing of a stethoscope",
+    "pencil": "own drawing of a pencil", "pencil-ear": "own drawing of a pencil",
+    "station-cap": "own drawing of a cap", "sun-hat": "own drawing of a hat",
+    "stethoscope": "own drawing of a stethoscope", "bow-tie": "own drawing of a bow tie",
+    "earrings": "own drawing of an earring", "badge": "own drawing of a badge", "oil": "own drawing of a stain",
+    "necklace": "own drawing of a necklace", "headphones-neck": "own drawing of headphones",
+    "cloth": "own drawing of a cloth", "popcorn": "own drawing of popcorn", "baby": "own drawing of a baby",
+    "guitar": "own drawing of a guitar", "accordion": "own drawing of an accordion",
+    "microphone": "own drawing of a microphone", "tape": "own drawing of a measuring tape",
+    "strap": "own drawing of a strap", "spoon": "own drawing of a spoon", "scarf-striped": "own drawing of a scarf",
+    "brooch": "own drawing of a brooch", "plait": "own drawing of a plait", "plait-light": "own drawing of a plait",
+    "headband": "own drawing of a hair band", "strand": "own drawing of a white strand",
+    "cord": "own drawing of a cord", "sunglasses-up": "own drawing of sunglasses on the hair",
+    "hat-brim": "own drawing of a hat", "paper-cap": "own drawing of a paper cap",
+    "stubble": "own drawing of a short beard",
+    "freckles": "own drawing of freckles",
 }
 
 
@@ -108,11 +132,13 @@ def changes(person):
     parts, mine = person["parts"], person.get("own", [])
     found = [
         ("light" in person, "hair white with a black line"),
+        ("darkHat" in person, "the cap in black"),
         ("lightBeard" in person, "beard white with a black line"),
         ("child" in person, "smaller body and a lower face for a child"),
         ("size" in person, "drawn in another size"),
         (f"hair-{parts['hair']}" in data("own.json"), "own drawing of the head"),
         (f"body-{parts['body']}" in data("own.json"), "own drawing of the clothes"),
+        (f"eyes-{parts.get('eyes')}" in data("own.json"), "own drawing of the eyes"),
         *((True, text) for text in sorted({OWN_PARTS[name] for name in mine}, reverse=True)),
         ("glasses" in parts, "brows moved up"),
     ]
@@ -167,15 +193,32 @@ def icon_alt(icon):
     return {"en": f"Icon: {words['en']}.", "vi": f"Biểu tượng: {words['vi']}.", "zh": f"图标：{words['zh']}。"}
 
 
+def fit(svg):
+    """An icon of 24 units with a line of 2 in the size of Phosphor: 256 units, a line of 16 and an edge of 24."""
+    paths = re.sub(r"\s*\n\s*", "", svg[svg.index(">", svg.index("<svg")) + 1:svg.rindex("</svg>")])
+    paths = re.sub(r'<path stroke="none" d="M0 0h24v24H0z" fill="none" ?/>', "", paths)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" stroke="currentColor" '
+            'stroke-linecap="round" stroke-linejoin="round"><g transform="translate(12.8 12.8) scale(9.6)" '
+            f'stroke-width="1.667">{paths}</g></svg>\n')
+
+
 def icons(out, folder, day=None):
     table, folder = data("icons.json"), pathlib.Path(folder)
     wanted = [(language, name, icon) for language, names in table["asked"].items() for name, icon in names.items()]
-    wanted += [("all", f"icon-{icon}", icon) for icon in table["icons"]]
+    wanted += [("all", f"icon-{icon.rpartition('/')[2]}", icon) for icon in table["icons"]]
     for language, name, icon in wanted:
-        if "/" in icon:     # a drawing of our own, as la/body-albus
-            who, stem = icon.split("/")
+        set_, _, stem = icon.rpartition("/")
+        if set_ in SETS:
+            title, origin = SETS[set_]
+            svg = (HERE / "icons" / f"{icon}.svg").read_text(encoding="utf-8")
+            change = "None, a new drawing"
+            if origin != OWN:
+                svg, change = fit(svg), "Size and line as the other icons"
+            write(out, language, name, svg, day, title=f"{title}: {stem}", alt=icon_alt(icon), origin=origin,
+                  change=change, role="icon")
+        elif set_:     # a drawing of our own, as la/body-albus
             kind, animal, mood = split(stem)
-            person = data("people.json")[f"{who}/{animal}"]
+            person = data("people.json")[f"{set_}/{animal}"]
             svg = (HERE / "animals" / f"{icon}.svg").read_text(encoding="utf-8")
             write(out, language, name, crop(svg), day, title=f"Drawing: {person['name']['en']}",
                   alt=describe(person, mood), origin=OWN, change=changes(person), role="icon")
