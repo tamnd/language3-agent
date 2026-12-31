@@ -37,6 +37,7 @@ Write the person into `people.json`. The key is the language of the book, a slas
 - `lightBeard` makes the beard white in the same way. `darkHat` makes the cap (`"hair": "hat"`) black.
 - `own` adds parts from `own.json`, as `apron`, `glasses-up` (glasses on the hair) or `helmet`. Lines of age are `lines`, `cheeks` (only at the mouth) and `eye-lines` (only at the eye). `LAYER` in `avatars.mjs` says where each part lies, and `OWN_PARTS` in `records.py` names it in the record. Write a new part in all three files. A part with a name as `hair-bald`, `body-tunic` or `eyes-closed` takes the place of a part of the set: write `"hair": "bald"` in `parts`.
 - `child` makes the body narrow and puts the face lower in the head. `size` makes the whole person smaller or larger, as 0.8 for a child.
+- `same` names the other entry when one person has two names in a book, as `en/daughter` and `en/hazel`. Both get the same drawing.
 - `moods` changes a part for one mood of this person.
 
 Then make the sheet and look at it in the size of the book. Two people in one book must be different in the hair and in the clothes, because the reader sees a head of 13 mm. Draw a person and not a type: no part may make fun of a people. When the set has nothing that fits, take neutral clothes.

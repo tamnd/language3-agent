@@ -121,6 +121,7 @@ OWN_PARTS = {
     "mug": "own drawing of a hot mug", "cards": "own drawing of a hand of playing cards",
     "clapper": "own drawing of a clapperboard", "reel": "own drawing of a reel of film",
     "buns": "own drawing of a basket of bread rolls",
+    "overalls": "own drawing of work trousers with a bib", "goat": "own drawing of the head of a goat",
     "parcel": "own drawing of a parcel with string", "rose": "own drawing of a rose behind the ear",
     "hard-hat": "own drawing of a safety helmet", "dust": "own drawing of dust", "mango": "own drawing of a mango",
     "clock": "own drawing of an alarm clock", "plaits": "own drawing of two plaits with bows",
