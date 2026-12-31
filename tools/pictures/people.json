@@ -1195,6 +1195,12 @@
     "look": {"en": "a man of about 45 with smooth black hair, a black and white jacket and a wide smile, who waves", "vi": "người đàn ông khoảng 45 tuổi, tóc đen chải mượt, mặc áo khoác đen trắng, cười rất tươi, đang vẫy tay", "zh": "四十五岁左右的男人，黑发油亮，穿黑白外套，满脸笑容，正在招手"},
     "parts": {"hair": "19", "body": "10", "nose": "05", "brows": "12", "eyes": "05", "lips": "25", "gesture": "waveLongArm"}
   },
+  "ko/geumhui": {
+    "name": {"en": "금희", "vi": "금희", "zh": "금희"},
+    "look": {"en": "a cook of about 42 with black hair in a quick knot, a work shirt, an apron and a big spoon", "vi": "chị đầu bếp khoảng 42 tuổi, tóc đen búi vội, mặc áo sơ mi, đeo tạp dề, cầm cái muôi to", "zh": "四十二岁左右的女厨师，黑发随便盘起，穿工作衬衫，系围裙，拿着大勺子"},
+    "parts": {"hair": "57", "body": "14", "nose": "13", "brows": "07", "eyes": "05", "lips": "21"},
+    "own": ["apron", "spoon"]
+  },
   "es/ha": {
     "name": {"en": "Hà", "vi": "Hà", "zh": "Hà"},
     "look": {"en": "a woman of about 27 with straight black hair, large headphones and a hooded jumper", "vi": "người phụ nữ khoảng 27 tuổi, tóc đen thẳng, đeo tai nghe lớn, mặc áo có mũ", "zh": "二十七岁左右的女人，黑色直发，戴大耳机，穿连帽衫"},
