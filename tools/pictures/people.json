@@ -1115,7 +1115,7 @@
   },
   "sjn/lam": {
     "name": {"en": "the echo", "vi": "tiếng vọng", "zh": "回声"},
-    "look": {"en": "a hill with a friendly face, with small trees on its slopes and mist at its foot, and its voice goes out on both sides", "vi": "ngọn đồi có khuôn mặt thân thiện, trên sườn có mấy cái cây nhỏ, dưới chân có sương mù, tiếng vang ra hai bên", "zh": "长着友善笑脸的小山，山坡上有几棵小树，山脚有雾，声音向两边传开"}
+    "look": {"en": "a hill with a friendly face and one tree on its slope, and its voice goes out over the land", "vi": "ngọn đồi có khuôn mặt thân thiện, bên sườn có một cái cây, tiếng vang đi xa", "zh": "长着友善笑脸的小山，山坡上有一棵树，声音传向远方"}
   },
   "ko/mai": {
     "name": {"en": "Mai", "vi": "Mai", "zh": "Mai"},
