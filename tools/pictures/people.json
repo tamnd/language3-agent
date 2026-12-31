@@ -1407,6 +1407,18 @@
     "name": {"en": "Capitán, a parrot", "vi": "Capitán, con vẹt", "zh": "鹦鹉 Capitán"},
     "look": {"en": "a proud parrot with a big dark beak and a crest", "vi": "con vẹt kiêu hãnh, mỏ to sẫm màu, có mào", "zh": "一只神气的鹦鹉，深色的大嘴，头上有冠羽"}
   },
+  "es/arquitecto": {
+    "name": {"en": "the architect", "vi": "kiến trúc sư", "zh": "建筑师"},
+    "look": {"en": "a man of about 40 with neat dark hair, a full beard, round glasses, a pencil behind his ear and a rolled plan", "vi": "người đàn ông khoảng 40 tuổi, tóc sẫm màu gọn gàng, râu rậm, đeo kính tròn, bút chì cài sau tai, cầm cuộn bản vẽ", "zh": "四十岁左右的男人，深色头发整齐，满脸胡子，戴圆眼镜，耳后夹着铅笔，拿着卷起来的图纸"},
+    "parts": {"hair": "18", "body": "16", "nose": "02", "brows": "12", "eyes": "05", "lips": "21", "glasses": "11", "beard": "02"},
+    "own": ["pencil-ear", "plan"]
+  },
+  "es/tere": {
+    "name": {"en": "Tere", "vi": "Tere", "zh": "Tere"},
+    "look": {"en": "a woman of about 49 with short dark hair and glasses on a cord, who raises a finger", "vi": "người phụ nữ khoảng 49 tuổi, tóc sẫm màu ngắn, đeo kính có dây, giơ một ngón tay", "zh": "四十九岁左右的女人，深色短发，戴挂绳眼镜，竖着一根手指"},
+    "parts": {"hair": "04", "body": "13", "nose": "05", "brows": "04", "eyes": "05", "lips": "22", "glasses": "08", "gesture": "pointLongArm"},
+    "own": ["cord", "eye-lines"]
+  },
   "all/cat": {
     "name": {"en": "a cat", "vi": "một con mèo", "zh": "猫"},
     "look": {"en": "a white cat with black ears and a black spot", "vi": "con mèo trắng, tai đen, có đốm đen", "zh": "一只白猫，黑耳朵，身上有黑斑"}

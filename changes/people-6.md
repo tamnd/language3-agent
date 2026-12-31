@@ -5,3 +5,4 @@
 - Added: The drawings of people of the English books: the airline agent, the tourist, Vy and the check-in machine.
 - Added: The drawings of people of the Chinese books: the manager.
 - Added: The drawings of people of the Esperanto books: Ama.
+- Added: The drawings of people of the Spanish books: Tere and the architect.
