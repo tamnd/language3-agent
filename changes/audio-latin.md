@@ -1,0 +1,2 @@
+- Fixed: In the audio tool, a Latin, Esperanto or Sindarin line that ends in a consonant no longer has a vowel after it, so *est* does not sound like *esti*.
+- Fixed: The audio tool makes a Latin or Sindarin diphthong as long as a long vowel.

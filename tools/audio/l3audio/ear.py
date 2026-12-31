@@ -1,7 +1,16 @@
-"""Listen to a clip with Whisper: what did it say, and when did each word start and end."""
+"""Listen to a clip with Whisper: what did it say, and when did each word start and end.
 
+`python -m l3audio.ear` listens for another computer: one JSON object for each line, in and out. See `FarEar`.
+"""
+
+import base64
+import json
 import os
 import re
+import shlex
+import subprocess
+import sys
+import time
 import unicodedata
 
 EAR = os.environ.get("L3_EAR", "deepdml/faster-whisper-large-v3-turbo-ct2")
@@ -194,6 +203,13 @@ def cut_pieces(texts, pieces):
     return out
 
 
+def at_16k(x48):
+    import numpy as np
+    import soxr
+
+    return soxr.resample(np.asarray(x48, dtype=np.float32), 48000, 16000)
+
+
 class Ear:
     def __init__(self):
         from faster_whisper import WhisperModel
@@ -202,12 +218,13 @@ class Ear:
 
     def listen(self, x48, language, text="", whole=False):
         """x48 is a clip at 48 kHz, up to 29 s. Return what Whisper hears and the times of the words of `text`."""
+        return self.listen16(at_16k(x48), language, text, whole)
+
+    def listen16(self, x, language, text="", whole=False):
         import numpy as np
-        import soxr
         from faster_whisper.audio import pad_or_trim
         from faster_whisper.tokenizer import Tokenizer
 
-        x = soxr.resample(np.asarray(x48, dtype=np.float32), 48000, 16000)
         x = np.concatenate([np.zeros(3200, dtype=np.float32), x])  # Whisper is not good at a clip that starts at once
         m = self.m
         features = m.feature_extractor(x)
@@ -253,6 +270,76 @@ class Ear:
             score.append(float(np.sum(np.log(np.maximum(p, 1e-9)))))
         share = np.exp(np.array(score) - max(score))
         return dict(zip(options, (share / share.sum()).tolist(), strict=False))
+
+
+class FarEar:
+    """Whisper on another computer. `command` starts `python -m l3audio.ear` there, for example with ssh."""
+
+    def __init__(self, command, tries=40, wait=30):
+        self.command, self.tries, self.wait = shlex.split(command), tries, wait
+        self.p = self.sound = None
+
+    def ask(self, **job):
+        """The answer to one question. When the other computer stops, for example because its memory is full, wait."""
+        for k in range(self.tries):
+            if k:
+                time.sleep(self.wait)
+            new = self.p is None or self.p.poll() is not None
+            if new:
+                self.p = subprocess.Popen(self.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+            try:
+                if new and "options" in job and self.sound:
+                    self.say(self.sound)  # it chooses for the last clip, so it must hear this clip again
+                answer = self.say(job)
+            except (BrokenPipeError, EOFError):
+                self.p.kill()
+                self.p.wait()
+                continue
+            if "error" in answer:
+                raise RuntimeError(f"ear: {answer['error']}")
+            return answer["answer"]
+        raise SystemExit("the ear on the other computer does not answer")
+
+    def say(self, job):
+        self.p.stdin.write(json.dumps(job, ensure_ascii=False) + "\n")
+        self.p.stdin.flush()
+        line = self.p.stdout.readline()
+        if not line:
+            raise EOFError
+        return json.loads(line)
+
+    def listen(self, x48, language, text="", whole=False):
+        import numpy as np
+
+        x = (np.clip(at_16k(x48), -1, 1) * 32767).astype("<i2").tobytes()
+        self.sound = dict(sound=base64.b64encode(x).decode(), language=language, text=text, whole=whole)
+        return self.ask(**self.sound)
+
+    def choose(self, language, options):
+        return self.ask(language=language, options=options)
+
+
+def open_ear():
+    command = os.environ.get("L3_EAR_COMMAND")
+    return FarEar(command) if command else Ear()
+
+
+def serve(ear, lines, out):
+    """Answer the questions of a `FarEar`."""
+    for line in lines:
+        job = json.loads(line)
+        try:
+            if "options" in job:
+                answer = ear.choose(job["language"], job["options"])
+            else:
+                import numpy as np
+
+                x = np.frombuffer(base64.b64decode(job["sound"]), dtype="<i2").astype(np.float32) / 32767
+                answer = ear.listen16(x, job["language"], job["text"], job["whole"])
+            reply = {"answer": answer}
+        except Exception as e:
+            reply = {"error": f"{type(e).__name__}: {e}"}
+        print(json.dumps(reply, ensure_ascii=False), file=out, flush=True)
 
 
 VI_ALL = ["", "\u0300", "\u0301", "\u0309", "\u0323"]
@@ -334,3 +421,7 @@ def words_of(text, pieces, language, known=None, speech=(0.0, 1e9)):
     if done:
         done[0][1] = round(start, 3) if done[0][1] < start + 0.35 else done[0][1]
     return done
+
+
+if __name__ == "__main__":
+    serve(Ear(), sys.stdin, sys.stdout)

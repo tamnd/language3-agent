@@ -3,6 +3,8 @@
 import pathlib
 import sys
 
+import pytest
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from l3audio import ear, phones
@@ -62,3 +64,46 @@ def test_sounds_of_a_language_that_whisper_does_not_know():
     assert ear.sound_error("ˈɡraːtɪa", "ɡ r a t i ɑː") == (0, 6)
     assert ear.sound_error("tʃu", "tʃ uː")[0] == 0
     assert ear.sound_error("ˈkaweː", "k aː w e d") == (1, 4)  # one more sound at the end is a fault
+
+
+FAR = """
+import sys
+sys.path.insert(0, {folder!r})
+from l3audio import ear
+class Fake:
+    def choose(self, language, options):
+        return {{o: len(o) / 4 for o in options}}
+    def listen16(self, x, language, text, whole):
+        return [f"{{len(x)}} {{x.max():.2f}} {{language}} {{text}} {{whole}}", []]
+ear.serve(Fake(), sys.stdin, sys.stdout)
+"""
+
+
+def far(tmp_path):
+    script = tmp_path / "far.py"
+    script.write_text(FAR.format(folder=str(pathlib.Path(__file__).resolve().parents[1])))
+    return ear.FarEar(f"{sys.executable} {script}", tries=2, wait=0)
+
+
+def test_the_ear_on_another_computer_answers(tmp_path):
+    e = far(tmp_path)
+    assert e.choose("vi", ["cô", "cổ"]) == {"cô": 0.5, "cổ": 0.5}
+    with pytest.raises(RuntimeError, match="TypeError"):  # a mistake there does not stop it
+        e.choose("vi", [1])
+    assert e.choose("vi", ["má"]) == {"má": 0.5}
+    e.p.kill()  # the other computer had no memory left: the tool starts the ear again
+    e.p.wait()
+    assert e.choose("vi", ["má"]) == {"má": 0.5}
+
+
+def test_an_ear_that_never_answers_stops_the_run():
+    with pytest.raises(SystemExit):
+        ear.FarEar(f"{sys.executable} -c pass", tries=2, wait=0).choose("vi", ["má"])
+
+
+def test_a_clip_goes_to_the_other_computer(tmp_path):
+    numpy = pytest.importorskip("numpy")
+    pytest.importorskip("soxr")
+    heard, words = far(tmp_path).listen(numpy.full(48000, 0.5), "vi", "Dạ")
+    assert heard.startswith("16000 0.5") and heard.endswith("vi Dạ False")
+    assert words == []

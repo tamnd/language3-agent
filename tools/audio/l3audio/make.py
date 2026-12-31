@@ -143,7 +143,7 @@ class Maker:
     def listen(self, x, line):
         if line["language"] not in HEARS:
             return self.listen_to_sounds(x, line), []
-        self.ear = self.ear or hearing.Ear()
+        self.ear = self.ear or hearing.open_ear()
         text, language = spoken(line), line["language"]
         heard, pieces = self.ear.listen(x, language, text)
         if hearing.error(text, heard, language) > 0:  # look again with a longer window before the voice gets the blame
@@ -210,6 +210,8 @@ class Maker:
                 got["error"] = round(
                     min(got["error"], 1 - share if share < max(self.chosen.values()) else 0.1 * (1 - share)), 3
                 )
+            if answer.get("signs"):  # the engine knows the times of its syllables better than Whisper
+                pieces = [(c, s - cut, e - cut) for c, s, e in answer["signs"]]
             got["words"] = hearing.words_of(text, pieces, line["language"], line.get("words"), (a, b))
         if line["language"] in phones.RULES:
             got["words"] = [
@@ -324,7 +326,7 @@ class Maker:
         quiet = np.zeros(int(REST * sound.RATE))
         x = np.concatenate([part for c in group for part in (c[-1]["x"], quiet)])
         texts = [spoken(c[1]) for c in group]
-        self.ear = self.ear or hearing.Ear()
+        self.ear = self.ear or hearing.open_ear()
         heard, pieces = self.ear.listen(x, language, ("" if language in ("zh", "ja") else " ").join(texts))
         wrong = hearing.by_line(texts, heard, language)
         at = 0.0

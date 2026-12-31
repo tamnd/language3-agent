@@ -1,0 +1,2 @@
+- Added: The audio tool can use Whisper on another computer: set `L3_EAR_COMMAND`. It waits and starts Whisper again when that computer has no memory left.
+- Fixed: The audio tool uses the reading of the lesson for each Chinese line, also with a name in it, and takes the times of the Chinese words from the voice itself.
