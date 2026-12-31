@@ -72,12 +72,15 @@ As the engine of `lhb voice`:
 lhb voice --engine "sh /path/to/l3audio.sh say"
 ```
 
+A voice of Kokoro or of Kitten TTS can be a mixture of voices, as `seoyeon:0.5+ja/yuki:0.5`. The numbers are the shares, and `ja/` takes a voice from another language. So a cast can have more people than the engine has voices. The mixture has no real speaker.
+
 ## The files
 
 | File | What it does |
 | --- | --- |
 | `voices.json` | the engines, the voices, their licences, and which person has which voice |
 | `l3audio/phones.py` | the sounds of Latin, Esperanto and Sindarin from the letters |
+| `l3audio/spelling.py` | the sounds of Spanish, Portuguese, French, Italian, German, Hindi and Korean, from espeak-ng |
 | `l3audio/make.py` | the clips: up to four takes, the best one stays; the checks; the cache |
 | `l3audio/ear.py` | what Whisper and the model of sounds hear, against the text |
 | `l3audio/sound.py` | loudness, limiter, ends, pace, files |
@@ -119,6 +122,7 @@ The code has the licence of the repository. The audio is CC BY-SA 4.0, and comme
 | [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) | Vietnamese | Apache-2.0 | Apache-2.0 | The page says that the speakers agreed, and that commercial use of the audio is permitted. It does not name the data |
 | [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) | English, Japanese, Latin, Esperanto, Sindarin | Apache-2.0 | Apache-2.0 | The page says: only data that is free or has a permissive licence, and sound from other speech engines. Two parts need a credit: Koniwa (CC BY 3.0) and SIWIS (CC BY 4.0) |
 | [Kokoro-82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) | Chinese | Apache-2.0 | Apache-2.0 | The page says that LongMaoData gave the recordings of 100 speakers |
+| [Kitten TTS 2 Mini](https://huggingface.co/KittenML/kitten-tts-2-mini) | Korean, Spanish, Portuguese, French, German, Italian, Hindi | Apache-2.0 | Apache-2.0 | The page does not say from whom the voices come. It names no real person. The list of symbols in `spelling.py` comes from the package `kittenml` (Apache-2.0) |
 | [Irodori-TTS v5 Small](https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized) | Japanese | MIT | MIT | This tool designs each voice from a description in words, so it is the voice of no real person |
 | [wav2vec2 XLSR-53 espeak](https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft) | the check only | Apache-2.0 | Apache-2.0 | |
 | [Whisper large-v3-turbo](https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2) | the check only | MIT | MIT | |

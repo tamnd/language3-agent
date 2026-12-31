@@ -1,0 +1,1 @@
+- Added: The audio tool speaks Korean, Spanish, Portuguese, French, German, Italian and Hindi with Kitten TTS 2 Mini or Kokoro. Both engines are free and run without a graphics card.

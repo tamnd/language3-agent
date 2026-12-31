@@ -20,7 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 import numpy as np
 import soundfile
 import torch
-from l3audio import phones, sound
+from l3audio import phones, sound, spelling
 
 RATE = 24000
 FRAME = 600  # samples for each frame of the length model
@@ -497,6 +497,8 @@ def speak(job):
         words, tokens, shown, beats, question = japanese(job)
     elif language == "zh":
         shown = chinese(job["text"], job.get("reading"), job.get("words"))
+    elif language in spelling.VOICE:
+        shown = spelling.sounds(job.get("reading") or job["text"], language)
     else:
         shown = english(job.get("reading") or job["text"], voice.startswith("b"))
         if job.get("ipa"):

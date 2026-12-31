@@ -9,19 +9,20 @@ import subprocess
 import tempfile
 
 from . import ear as hearing
-from . import phones, pitch, sound
+from . import phones, pitch, sound, spelling
 
 VERSION = "5"
 HOME = pathlib.Path(__file__).resolve().parents[1]
-HEARS = {"vi", "en", "zh", "ja"}  # the languages in which Whisper is a fair judge here
+HEARS = {"vi", "en", "zh", "ja", *spelling.VOICE}  # the languages in which Whisper is a fair judge here
 TAKES = int(os.environ.get("L3_TAKES", "4"))
 
 # The pace that a natural clip must not go over: letters for each second of speech (for zh characters, for ja beats).
 FASTEST = {"vi": 13.0, "en": 15.0, "zh": 4.6, "ja": 7.5, "la": 13.0, "eo": 13.0, "sjn": 13.0}
-SLOW = {"vi": 0.80, "en": 0.78, "zh": 0.78, "ja": 0.78, "la": 0.78, "eo": 0.78, "sjn": 0.78}
+FASTEST |= {"es": 14.0, "pt": 14.0, "fr": 14.0, "it": 14.0, "de": 14.0, "hi": 10.0, "ko": 5.5}
+SLOW = {k: 0.80 if k == "vi" else 0.78 for k in FASTEST}
 # Whisper looks at a piece of 30 s, also for a clip of 2 s. So it first hears about ten lines in one look. A line with
 # fewer units than this gets its own look, because the other lines would help Whisper to guess it.
-TOGETHER = {"vi": 3, "en": 3, "zh": 4, "ja": 6}
+TOGETHER = {"zh": 4, "ja": 6, "ko": 6}  # 3 for the languages with words
 SURE = 8  # with fewer sounds than this, two wrong ones say little about the voice: the record says "unsure"
 REST, LONGEST = 0.8, 28.0  # seconds between two lines of a look, and the length of a look
 NOTE = "Synthetic voice. A program checked it. No person has listened to it for this record."
@@ -80,7 +81,8 @@ class Engines:
 def spoken(line):
     """The words that the voice says. For Japanese and Chinese the text stays and the reading only corrects it."""
     r = line.get("reading")
-    return r if isinstance(r, str) and line["language"] not in ("ja", "zh") else line["text"]
+    text = r if isinstance(r, str) and line["language"] not in ("ja", "zh") else line["text"]
+    return spelling.tidy(text) if line["language"] in spelling.VOICE else text
 
 
 def pace(text, language, seconds):
@@ -212,6 +214,8 @@ class Maker:
                 )
             if answer.get("signs"):  # the engine knows the times of its syllables better than Whisper
                 pieces = [(c, s - cut, e - cut) for c, s, e in answer["signs"]]
+            if answer.get("signs"):  # the engine knows the times of its syllables better than Whisper
+                pieces = [(c, s - cut, e - cut) for c, s, e in answer["signs"]]
             got["words"] = hearing.words_of(text, pieces, line["language"], line.get("words"), (a, b))
         if line["language"] in phones.RULES:
             got["words"] = [
@@ -293,7 +297,7 @@ class Maker:
         for line in map(self.ready, lines):
             _, voice = self.voice_of(line)
             engine = self.reg["engines"][voice["engine"]]
-            key, least = key_of(line, voice, engine), TOGETHER.get(line["language"])
+            key, least = key_of(line, voice, engine), TOGETHER.get(line["language"], 3)
             if least and len(hearing.units(spoken(line), line["language"])) >= least and not self.made(line, key):
                 todo[key] = line, voice, engine["own_pace"]
         for slow in (False, True) if self.slow else (False,):
