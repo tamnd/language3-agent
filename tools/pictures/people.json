@@ -2020,5 +2020,15 @@
     "look": {"en": "a man of about 45 with a short beard, a small cap and a waistcoat, who shows the way", "vi": "người đàn ông khoảng 45 tuổi, râu ngắn, đội mũ nhỏ, mặc áo gi lê, giơ tay mời đi trước", "zh": "四十五岁左右的男人，短胡子，戴小帽，穿马甲，伸手请别人先走"},
     "parts": {"hair": "13", "body": "05", "nose": "19", "brows": "12", "eyes": "05", "lips": "22", "beard": "08", "gesture": "waveLongArm"},
     "own": ["cap-small"]
+  },
+  "hi/daakiyaa": {
+    "name": {"en": "the postman", "vi": "người đưa thư", "zh": "邮递员"},
+    "look": {"en": "a man of about 50 with a cap, a black moustache, a shirt with pens and a full bag", "vi": "người đàn ông khoảng 50 tuổi, đội mũ, ria mép đen, mặc áo sơ mi cài bút, đeo túi đầy thư", "zh": "五十岁左右的男人，戴帽子，留黑色小胡子，衬衫口袋里插着笔，背着满满的邮包"},
+    "parts": {"hair": "hat", "body": "25", "nose": "10", "brows": "06", "eyes": "05", "lips": "14", "beard": "10"},
+    "own": ["bag", "eye-lines"]
+  },
+  "hi/station": {
+    "name": {"en": "the station voice", "vi": "loa nhà ga", "zh": "车站广播"},
+    "look": {"en": "a loudspeaker on a pole, with waves of sound", "vi": "chiếc loa trên cột, đang phát ra tiếng", "zh": "柱子上的喇叭，正在发出声音"}
   }
 }
