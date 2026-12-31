@@ -1,0 +1,1 @@
+- Changed: `tools/project/release.py` writes the table of the books of the handbook at a release, and `update_branch.py` takes this table from main. Two branches with new books are no longer in conflict.
