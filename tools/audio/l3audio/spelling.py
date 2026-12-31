@@ -121,3 +121,60 @@ def korean_numbers(text):
     text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
     text = re.sub(r"(\d+)(\s*(?:개|잔|명|시|살|마리|병|권|장|사람|시간|그릇|달|번)(?!\d))", things, text)
     return re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="ko"), text)
+
+
+def by_word(text, reading):
+    """A reading of the whole line, as "nǐ hǎo, lǎobǎn", for each word of the line.
+
+    Without a sure match, no reading. A lesson can leave out the reading of a known sign, as in "tā吃fěn". Then the
+    word of this sign gets no reading, and the engine reads it itself.
+    """
+    import jieba
+
+    def signs(t):
+        return re.sub(r"[^\u4e00-\u9fff]", "", t)
+
+    pieces = re.findall("[\u4e00-\u9fff]|(?:(?![\u4e00-\u9fff])[^\\W\\d_])+", reading.lower())
+    parts = [x for w in pieces for x in ([w] if signs(w) else every_syllable(w))]
+    if len(parts) != len(signs(text)):
+        return None, None
+    words, out, at = [], [], 0
+    for w in jieba.lcut(text):
+        n = len(signs(w))
+        if n and n == len(w) and not signs("".join(parts[at : at + n])):
+            words.append(w)
+            out.append(" ".join(parts[at : at + n]))
+        at += n
+    return words, out
+
+
+def every_syllable(word):
+    for n in range(1, len(word) + 1):
+        parts = syllables(word, n) if n > 1 else None
+        if parts:
+            return parts
+    return [unicodedata.normalize("NFC", word)]
+
+
+def syllables(pinyin, count):
+    """Cut háishi into hái and shi, when there is exactly one good way to cut it in `count` parts."""
+    if count == 1:
+        return [pinyin.strip()]
+    flat = unicodedata.normalize("NFC", pinyin.replace("'", " ").strip())
+    if len(flat.split()) == count:
+        return flat.split()
+
+    def base(c):
+        return unicodedata.normalize("NFD", c)[0]
+
+    part = re.compile(
+        r"(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|ai|an|ao|ei|en|er|ia|ie|in|iu|ou|ua|ue|ui|un|uo|a|e|i|o|u)(?![aeiou])"
+    )
+    out = []
+    for word in flat.split():
+        plain = "".join(base(c) for c in word)
+        spans = [m.span() for m in part.finditer(plain)]
+        if "".join(plain[a:b] for a, b in spans) != plain:
+            return None
+        out += [word[a:b] for a, b in spans]
+    return out if len(out) == count else None

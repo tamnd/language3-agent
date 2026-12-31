@@ -341,12 +341,12 @@ def chinese(text, reading, words=None):
     if "z" not in M.g2p:
         M.g2p["z"] = zh.ZHG2P(version="1.1", en_callable=lambda t: english(t, False))
     if isinstance(reading, str) and reading:
-        words, reading = by_word(text, reading)
+        words, reading = spelling.by_word(text, reading)
     if words and isinstance(reading, list) and len(words) == len(reading):
         from pypinyin import Style, pinyin
 
         for w, r in zip(words, reading, strict=False):
-            parts = syllables(r.lower(), len(w))
+            parts = spelling.syllables(r.lower(), len(w))
             if parts and parts != [x[0] for x in pinyin(w, style=Style.TONE)]:
                 if len(w) > 1:
                     load_phrases_dict({w: [[x] for x in parts]})
@@ -377,68 +377,6 @@ def signs_at(text, tokens, starts):
         elif first is None:
             first = i
     return [[c, *t] for c, t in zip(signs, out, strict=True)] if len(signs) == len(out) else None
-
-
-def by_word(text, reading):
-    """A reading of the whole line, as "nǐ hǎo, lǎobǎn", for each word of the line.
-
-    Without a sure match, no reading.
-    """
-    import re
-
-    import jieba
-
-    def signs(t):
-        return re.sub(r"[^\u4e00-\u9fff]", "", t)
-
-    parts = [x for w in re.findall(r"[^\W\d_]+", reading.lower()) for x in every_syllable(w)]
-    if len(parts) != len(signs(text)):
-        return None, None
-    words, out, at = [], [], 0
-    for w in jieba.lcut(text):
-        n = len(signs(w))
-        if n and n == len(w):
-            words.append(w)
-            out.append(" ".join(parts[at : at + n]))
-        at += n
-    return words, out
-
-
-def every_syllable(word):
-    import unicodedata
-
-    for n in range(1, len(word) + 1):
-        parts = syllables(word, n) if n > 1 else None
-        if parts:
-            return parts
-    return [unicodedata.normalize("NFC", word)]
-
-
-def syllables(pinyin, count):
-    """Cut háishi into hái and shi, when there is exactly one good way to cut it in `count` parts."""
-    import re
-    import unicodedata
-
-    if count == 1:
-        return [pinyin.strip()]
-    flat = unicodedata.normalize("NFC", pinyin.replace("'", " ").strip())
-    if len(flat.split()) == count:
-        return flat.split()
-
-    def base(c):
-        return unicodedata.normalize("NFD", c)[0]
-
-    part = re.compile(
-        r"(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|ai|an|ao|ei|en|er|ia|ie|in|iu|ou|ua|ue|ui|un|uo|a|e|i|o|u)(?![aeiou])"
-    )
-    out = []
-    for word in flat.split():
-        plain = "".join(base(c) for c in word)
-        spans = [m.span() for m in part.finditer(plain)]
-        if "".join(plain[a:b] for a, b in spans) != plain:
-            return None
-        out += [word[a:b] for a, b in spans]
-    return out if len(out) == count else None
 
 
 def rests_of(tokens, starts):
