@@ -1,1 +1,3 @@
 - Added: The drawing of Seu Alcides of the Portuguese books, icons for 37 more words, and our own icons of a mango, a kurta, a table and a needle.
+- Added: More parts for a person, for example a safety helmet, a camera, two plaits, an alarm clock and stripes on the clothes.
+- Added: The drawings of people of the Vietnamese books: Chú Lộc, and a mango in the hand of Bà Sáu.

@@ -227,10 +227,10 @@
   },
   "vi/basau": {
     "name": {"en": "Bà Sáu", "vi": "Bà Sáu", "zh": "Bà Sáu"},
-    "look": {"en": "a woman of about 78 with white hair in a high knot and a plain blouse, who laughs", "vi": "bà cụ khoảng 78 tuổi, tóc trắng búi cao, mặc áo trơn, đang cười", "zh": "七十八岁左右的老太太，白发高高盘起，穿素色上衣，笑得很开心"},
+    "look": {"en": "a woman of about 78 with white hair in a high knot and a mango in her hand, who laughs", "vi": "bà cụ khoảng 78 tuổi, tóc trắng búi cao, cầm quả xoài, đang cười", "zh": "七十八岁左右的老太太，白发高高盘起，手里拿着一个芒果，笑得很开心"},
     "parts": {"hair": "48", "body": "21", "nose": "08", "brows": "12", "eyes": "closed", "lips": "25"},
     "light": true,
-    "own": ["lines"]
+    "own": ["mango", "lines"]
   },
   "vi/tram": {
     "name": {"en": "Trâm", "vi": "Trâm", "zh": "Trâm"},
@@ -253,6 +253,13 @@
   "vi/loa": {
     "name": {"en": "a loudspeaker", "vi": "cái loa", "zh": "广播喇叭"},
     "look": {"en": "a loudspeaker on a pole, with waves of sound", "vi": "cái loa trên cột, đang phát ra tiếng", "zh": "柱子上的喇叭，正发出声音"}
+  },
+  "vi/loc": {
+    "name": {"en": "Chú Lộc", "vi": "Chú Lộc", "zh": "Chú Lộc"},
+    "look": {"en": "a builder of about 52 with a helmet, a grey moustache and dust on his shirt", "vi": "người thợ xây khoảng 52 tuổi, đội mũ bảo hộ, ria mép hoa râm, áo dính bụi", "zh": "五十二岁左右的建筑工人，戴安全帽，花白小胡子，衬衫上有灰尘"},
+    "parts": {"hair": "16", "body": "13", "nose": "19", "brows": "07", "eyes": "05", "lips": "22", "beard": "10"},
+    "lightBeard": true,
+    "own": ["hard-hat", "dust", "eye-lines"]
   },
   "zh/xiaolan": {
     "name": {"en": "Xiaolan", "vi": "Tiểu Lan", "zh": "小兰"},

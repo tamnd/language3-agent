@@ -43,6 +43,8 @@ const LAYER = {
   'oil-lamp': 'clothes', 'neck-pillow': 'clothes', rope: 'clothes', 'fruit-basket': 'clothes',
   whistle: 'clothes', sheet: 'clothes', fan: 'clothes', 'neck-scarf': 'clothes', sari: 'clothes',
   umbrella: 'clothes', bag: 'clothes',
+  dust: 'clothes', mango: 'clothes', clock: 'clothes', plaits: 'clothes', stripes: 'clothes', camera: 'clothes',
+  'hard-hat': 'top', boat: 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
   loupe: 'top',
   scar: 'face',
