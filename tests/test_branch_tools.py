@@ -15,6 +15,10 @@ import update_branch as u  # noqa: E402
 import wave_issues  # noqa: E402
 
 LINK = "https://example.org/xx-from-en.pdf\n"
+TABLE = """import pathlib
+readme = pathlib.Path(__file__).parent.parent / "README.md"
+readme.write_text(readme.read_text().replace("en.pdf", "en-a1.pdf"))
+"""
 
 
 def git(folder, *args):
@@ -43,7 +47,7 @@ def repo(tmp_path):
     git(tmp_path, "checkout", "-q", "main")
     save(tmp_path, {"plan.md": "part one\n", "changes/one.md": "- Added: one.\n"}, "one (#1)")
     git(tmp_path, "rm", "-q", "changes/one.md")
-    save(tmp_path, {"README.md": LINK, "books/xx/en/a1/01.md": "unit\n"}, "release")
+    save(tmp_path, {"README.md": LINK, "scripts/books_table.py": TABLE}, "release")
     git(tmp_path, "checkout", "-q", "work")
     save(tmp_path, {"plan.md": "part two\n", "README.md": "other\n", "changes/two.md": "- Added: two.\n"}, "two")
     return tmp_path

@@ -16,6 +16,7 @@ import plan as p  # noqa: E402
 import pr  # noqa: E402
 import release  # noqa: E402
 import unit_text  # noqa: E402
+import update_branch  # noqa: E402
 
 from lhb.data import Courses  # noqa: E402
 
@@ -248,8 +249,9 @@ def test_the_result_of_a_pull_request(state, checks, result):
 
 
 def git(folder, *args):
-    setup = ["-c", "user.name=x", "-c", "user.email=x@example.invalid", "-c", "commit.gpgsign=false"]
-    subprocess.run(["git", *setup, *args], cwd=folder, check=True, capture_output=True)
+    setup = "user.name=x", "user.email=x@example.invalid", "commit.gpgsign=false", "tag.gpgsign=false"
+    options = [part for s in setup for part in ("-c", s)]
+    subprocess.run(["git", *options, *args], cwd=folder, check=True, capture_output=True)
 
 
 @pytest.fixture
@@ -325,3 +327,20 @@ def test_the_text_for_a_unit(tmp_path):
     assert " 4 words, 1 pattern, 2 sentences," in text
     with pytest.raises(ValueError, match="does not exist"):
         unit_text.text(Courses(root), "vi", "a1-u99")
+
+
+def test_the_table_of_the_books_comes_from_the_handbook(tmp_path):
+    readme = tmp_path / "README.md"
+    readme.write_text("old\n", encoding="utf-8")
+    me = ("-c", "user.name=a", "-c", "user.email=a@example.org", "-c", "commit.gpgsign=false")
+    for command in (("init", "-q"), ("add", "."), (*me, "commit", "-q", "-m", "x")):
+        update_branch.git(tmp_path, *command)
+    assert not update_branch.book_links(tmp_path)
+    script = tmp_path / "scripts/books_table.py"
+    script.parent.mkdir()
+    script.write_text(f"import pathlib\npathlib.Path({str(readme)!r}).write_text('new\\n')\n", encoding="utf-8")
+    assert update_branch.book_links(tmp_path)
+    assert readme.read_text(encoding="utf-8") == "new\n"
+    script.write_text("raise SystemExit('no table')\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="no table"):
+        update_branch.book_links(tmp_path)
