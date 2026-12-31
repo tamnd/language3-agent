@@ -3,14 +3,13 @@
 A squash merge makes one new commit on main. A branch that started from the
 merged branch then has conflicts with its own old text. The script keeps the
 file of the branch when the file of main is in the history of the branch. It
-also removes the change notes that are already in a release, and it sets the
-links to the books in the README. It never guesses: when a conflict is left,
+also removes the change notes that are already in a release, and it writes the
+table of the books in the README. It never guesses: when a conflict is left,
 it names the file, makes no commit and ends with the status 1.
 """
 
 import argparse
 import pathlib
-import re
 import subprocess
 import sys
 
@@ -25,23 +24,14 @@ def git(folder, *args, ok=(0,)):
 
 
 def book_links(folder):
-    """Give each link to a book the level that the folder `books` has. True when the README changed."""
-    root = pathlib.Path(folder)
-    readme = root / "README.md"
-    if not readme.is_file() or not (root / "books").is_dir():
+    """Let the script of the handbook write the table of the books. True when the README changed."""
+    script = pathlib.Path(folder) / "scripts" / "books_table.py"
+    if not script.is_file():
         return False
-
-    def link(m):
-        for level in ("a1", "f1"):
-            if list((root / "books" / m[1] / m[2] / level).glob("0*.md")):
-                return f"/{m[1]}-from-{m[2]}-{level}.{m[3]}"
-        return m[0]
-
-    old = readme.read_text(encoding="utf-8")
-    new = re.sub(r"/(\w+)-from-(\w+)\.(epub|pdf)", link, old)
-    if new != old:
-        readme.write_text(new, encoding="utf-8")
-    return new != old
+    done = subprocess.run((sys.executable, str(script)), capture_output=True, text=True, encoding="utf-8")
+    if done.returncode:
+        raise SystemExit(f"{script} failed\n{done.stdout[-600:]}{done.stderr[-900:]}".rstrip())
+    return bool(git(folder, "diff", "--name-only", "--", "README.md"))
 
 
 def conflicts(folder):

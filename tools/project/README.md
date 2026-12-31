@@ -63,7 +63,7 @@ GitHub joins all commits of a pull request into one commit. A branch that starte
 python3 tools/project/update_branch.py ../language3-handbook
 ```
 
-The script keeps the file of the branch only when the file of main is in the history of the branch. It removes change notes that are in a release, and it sets the links to the books in the README. When a conflict has no clear answer, it names the file and makes no commit. It pushes nothing.
+The script keeps the file of the branch only when the file of main is in the history of the branch. It removes change notes that are in a release, and it runs `scripts/books_table.py` of the handbook, which writes the table of the books in the README. When a conflict has no clear answer, it names the file and makes no commit. It pushes nothing.
 
 Commit your work on a branch, and write the text of the pull request into a file outside of the repository. The text has the parts `## Changes`, `## Checks` and `## Not checked`. The script adds the first line with the references.
 
