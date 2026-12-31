@@ -747,6 +747,12 @@
     "lightBeard": true,
     "own": ["lines"]
   },
+  "eo/ama": {
+    "name": {"en": "Ama", "vi": "Ama", "zh": "Ama"},
+    "look": {"en": "a woman of about 62 with a high head cloth, a patterned blouse and a necklace, who looks straight at you", "vi": "người phụ nữ khoảng 62 tuổi, đội khăn quấn cao, mặc áo có họa tiết, đeo vòng cổ, nhìn thẳng vào bạn", "zh": "六十二岁左右的女人，高高地裹着头巾，穿花纹上衣，戴项链，直直地看着你"},
+    "parts": {"hair": "headwrap", "body": "22", "nose": "20", "brows": "07", "eyes": "05", "lips": "22"},
+    "own": ["necklace", "earrings", "lines"]
+  },
   "la/felix": {
     "name": {"en": "Felix", "vi": "Felix", "zh": "Felix"},
     "look": {"en": "a young man with short black curls, a plain tunic and the strap of a bag over his shoulder", "vi": "chàng trai tóc đen xoăn ngắn, mặc áo dài La Mã đơn giản, đeo dây túi qua vai", "zh": "黑色短卷发的年轻男人，穿朴素的古罗马长衣，肩上斜挎包带"},
