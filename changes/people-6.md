@@ -13,3 +13,4 @@
 - Added: The drawings of people of the Hindi books: the postman and the voice of the station.
 - Added: Icons for five more words of the Japanese books: island, bird, sea, chair and letter.
 - Added: The drawing of Chú Dũng of the Vietnamese books.
+- Added: The drawing of Pinku of the Hindi books.

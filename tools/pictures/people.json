@@ -2038,5 +2038,11 @@
   "hi/station": {
     "name": {"en": "the station voice", "vi": "loa nhà ga", "zh": "车站广播"},
     "look": {"en": "a loudspeaker on a pole, with waves of sound", "vi": "chiếc loa trên cột, đang phát ra tiếng", "zh": "柱子上的喇叭，正在发出声音"}
+  },
+  "hi/pinku": {
+    "name": {"en": "पिंकू", "vi": "पिंकू Pinku", "zh": "पिंकू（平库）"},
+    "look": {"en": "a printer of about 30 with neat short hair, thick glasses pushed up on his head, ink spots on his shirt and rolls of paper", "vi": "anh thợ in khoảng 30 tuổi, tóc ngắn gọn gàng, kính dày đẩy lên đầu, áo dính mực, ôm mấy cuộn giấy", "zh": "三十岁左右的印刷工，短发整齐，厚眼镜推在头上，衬衫上有墨点，抱着几卷纸"},
+    "parts": {"hair": "21", "body": "14", "nose": "05", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["glasses-up", "oil", "rolls"]
   }
 }
