@@ -7,3 +7,4 @@
 - Added: The drawings of people of the Esperanto books: Ama.
 - Added: The drawings of people of the Spanish books: Tere and the architect.
 - Added: The drawings of people of the German books: Frau Berger, Herr Otto, the landlord and the voice on the phone.
+- Added: The drawings of people of the English books: the librarian.

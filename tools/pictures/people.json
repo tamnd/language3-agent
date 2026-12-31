@@ -568,6 +568,12 @@
     "name": {"en": "the machine", "vi": "máy đổi vé", "zh": "自助机"},
     "look": {"en": "a check-in machine at an airport with a face on its screen and a ticket that comes out", "vi": "máy làm thủ tục ở sân bay, màn hình có khuôn mặt, đang nhả ra một tấm vé", "zh": "机场的自助值机，屏幕上有一张脸，正吐出一张机票"}
   },
+  "en/librarian": {
+    "name": {"en": "the librarian", "vi": "người giữ thư viện", "zh": "图书管理员"},
+    "look": {"en": "a woman with dark hair in a high knot, glasses on a cord and an open book", "vi": "người phụ nữ tóc sẫm màu búi cao, đeo kính có dây, cầm quyển sách mở", "zh": "深色头发高高盘起的女人，戴挂绳眼镜，拿着一本打开的书"},
+    "parts": {"hair": "57", "body": "07", "nose": "06", "brows": "06", "eyes": "05", "lips": "22", "glasses": "03"},
+    "own": ["cord", "open-book"]
+  },
   "ja/emma": {
     "name": {"en": "Emma", "vi": "Emma", "zh": "Emma"},
     "look": {"en": "a woman of about 30 with light hair in a bun, held by a thin stick, and a hooded jumper", "vi": "người phụ nữ khoảng 30 tuổi, tóc sáng màu búi cao cài một que nhỏ, mặc áo có mũ", "zh": "三十岁左右的女人，浅色头发用细棍盘起，穿连帽衫"},
