@@ -537,6 +537,31 @@
     "name": {"en": "the app", "vi": "ứng dụng dịch", "zh": "翻译软件"},
     "look": {"en": "a telephone with a friendly face on the screen", "vi": "chiếc điện thoại có khuôn mặt vui vẻ trên màn hình", "zh": "屏幕上有一张笑脸的手机"}
   },
+  "en/agent": {
+    "name": {"en": "the airline agent", "vi": "nhân viên hãng bay", "zh": "航空公司职员"},
+    "look": {"en": "a man with smooth dark hair, glasses, a shirt with a tie and a name tag", "vi": "người đàn ông tóc sẫm màu chải mượt, đeo kính, mặc áo sơ mi có cà vạt, đeo bảng tên", "zh": "深色头发梳得光滑的男人，戴眼镜，穿衬衫，系领带，别着名牌"},
+    "parts": {"hair": "21", "body": "19", "nose": "10", "brows": "06", "eyes": "05", "lips": "22", "glasses": "03"},
+    "own": ["name-tag"]
+  },
+  "en/tourist": {
+    "name": {"en": "the tourist", "vi": "nữ khách du lịch", "zh": "女游客"},
+    "look": {"en": "a woman with long light hair, a sun hat and a camera, who laughs", "vi": "người phụ nữ tóc dài sáng màu, đội mũ rộng vành, đeo máy ảnh, đang cười", "zh": "浅色长发的女人，戴遮阳帽，挂着相机，笑着"},
+    "parts": {"hair": "36", "body": "13", "nose": "06", "brows": "12", "eyes": "05", "lips": "25"},
+    "light": true,
+    "own": ["sun-hat", "camera"]
+  },
+  "en/vy": {
+    "name": {"en": "Vy", "vi": "Vy", "zh": "Vy"},
+    "look": {"en": "a girl of about 8 with straight black hair, a hairband and a hooded jumper", "vi": "bé gái khoảng 8 tuổi, tóc đen thẳng, cài băng đô, mặc áo có mũ", "zh": "八岁左右的女孩，黑色直发，戴发带，穿连帽衫"},
+    "parts": {"hair": "41", "body": "24", "nose": "16", "brows": "12", "eyes": "05", "lips": "22"},
+    "child": true,
+    "size": 0.82,
+    "own": ["headband"]
+  },
+  "en/machine": {
+    "name": {"en": "the machine", "vi": "máy đổi vé", "zh": "自助机"},
+    "look": {"en": "a check-in machine at an airport with a face on its screen and a ticket that comes out", "vi": "máy làm thủ tục ở sân bay, màn hình có khuôn mặt, đang nhả ra một tấm vé", "zh": "机场的自助值机，屏幕上有一张脸，正吐出一张机票"}
+  },
   "ja/emma": {
     "name": {"en": "Emma", "vi": "Emma", "zh": "Emma"},
     "look": {"en": "a woman of about 30 with light hair in a bun, held by a thin stick, and a hooded jumper", "vi": "người phụ nữ khoảng 30 tuổi, tóc sáng màu búi cao cài một que nhỏ, mặc áo có mũ", "zh": "三十岁左右的女人，浅色头发用细棍盘起，穿连帽衫"},

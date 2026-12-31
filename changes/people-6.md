@@ -2,3 +2,4 @@
 - Added: More parts for a person, for example a safety helmet, a camera, two plaits, an alarm clock and stripes on the clothes.
 - Added: The drawings of people of the Vietnamese books: Chú Lộc, and a mango in the hand of Bà Sáu.
 - Added: The drawings of people of the Portuguese books: Caio, Professora Célia, Duda and the neighbour.
+- Added: The drawings of people of the English books: the airline agent, the tourist, Vy and the check-in machine.
