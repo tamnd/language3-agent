@@ -1,0 +1,17 @@
+- Added: The drawing of Seu Alcides of the Portuguese books, icons for 37 more words, and our own icons of a mango, a kurta, a table and a needle.
+- Added: More parts for a person, for example a safety helmet, a camera, two plaits, an alarm clock and stripes on the clothes.
+- Added: The drawings of people of the Vietnamese books: Chú Lộc, and a mango in the hand of Bà Sáu.
+- Added: The drawings of people of the Portuguese books: Caio, Professora Célia, Duda and the neighbour.
+- Added: The drawings of people of the English books: the airline agent, the tourist, Vy and the check-in machine.
+- Added: The drawings of people of the Chinese books: the manager.
+- Added: The drawings of people of the Esperanto books: Ama.
+- Added: The drawings of people of the Spanish books: Tere and the architect.
+- Added: The drawings of people of the German books: Frau Berger, Herr Otto, the landlord and the voice on the phone.
+- Added: The drawings of people of the English books: the librarian.
+- Added: The drawings of people of the Portuguese books: Davi and Professora Lia.
+- Added: The drawings of people of the Korean books: 금희.
+- Added: The drawings of people of the Hindi books: the postman and the voice of the station.
+- Added: Icons for five more words of the Japanese books: island, bird, sea, chair and letter.
+- Added: The drawing of Chú Dũng of the Vietnamese books.
+- Added: The drawing of Pinku of the Hindi books.
+- Added: Icons for a ticket and a suitcase in the Japanese books.

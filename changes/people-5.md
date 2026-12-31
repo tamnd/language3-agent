@@ -1,0 +1,3 @@
+- Added: The drawings of the people of the German, Hindi, Esperanto, Chinese, Korean, Spanish, Vietnamese, Latin and English books.
+- Added: More parts for a person, for example a drum, a sari, a headset, a neck pillow, a lantern, a rope and a hat of leaves.
+- Added: The drawings of ten more people of the German, Esperanto, French, Italian and Japanese books, and our own icons for chopsticks, garlic and a passport.
