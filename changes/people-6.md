@@ -14,3 +14,4 @@
 - Added: Icons for five more words of the Japanese books: island, bird, sea, chair and letter.
 - Added: The drawing of Chú Dũng of the Vietnamese books.
 - Added: The drawing of Pinku of the Hindi books.
+- Added: Icons for a ticket and a suitcase in the Japanese books.
