@@ -94,9 +94,12 @@ def pack(book, audio, out):
     if missing:
         raise SystemExit(f"{book['name']} is not complete: no sound for {', '.join(missing)}")
     for t in book["tracks"]:
-        cues = json.loads((folder / f"{t['id']}.json").read_text())["cues"]
-        if [x["text"] for x in voiced(t)] != [c["text"] for c in cues]:
-            raise SystemExit(f"{book['name']} {t['id']} has another text now: run `tracks` again")
+        for kind in ("", ".slow", ".repeat"):
+            p = folder / f"{t['id']}{kind}.json"
+            if not kind or p.exists():
+                cues = json.loads(p.read_text())["cues"]
+                if [x["text"] for x in voiced(t)] != [c["text"] for c in cues]:
+                    raise SystemExit(f"{book['name']} {t['id']}{kind} has another text now: run `tracks` again")
     data, listed = archive(folder)
     extra = sorted(set(listed["tracks"]) - {t["id"] for t in book["tracks"]})
     if extra:

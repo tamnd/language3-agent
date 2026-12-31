@@ -522,8 +522,11 @@ class Maker:
 
         from pypinyin import Style, lazy_pinyin
 
+        # With one syllable for each sign, the engine follows the reading. Without, it reads the signs itself.
+        if len(spelling.parts_of(flat)) == len(spelling.signs(line["text"])):
+            return True
         said = "".join(lazy_pinyin(re.sub(r"\W", "", line["text"]), style=Style.TONE))
-        return said == re.sub(r"[\W\d]", "", flat)
+        return said.lower() == re.sub(r"[\W\d]", "", flat).lower()
 
     def close(self):
         self.engines.close()

@@ -64,6 +64,7 @@ def link(source, target):
     part.unlink(missing_ok=True)
     os.link(source, part)
     os.replace(part, target)
+    part.unlink(missing_ok=True)  # when both names are the same file already, the system keeps both
 
 
 def make_tracks(book, out, only=None, takes=4, voices=None, say=print, masters=False):
@@ -144,6 +145,9 @@ def make_tracks(book, out, only=None, takes=4, voices=None, say=print, masters=F
             )
             link(sound, folder / (t["id"] + ending + ".m4a"))
             link(record, folder / (t["id"] + ending + ".json"))
+        for ending in {".slow", ".repeat"} - {k[0] for k in kinds}:  # from a time when the track was of another kind
+            for end in (".m4a", ".json"):
+                (folder / (t["id"] + ending + end)).unlink(missing_ok=True)
         index[t["id"]] = entry
         seconds = entry["files"]["natural"]["seconds"]
         say(f"{t['id']} {t['kind']} {len(lines)} lines, {seconds:.0f} s of sound, {time.time() - start:.0f} s of work")

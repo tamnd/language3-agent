@@ -72,3 +72,8 @@ def test_a_chinese_sign_in_the_reading_gives_no_reading(monkeypatch):
     assert spelling.by_word("他吃粉。", "tā吃fěn。") == (["他", "粉"], ["tā", "fěn"])
     assert spelling.by_word("老人：“吃。”", "lǎorén：“吃。”") == (["老人"], ["lǎo rén"])
     assert spelling.by_word("他吃粉。", "tā fěn。") == (None, None)
+
+
+def test_one_syllable_of_pinyin_for_each_chinese_sign():
+    assert spelling.parts_of("Tāngmǔ：“shuǐ！shuǐ！") == ["tāng", "mǔ", "shuǐ", "shuǐ"]
+    assert spelling.signs("汤姆：“水！水！") == "汤姆水水"

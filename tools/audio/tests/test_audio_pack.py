@@ -86,6 +86,17 @@ def test_a_book_with_a_hole_gets_no_archive():
             pack.pack(b, d, d + "/out")
 
 
+def test_an_old_slow_version_gets_no_archive():
+    with tempfile.TemporaryDirectory() as d:
+        b = book(d)
+        p = next(pathlib.Path(d).rglob("01-01.slow.json"))
+        r = json.loads(p.read_text())
+        r["cues"] = [dict(r["cues"][0], text="Chào chị!")]
+        p.write_text(json.dumps(r))
+        with pytest.raises(SystemExit):
+            pack.pack(b, d, d + "/out")
+
+
 def test_a_book_with_a_new_text_gets_no_archive():
     with tempfile.TemporaryDirectory() as d:
         b = book(d)

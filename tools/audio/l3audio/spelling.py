@@ -123,6 +123,16 @@ def korean_numbers(text):
     return re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="ko"), text)
 
 
+def signs(text):
+    return re.sub(r"[^\u4e00-\u9fff]", "", text)
+
+
+def parts_of(reading):
+    """The syllables of a line of pinyin. A Chinese sign in it is a part too."""
+    pieces = re.findall("[\u4e00-\u9fff]|(?:(?![\u4e00-\u9fff])[^\\W\\d_])+", reading.lower())
+    return [x for w in pieces for x in ([w] if signs(w) else every_syllable(w))]
+
+
 def by_word(text, reading):
     """A reading of the whole line, as "nǐ hǎo, lǎobǎn", for each word of the line.
 
@@ -131,11 +141,7 @@ def by_word(text, reading):
     """
     import jieba
 
-    def signs(t):
-        return re.sub(r"[^\u4e00-\u9fff]", "", t)
-
-    pieces = re.findall("[\u4e00-\u9fff]|(?:(?![\u4e00-\u9fff])[^\\W\\d_])+", reading.lower())
-    parts = [x for w in pieces for x in ([w] if signs(w) else every_syllable(w))]
+    parts = parts_of(reading)
     if len(parts) != len(signs(text)):
         return None, None
     words, out, at = [], [], 0

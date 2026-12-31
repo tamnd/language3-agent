@@ -4,3 +4,4 @@
 - Fixed: The Sindarin voice says the end of *têw* and *dêw*.
 - Added: Qwen3-TTS speaks Korean. It can say the difference between 살 and 쌀, and Kitten TTS cannot. The check asks Whisper which of the two it hears.
 - Fixed: A Chinese line with a sign in its reading, such as "tā吃fěn", no longer stops the audio tool or loses the sound of this sign.
+- Fixed: `pack` no longer takes an old slow or repeat version of a track that has only the natural sound now, and `tracks` deletes such a version.

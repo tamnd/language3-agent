@@ -76,6 +76,10 @@ def test_tracks_do_not_depend_on_the_book(monkeypatch=None):
             cues = json.loads((out / "vi-from-en-a1/02-05.json").read_text())["cues"]
             assert [c["text"] for c in cues] == ["Chào em!", "“Dạ.”"]  # as the book shows it
             assert (out / "vi-from-en/01-01.m4a").samefile(out / "vi-from-en-a1/02-05.m4a")
+            changed = book("vi-from-en-a1", first="02-05", words="02-06")
+            changed["tracks"][0]["kind"] = "exercise"  # only the natural sound, so the old versions must go
+            tracks.make_tracks(changed, out, say=quiet)
+            assert sorted(p.name for p in (out / "vi-from-en-a1").glob("02-05*")) == ["02-05.json", "02-05.m4a"]
     finally:
         tracks.Maker = real
 
