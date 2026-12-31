@@ -406,6 +406,12 @@
     "look": {"en": "a man with neat black hair, glasses and a light jacket, who raises one finger", "vi": "người đàn ông tóc đen gọn gàng, đeo kính, mặc áo khoác sáng màu, giơ một ngón tay", "zh": "黑发整齐的男人，戴眼镜，穿浅色外套，竖着一根手指"},
     "parts": {"hair": "18", "body": "07", "nose": "10", "brows": "12", "eyes": "05", "lips": "14", "glasses": "08", "gesture": "pointLongArm"}
   },
+  "zh/manager": {
+    "name": {"en": "the manager", "vi": "giám đốc", "zh": "经理"},
+    "look": {"en": "a woman with black hair to the shoulders, a smart jacket over a black top and a contract in her hand", "vi": "người phụ nữ tóc đen ngang vai, mặc áo khoác lịch sự bên ngoài áo đen, cầm bản hợp đồng", "zh": "黑发到肩膀的女人，黑色上衣外面穿着正式外套，拿着一份合同"},
+    "parts": {"hair": "10", "body": "09", "nose": "16", "brows": "07", "eyes": "05", "lips": "22"},
+    "own": ["sheet", "earrings"]
+  },
   "en/linh": {
     "name": {"en": "Linh", "vi": "Linh", "zh": "Linh"},
     "look": {"en": "a woman of about 30 with long black hair and a shirt", "vi": "người phụ nữ khoảng 30 tuổi, tóc đen dài, mặc áo sơ mi", "zh": "三十岁左右的女人，黑色长发，穿衬衫"},
