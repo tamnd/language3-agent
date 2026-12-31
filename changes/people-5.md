@@ -1,2 +1,2 @@
-- Added: The drawings of the people of the German, Hindi, Esperanto, Chinese, Korean and Spanish books.
+- Added: The drawings of the people of the German, Hindi, Esperanto, Chinese, Korean, Spanish, Vietnamese, Latin and English books.
 - Added: More parts for a person, for example a drum, a sari, a headset, a neck pillow, a lantern, a rope and a hat of leaves.
