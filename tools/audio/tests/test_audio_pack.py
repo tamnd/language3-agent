@@ -67,6 +67,17 @@ def test_two_books_and_a_new_version():
         assert sorted(tomllib.loads((out / "audio.toml").read_text())) == ["ja-from-en-a1", "vi-from-en-a1"]
 
 
+def test_a_person_who_says_nothing():
+    with tempfile.TemporaryDirectory() as d:
+        b = book(d)
+        b["tracks"][0]["lines"].insert(0, dict(text="..."))  # the pause has no sound, so the track has no cue for it
+        assert pack.voiced(b["tracks"][0]) == [dict(text="Chào em!")]
+        pack.pack(b, d, d + "/out")
+        b["tracks"][0]["lines"].insert(0, dict(text="Vâng."))
+        with pytest.raises(SystemExit):
+            pack.pack(b, d, d + "/out")
+
+
 def test_a_book_with_a_hole_gets_no_archive():
     with tempfile.TemporaryDirectory() as d:
         b = book(d)

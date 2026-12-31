@@ -15,6 +15,11 @@ import tarfile
 import tomllib
 
 
+def voiced(track):
+    """The lines that a voice can say. A person who says only "..." says nothing."""
+    return [x for x in track["lines"] if re.search(r"\w", x["text"])]
+
+
 def text_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
@@ -90,7 +95,7 @@ def pack(book, audio, out):
         raise SystemExit(f"{book['name']} is not complete: no sound for {', '.join(missing)}")
     for t in book["tracks"]:
         cues = json.loads((folder / f"{t['id']}.json").read_text())["cues"]
-        if [x["text"] for x in t["lines"]] != [c["text"] for c in cues]:
+        if [x["text"] for x in voiced(t)] != [c["text"] for c in cues]:
             raise SystemExit(f"{book['name']} {t['id']} has another text now: run `tracks` again")
     data, listed = archive(folder)
     extra = sorted(set(listed["tracks"]) - {t["id"] for t in book["tracks"]})

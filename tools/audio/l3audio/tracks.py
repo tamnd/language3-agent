@@ -23,6 +23,7 @@ import time
 
 from .join import join
 from .make import Maker
+from .pack import voiced
 from .phones import clean
 
 LOOK = "2"  # change this when the way to join changes
@@ -76,6 +77,7 @@ def make_tracks(book, out, only=None, takes=4, voices=None, say=print, masters=F
     index = {k: v for k, v in index.items() if k in now}
     problems, count, start = [], 0, time.time()
     chosen = [t for t in book["tracks"] if not only or any(t["id"].startswith(x) for x in only)]
+    chosen = [dict(t, lines=voiced(t)) for t in chosen]
     cut = [[clip_line(x, language, voice_for(maker.reg, language, x)) for x in t["lines"]] for t in chosen]
     seen = 0
     for n, t in enumerate(chosen):
