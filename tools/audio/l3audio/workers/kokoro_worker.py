@@ -20,7 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 import numpy as np
 import soundfile
 import torch
-from l3audio import phones
+from l3audio import phones, sound
 
 RATE = 24000
 FRAME = 600  # samples for each frame of the length model
@@ -147,6 +147,9 @@ def shape(tokens, length, speed, language):
                 want[i + 1] = max(total * 0.45, 1)
             else:
                 want[i] = min(max(length[i], 0.8 * v), 1.2 * v)
+                if i + 1 < len(tokens) and tokens[i + 1]["kind"] == "glide":  # a diphthong is as long as a long vowel
+                    total = min(max(length[i] + length[i + 1], LONG * v), 2.9 * v)
+                    want[i], want[i + 1] = total * 0.55, total * 0.45
         elif t["kind"] == "consonant" and t["long"] and i + 1 < len(tokens) and tokens[i + 1]["kind"] == "length":
             total = max(length[i] + length[i + 1], 2.2 * c)
             want[i] = max(total * 0.5, 1)
@@ -154,7 +157,8 @@ def shape(tokens, length, speed, language):
         elif t["kind"] == "mark" and lengths:
             want[i] = 1  # the mark of the stress sounds as a part of the vowel, so it must not make a short one long
         elif t["kind"] == "consonant":
-            want[i] = min(length[i], 1.6 * c)
+            # A long hum at the end sounds as if a vowel or a p follows.
+            want[i] = min(length[i], (1.1 if last and t["s"] in "mn" else 1.6) * c)
         elif t["kind"] == "space":
             want[i] = min(max(length[i], 1), 3 / speed)
     return want
@@ -330,8 +334,10 @@ def chinese(text, reading, words=None):
     A `reading` that goes with the list of words corrects a wrong guess, as in 还 and 得.
     """
     from misaki import zh
-    from pypinyin import load_phrases_dict
+    from pypinyin import load_phrases_dict, load_single_dict
+    from pypinyin.constants import PINYIN_DICT
 
+    single = {}
     if "z" not in M.g2p:
         M.g2p["z"] = zh.ZHG2P(version="1.1", en_callable=lambda t: english(t, False))
     if isinstance(reading, str) and reading:
@@ -340,11 +346,37 @@ def chinese(text, reading, words=None):
         from pypinyin import Style, pinyin
 
         for w, r in zip(words, reading, strict=False):
-            parts = syllables(r, len(w))
+            parts = syllables(r.lower(), len(w))
             if parts and parts != [x[0] for x in pinyin(w, style=Style.TONE)]:
                 if len(w) > 1:
                     load_phrases_dict({w: [[x] for x in parts]})
-    return M.g2p["z"](text)[0]
+                else:
+                    single[ord(w)] = parts[0]
+    old = {c: PINYIN_DICT.get(c, "") for c in single}
+    load_single_dict(single)
+    try:
+        return M.g2p["z"](text)[0]
+    finally:
+        load_single_dict(old)  # 啊 is á in one line and a in the next one
+
+
+def signs_at(text, tokens, starts):
+    """When does the voice say each Chinese sign? Each syllable ends with the number of its tone.
+
+    None when there is not one syllable for each sign, as in 一点儿.
+    """
+    import re
+
+    signs, out, first = re.findall("[\u4e00-\u9fff]", text), [], None
+    for i, t in enumerate(tokens):
+        if t["s"] in "12345":
+            out.append([round(starts[(i if first is None else first) + 1], 3), round(starts[i + 2], 3)])
+            first = None
+        elif t["s"] in '/ .,!?;:…—“”"()':
+            first = None
+        elif first is None:
+            first = i
+    return [[c, *t] for c, t in zip(signs, out, strict=True)] if len(signs) == len(out) else None
 
 
 def by_word(text, reading):
@@ -359,7 +391,7 @@ def by_word(text, reading):
     def signs(t):
         return re.sub(r"[^\u4e00-\u9fff]", "", t)
 
-    parts = [x for w in re.findall(r"[^\W\d_]+", reading) for x in every_syllable(w)]
+    parts = [x for w in re.findall(r"[^\W\d_]+", reading.lower()) for x in every_syllable(w)]
     if len(parts) != len(signs(text)):
         return None, None
     words, out, at = [], [], 0
@@ -410,7 +442,7 @@ def syllables(pinyin, count):
 
 
 def rests_of(tokens, starts):
-    """Where nobody must speak, in seconds: (end of a sound, start of the next sound or None at the end of the line)."""
+    """Where nobody must speak: the last token before it, and in seconds (its end, the next sound or None)."""
     out, last = [], None
     for i, t in enumerate(tokens):
         if t["s"] in ".,!?;:…—。，！？、 " or t["kind"] in ("pause", "space"):
@@ -422,14 +454,15 @@ def rests_of(tokens, starts):
         out.append((last, None))
     late = [0.08 if tokens[a]["s"] in "ptkbdɡg" else 0.0 for a, _ in out]  # a stop opens a little later
     ends = [None if b is None else starts[b + 1] * FRAME / RATE for _, b in out]
-    return [(starts[a + 2] * FRAME / RATE + x, e) for (a, _), x, e in zip(out, late, ends, strict=True)]
+    return [(a, (starts[a + 2] * FRAME / RATE + x, e)) for (a, _), x, e in zip(out, late, ends, strict=True)]
 
 
 def quiet(audio, rests, low=-30.0, end=False):
     """Take away what the voice says in a rest. After a short line Kokoro often adds a click and a weak syllable.
 
     A rest starts at the first moment that is `low` dB below the loudest one. What comes after it is no part of a word.
-    With `end`, the voice also fades out in 0.12 s after the last sound, because a weak murmur can follow a last vowel.
+    With `end` the voice also fades out after the last sound, because a weak murmur can follow: in 0.12 s after a vowel,
+    and in 0.06 s after a consonant (`end` is "consonant"), where the Italian voices like to add a vowel.
     """
     step = RATE // 200
     n = len(audio) // step
@@ -446,7 +479,8 @@ def quiet(audio, rests, low=-30.0, end=False):
     fade = np.hanning(2 * step + 1)
     gain = np.convolve(gain, fade / fade.sum(), mode="same")
     if end and rests:
-        gain *= np.clip((rests[-1][0] + 0.16 - np.arange(len(audio)) / RATE) / 0.12, 0, 1)
+        stop, long = (0.03, 0.06) if end == "consonant" else (0.16, 0.12)
+        gain *= np.clip((rests[-1][0] + stop - np.arange(len(audio)) / RATE) / long, 0, 1)
     return audio * gain
 
 
@@ -508,7 +542,17 @@ def speak(job):
         audio = model.decoder(text, f0, energy, ref[:, :128]).squeeze().numpy()
     answer = dict(ok=True, phones=shown, rate=RATE, seconds=round(len(audio) / RATE, 3))
     starts = np.maximum(np.cumsum([0] + count) - EARLY, 0)
-    audio = quiet(audio, rests_of(tokens, starts), end=language in phones.RULES).astype(np.float32)
+    sounds = [t.get("of") or t["kind"] for t in tokens if t["kind"] not in ("pause", "space", "mark")]
+    end = language in phones.RULES and sounds and sounds[-1]
+    rests = rests_of(tokens, starts)
+    if language in phones.RULES:
+        parts = [
+            (tokens[i]["s"], starts[i + 1] * FRAME / RATE, end, after)
+            for i, (end, after) in rests
+            if tokens[i]["s"] in sound.STOPS | sound.HISSES
+        ]
+        audio = sound.no_vowel_after(audio, RATE, parts)
+    audio = quiet(audio, [r for _, r in rests], end=end).astype(np.float32)
     soundfile.write(job["out"], audio, RATE, subtype="FLOAT")
     if words:
         times = []
@@ -534,6 +578,8 @@ def speak(job):
         ]
     if beats:
         answer["beats"] = beats
+    if language == "zh":
+        answer["signs"] = signs_at(job["text"], tokens, [float(s) * FRAME / RATE for s in starts])
     return answer
 
 

@@ -291,3 +291,46 @@ def soft_title(seconds=1.6):
     fade = int(0.25 * RATE)
     out[-fade:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fade))
     return out / np.abs(out).max()
+
+
+STOPS, HISSES = set("ptkbdɡg"), set("sfʃʦʧ")
+
+
+def no_vowel_after(x, rate, parts):
+    """Take away the vowel that an engine puts after a stop or a hiss before a rest: est must not become esti.
+
+    `parts` has for each such consonant (its letter, its planned start, its planned end, the start of the next sound or
+    None), in seconds. Kokoro makes this vowel inside the planned time of the consonant, so the planned times do not
+    show it. The wave does: the burst of a stop and the noise of a hiss are above 3 kHz, and the voice of a vowel is
+    below 500 Hz. When the high part has lost 12 dB, or when the voice is louder than it, the consonant is over.
+    """
+    step = rate // 200
+    n = len(x) // step
+    wave, hertz = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / rate)
+
+    def level(low, top):
+        y = np.fft.irfft(wave * ((hertz >= low) & (hertz < top)), len(x))
+        return 20 * np.log10(np.sqrt(np.mean(y[: n * step].reshape(n, step) ** 2, axis=1)) + 1e-9)
+
+    whole, high, voice = level(0, rate), level(3000, rate), level(100, 500)
+    gain = np.ones(len(x))
+    for letter, begin, end, after in parts:
+        begin, end, voiced = int(begin * 200), int(end * 200), letter in "bdɡg"
+        if letter in STOPS:
+            shut = min(range(max(begin - 2, 0), min(begin + 20, n)), key=lambda k: whole[k], default=0)
+            top = max(range(shut, min(shut + 12, n)), key=lambda k: high[k], default=shut)
+            most = top + (5 if voiced else 9)  # a burst and its breath last less than 0.05 s
+        else:
+            top = max(range(max(begin, 0), min(max(end, begin + 6), n)), key=lambda k: high[k], default=0)
+            most = end + 6
+        most = min(most, n)
+        over = (k for k in range(top + 2, most) if high[k] < high[top] - 12 or (not voiced and voice[k] > high[k]))
+        first = next(over, most) * step
+        last = len(x) if after is None else min(int((after - 0.03) * rate), len(x))  # the next word can start early
+        fade = 3 * step
+        if last - first > 2 * fade:
+            gain[first:last] = 0
+            gain[first : first + fade] = np.linspace(1, 0, fade)
+            if after is not None:
+                gain[last - fade : last] = np.linspace(0, 1, fade)
+    return x * gain

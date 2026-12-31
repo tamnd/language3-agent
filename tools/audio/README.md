@@ -20,6 +20,8 @@ sh setup.sh
 
 The script needs Python 3.12 and ffmpeg. It puts the engines and the models in this folder, about 9 GB. The versions are fixed. If ffmpeg is not in the path, set `L3_FFMPEG`.
 
+Whisper can run on another computer. Copy the folder `l3audio` there, install `faster-whisper`, and set `L3_EAR_COMMAND` to the command that starts it, for example `ssh HOST "cd FOLDER && nice venv/bin/python -m l3audio.ear"`. The tool then sends each clip there and gets the words back.
+
 ## Use
 
 All tracks of a book, from the list that the handbook makes (`Book.tracks`):
