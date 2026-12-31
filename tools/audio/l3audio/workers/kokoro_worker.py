@@ -334,8 +334,10 @@ def chinese(text, reading, words=None):
     A `reading` that goes with the list of words corrects a wrong guess, as in 还 and 得.
     """
     from misaki import zh
-    from pypinyin import load_phrases_dict
+    from pypinyin import load_phrases_dict, load_single_dict
+    from pypinyin.constants import PINYIN_DICT
 
+    single = {}
     if "z" not in M.g2p:
         M.g2p["z"] = zh.ZHG2P(version="1.1", en_callable=lambda t: english(t, False))
     if isinstance(reading, str) and reading:
@@ -344,11 +346,37 @@ def chinese(text, reading, words=None):
         from pypinyin import Style, pinyin
 
         for w, r in zip(words, reading, strict=False):
-            parts = syllables(r, len(w))
+            parts = syllables(r.lower(), len(w))
             if parts and parts != [x[0] for x in pinyin(w, style=Style.TONE)]:
                 if len(w) > 1:
                     load_phrases_dict({w: [[x] for x in parts]})
-    return M.g2p["z"](text)[0]
+                else:
+                    single[ord(w)] = parts[0]
+    old = {c: PINYIN_DICT.get(c, "") for c in single}
+    load_single_dict(single)
+    try:
+        return M.g2p["z"](text)[0]
+    finally:
+        load_single_dict(old)  # 啊 is á in one line and a in the next one
+
+
+def signs_at(text, tokens, starts):
+    """When does the voice say each Chinese sign? Each syllable ends with the number of its tone.
+
+    None when there is not one syllable for each sign, as in 一点儿.
+    """
+    import re
+
+    signs, out, first = re.findall("[\u4e00-\u9fff]", text), [], None
+    for i, t in enumerate(tokens):
+        if t["s"] in "12345":
+            out.append([round(starts[(i if first is None else first) + 1], 3), round(starts[i + 2], 3)])
+            first = None
+        elif t["s"] in '/ .,!?;:…—“”"()':
+            first = None
+        elif first is None:
+            first = i
+    return [[c, *t] for c, t in zip(signs, out, strict=True)] if len(signs) == len(out) else None
 
 
 def by_word(text, reading):
@@ -363,7 +391,7 @@ def by_word(text, reading):
     def signs(t):
         return re.sub(r"[^\u4e00-\u9fff]", "", t)
 
-    parts = [x for w in re.findall(r"[^\W\d_]+", reading) for x in every_syllable(w)]
+    parts = [x for w in re.findall(r"[^\W\d_]+", reading.lower()) for x in every_syllable(w)]
     if len(parts) != len(signs(text)):
         return None, None
     words, out, at = [], [], 0
@@ -550,6 +578,8 @@ def speak(job):
         ]
     if beats:
         answer["beats"] = beats
+    if language == "zh":
+        answer["signs"] = signs_at(job["text"], tokens, [float(s) * FRAME / RATE for s in starts])
     return answer
 
 
