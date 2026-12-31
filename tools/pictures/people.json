@@ -1811,6 +1811,18 @@
     "light": true,
     "own": ["stripes", "stubble", "lines"]
   },
+  "pt/davi": {
+    "name": {"en": "Davi", "vi": "Davi", "zh": "Davi"},
+    "look": {"en": "a man of about 22 with short dark hair, a cap turned back and a life jacket, who smiles", "vi": "chàng trai khoảng 22 tuổi, tóc sẫm màu ngắn, đội mũ quay ngược, mặc áo phao, đang cười", "zh": "二十二岁左右的小伙子，深色短发，反戴帽子，穿救生衣，面带笑容"},
+    "parts": {"hair": "06", "body": "21", "nose": "20", "brows": "06", "eyes": "05", "lips": "22", "gesture": "waveLongArm"},
+    "own": ["cap-back", "life-jacket"]
+  },
+  "pt/lia": {
+    "name": {"en": "Professora Lia", "vi": "cô giáo Lia", "zh": "莉亚老师"},
+    "look": {"en": "a teacher of about 38 with long braids and a hairband, who holds a pile of notebooks", "vi": "cô giáo khoảng 38 tuổi, tóc tết nhiều bím dài, cài băng đô, ôm một chồng vở", "zh": "三十八岁左右的女老师，满头长辫子，戴发带，抱着一摞本子"},
+    "parts": {"hair": "braids", "body": "21", "nose": "20", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["headband", "notebooks"]
+  },
   "de/mai": {
     "name": {"en": "Mai", "vi": "Mai", "zh": "Mai"},
     "look": {"en": "a woman of about 24 with a short black ponytail, a shirt and a white apron, who smiles a little", "vi": "cô gái khoảng 24 tuổi, tóc đen buộc đuôi ngựa ngắn, mặc áo sơ mi và tạp dề trắng, cười nhẹ nhàng", "zh": "二十四岁左右的女人，黑发扎成短马尾，穿衬衫，围着白围裙，微微笑着"},
