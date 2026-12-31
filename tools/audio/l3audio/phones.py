@@ -150,6 +150,7 @@ LA_SHORT = {"a": "a", "e": "ɛ", "i": "ɪ", "o": "ɔ", "u": "ʊ", "y": "y"}
 LA_VOWELS = set("aeiouy") | set(LA_LONG)
 # Words in which eu or ui is one syllable.
 LA_EU = ("heus", "heu", "eheu", "seu", "neu", "ceu")
+LA_EI = ("ei", "hei")  # the cry of pain; in other words e and i are two syllables
 LA_UI = ("cui", "huic", "cuique", "cuidam", "hui")
 LA_WEAK = {"et", "cum", "an", "in", "ad", "ex", "ē", "ā", "ab", "dē", "sed", "aut", "ut", "sī", "per"}
 
@@ -192,6 +193,10 @@ def latin_word(text, final_m="m"):
                 continue
             if pair == "eu" and s.startswith(LA_EU):
                 out += [Phone("ɛ", vowel=True), Phone("ʊ", glide=True)]
+                i += 2
+                continue
+            if pair == "ei" and s in LA_EI:
+                out += [Phone("ɛ", vowel=True), Phone("ɪ", glide=True)]
                 i += 2
                 continue
             if pair == "ui" and s in LA_UI:

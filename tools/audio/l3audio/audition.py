@@ -24,7 +24,7 @@ def listen(maker, language, group):
     text = " ".join(make.spoken(c["line"]) for c in group)
     if language in ("zh", "ja"):
         text = "".join(make.spoken(c["line"]) for c in group)
-    maker.ear = maker.ear or hearing.Ear()
+    maker.ear = maker.ear or hearing.open_ear()
     heard, found = maker.ear.listen(x, language, text)
     words = hearing.words_of(text, found, language)
     at = 0.0
@@ -76,6 +76,8 @@ def row(maker, name, lines):
     if language in ("vi", "zh"):
         per = {}
         for c in clips:
+            if c["answer"].get("signs"):
+                c["words"] = [[w, a - c["cut"], b - c["cut"]] for w, a, b in c["answer"]["signs"]]
             for tone, right, _ in measure.tones(c["x"], c["line"], c["words"]):
                 per.setdefault(tone, []).append(right)
         out["per_tone"] = {t: [sum(v), len(v)] for t, v in sorted(per.items())}

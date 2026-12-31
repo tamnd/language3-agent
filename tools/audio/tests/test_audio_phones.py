@@ -30,6 +30,7 @@ CASES = {
         "equus": "ˈɛkwʊs",
         "quī": "ˈkwiː",
         "cui": "ˈkʊɪ",
+        "ei": "ˈɛɪ",
         "vīs": "ˈwiːs",
         "bis": "ˈbɪs",
         "bōs": "ˈboːs",
