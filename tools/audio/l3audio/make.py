@@ -295,10 +295,12 @@ class Maker:
         """
         todo = {}
         for line in map(self.ready, lines):
+            if line["language"] not in HEARS:
+                continue
             _, voice = self.voice_of(line)
             engine = self.reg["engines"][voice["engine"]]
             key, least = key_of(line, voice, engine), TOGETHER.get(line["language"], 3)
-            if least and len(hearing.units(spoken(line), line["language"])) >= least and not self.made(line, key):
+            if len(hearing.units(spoken(line), line["language"])) >= least and not self.made(line, key):
                 todo[key] = line, voice, engine["own_pace"]
         for slow in (False, True) if self.slow else (False,):
             clips = {}
