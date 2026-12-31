@@ -1,0 +1,4 @@
+- Added: More parts for a person, for example a cape, a hand on the heart, a waistcoat, a big key and a knitted jumper.
+- Fixed: The ribbon of a plait touches the plait.
+- Added: Icons for snow, a view, miso soup, a present, sun and wind in the Japanese books.
+- Added: The drawings of people of the Italian and Japanese books: the count, the shop assistant, the hotel porter and Yui.

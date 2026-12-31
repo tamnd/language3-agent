@@ -44,6 +44,7 @@ const LAYER = {
   whistle: 'clothes', sheet: 'clothes', fan: 'clothes', 'neck-scarf': 'clothes', sari: 'clothes',
   umbrella: 'clothes', bag: 'clothes',
   dust: 'clothes', mango: 'clothes', clock: 'clothes', plaits: 'clothes', stripes: 'clothes', camera: 'clothes',
+  waistcoat: 'clothes', 'big-key': 'clothes', mane: 'clothes', knit: 'clothes', cape: 'clothes', 'hand-heart': 'clothes',
   plan: 'clothes', keys: 'clothes', 'open-book': 'clothes', 'life-jacket': 'clothes', notebooks: 'clothes',
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
