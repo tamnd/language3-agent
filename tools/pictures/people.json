@@ -443,6 +443,10 @@
     "parts": {"hair": "60", "body": "13", "nose": "19", "brows": "07", "eyes": "05", "lips": "25"},
     "own": ["sunglasses-up", "wheel", "eye-lines"]
   },
+  "zh/you": {
+    "name": {"en": "you", "vi": "bạn", "zh": "你"},
+    "look": {"en": "a person as an open dashed outline with a small smile, for the learner", "vi": "một người chỉ có đường viền nét đứt và nụ cười nhỏ, dành cho người học", "zh": "用虚线画出的人，带着浅浅的微笑，留给学习者自己"}
+  },
   "en/linh": {
     "name": {"en": "Linh", "vi": "Linh", "zh": "Linh"},
     "look": {"en": "a woman of about 30 with long black hair and a shirt", "vi": "người phụ nữ khoảng 30 tuổi, tóc đen dài, mặc áo sơ mi", "zh": "三十岁左右的女人，黑色长发，穿衬衫"},
@@ -1109,6 +1113,10 @@
     "parts": {"hair": "47", "body": "23", "nose": "02", "brows": "12", "eyes": "05", "lips": "22"},
     "light": true
   },
+  "sjn/lam": {
+    "name": {"en": "the echo", "vi": "tiếng vọng", "zh": "回声"},
+    "look": {"en": "a hill with a friendly face, with small trees on its slopes and mist at its foot, and its voice goes out on both sides", "vi": "ngọn đồi có khuôn mặt thân thiện, trên sườn có mấy cái cây nhỏ, dưới chân có sương mù, tiếng vang ra hai bên", "zh": "长着友善笑脸的小山，山坡上有几棵小树，山脚有雾，声音向两边传开"}
+  },
   "ko/mai": {
     "name": {"en": "Mai", "vi": "Mai", "zh": "Mai"},
     "look": {"en": "a woman of about 23 with long black hair and a hooded jumper", "vi": "cô gái khoảng 23 tuổi, tóc đen dài, mặc áo có mũ", "zh": "二十三岁左右的女人，黑色长发，穿连帽衫"},
@@ -1604,6 +1612,20 @@
     "name": {"en": "the cash machine", "vi": "máy rút tiền", "zh": "取款机"},
     "look": {"en": "a cash machine with a friendly face, a banknote comes out", "vi": "máy rút tiền có khuôn mặt vui vẻ, đang nhả ra một tờ tiền", "zh": "长着笑脸的取款机，正吐出一张钞票"}
   },
+  "fr/ines": {
+    "name": {"en": "Inès", "vi": "Inès", "zh": "Inès"},
+    "look": {"en": "a woman of about 31 with curly black hair, headphones round her neck and a microphone, who hears a good story", "vi": "người phụ nữ khoảng 31 tuổi, tóc đen xoăn, đeo tai nghe ở cổ, cầm micro, vừa nghe được một câu chuyện hay", "zh": "三十一岁左右的女人，黑色卷发，脖子上挂着耳机，拿着麦克风，刚听到一个好故事"},
+    "parts": {"hair": "37", "body": "09", "nose": "05", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["headphones-neck", "microphone"]
+  },
+  "fr/roumestan": {
+    "name": {"en": "Monsieur Roumestan", "vi": "ông Roumestan", "zh": "鲁梅斯唐先生"},
+    "look": {"en": "a man of about 58 with silver hair combed back, a small white beard, a dark waistcoat and a magnifying glass, who smiles and asks nothing", "vi": "người đàn ông khoảng 58 tuổi, tóc bạc chải ngược, râu cằm bạc nhỏ, mặc áo gi lê đen, cầm kính lúp, mỉm cười và không hỏi gì", "zh": "五十八岁左右的男人，银发向后梳，留着一小撮白胡子，穿黑马甲，拿着放大镜，微笑着，什么也不问"},
+    "parts": {"hair": "35", "body": "19", "nose": "10", "brows": "05", "eyes": "05", "lips": "22", "beard": "12"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["waistcoat", "lens", "eye-lines"]
+  },
   "it/wen": {
     "name": {"en": "Wen", "vi": "Wen", "zh": "Wen"},
     "look": {"en": "a woman of about 26 with a short black ponytail, round glasses and a dark jacket with a badge", "vi": "cô gái khoảng 26 tuổi, tóc đen buộc đuôi ngựa ngắn, đeo kính tròn, mặc áo khoác sẫm màu có bảng tên", "zh": "二十六岁左右的女人，黑发扎成短马尾，戴圆眼镜，穿深色外套，别着名牌"},
@@ -1690,6 +1712,12 @@
     "look": {"en": "a bald man of about 52 with a short dark beard, a black waistcoat, a tie and a big key, with a very serious look", "vi": "người đàn ông hói khoảng 52 tuổi, râu ngắn sẫm màu, mặc áo gi lê đen, thắt cà vạt, cầm chìa khóa to, vẻ mặt rất nghiêm", "zh": "五十二岁左右的秃顶男人，留着深色短胡子，穿黑马甲，系领带，拿着一把大钥匙，表情很严肃"},
     "parts": {"hair": "bald", "body": "20", "nose": "18", "brows": "07", "eyes": "05", "lips": "21", "beard": "08", "gesture": "okLongArm"},
     "own": ["waistcoat", "big-key", "eye-lines"]
+  },
+  "it/controllore": {
+    "name": {"en": "the ticket inspector", "vi": "người soát vé", "zh": "检票员"},
+    "look": {"en": "a man of about 45 with a uniform cap, a thick black moustache, a dark tie and a ticket punch, who believes in ten minutes", "vi": "người đàn ông khoảng 45 tuổi, đội mũ đồng phục, ria mép đen rậm, thắt cà vạt đen, cầm kìm bấm vé, luôn tin là chỉ mười phút", "zh": "四十五岁左右的男人，戴制服帽，留着浓密的黑胡子，系黑领带，拿着检票钳，总相信只要十分钟"},
+    "parts": {"hair": "49", "body": "20", "nose": "19", "brows": "12", "eyes": "05", "lips": "22", "beard": "10"},
+    "own": ["station-cap", "punch"]
   },
   "pt/hai": {
     "name": {"en": "Hải", "vi": "Hải", "zh": "Hải"},
