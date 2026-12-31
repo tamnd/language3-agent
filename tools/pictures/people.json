@@ -690,6 +690,13 @@
     "same": "en/hazel",
     "own": ["goat", "eye-lines"]
   },
+  "en/mayor": {
+    "name": {"en": "Mayor Dunn", "vi": "thị trưởng Dunn", "zh": "邓恩市长"},
+    "look": {"en": "a man of 70 with white hair combed back, a tie, a waistcoat and full cheeks, who says yes to everybody with his hand", "vi": "người đàn ông 70 tuổi, tóc bạc chải ngược, thắt cà vạt, mặc áo gi lê, má đầy, với ai cũng giơ tay bảo được", "zh": "七十岁的男人，白发向后梳，系领带，穿马甲，脸颊丰满，对谁都比手势说好"},
+    "parts": {"hair": "13", "body": "19", "nose": "10", "brows": "12", "eyes": "05", "lips": "22", "gesture": "okLongArm"},
+    "light": true,
+    "own": ["waistcoat", "cheeks", "lines"]
+  },
   "ja/emma": {
     "name": {"en": "Emma", "vi": "Emma", "zh": "Emma"},
     "look": {"en": "a woman of about 30 with light hair in a bun, held by a thin stick, and a hooded jumper", "vi": "người phụ nữ khoảng 30 tuổi, tóc sáng màu búi cao cài một que nhỏ, mặc áo có mũ", "zh": "三十岁左右的女人，浅色头发用细棍盘起，穿连帽衫"},
@@ -1732,8 +1739,8 @@
     "lightBeard": true,
     "own": ["waistcoat", "lens", "eye-lines"]
   },
-  "fr/morin": {
-    "name": {"en": "Doctor Morin", "vi": "bác sĩ Morin", "zh": "莫兰医生"},
+  "fr/lormel": {
+    "name": {"en": "Doctor Lormel", "vi": "bác sĩ Lormel", "zh": "洛梅尔医生"},
     "look": {"en": "a woman of 49 with very long black hair, glasses, a white jacket, a stethoscope and a pencil, who draws what nobody understands", "vi": "người phụ nữ 49 tuổi, tóc đen rất dài, đeo kính, mặc áo khoác trắng, có ống nghe và bút chì, ai không hiểu thì vẽ cho xem", "zh": "四十九岁的女人，黑发很长，戴眼镜，穿白外套，挂着听诊器，拿着铅笔，别人听不懂她就画出来"},
     "parts": {"hair": "28", "body": "16", "nose": "12", "brows": "08", "eyes": "05", "lips": "25", "glasses": "08"},
     "own": ["stethoscope", "pencil-ear"]
