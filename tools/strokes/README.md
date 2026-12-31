@@ -6,7 +6,7 @@ This tool makes the files that show how to write a sign, stroke by stroke. The c
 uv run tools/strokes/strokes.py ../language3-handbook/books --out ../language3-handbook/press/signs
 ```
 
-It reads the lessons and takes the signs from the blocks `words`, `signs` and `strokes`. Then it writes `zh.json`, `ja.json` and `tengwar.json`. The files have only the signs that the lessons use. Run it again when a lesson has a new sign. It needs [uv](https://docs.astral.sh/uv/), which gets shapely. The downloads go into `build/strokes`, and `--cache` gives another folder.
+It reads the lessons and takes the signs from the blocks `words`, `signs` and `strokes`. Then it writes `zh.json`, `ja.json`, `ko.json` and `tengwar.json`. The Chinese signs and the kanji are only those that the lessons use. All kana and all letters of Hangul are always there. Run it again when a lesson has a new sign. It needs [uv](https://docs.astral.sh/uv/), which gets shapely. The downloads go into `build/strokes`, and `--cache` gives another folder.
 
 [docs/strokes.md](https://github.com/tamnd/language3-handbook/blob/main/docs/strokes.md) in language3-handbook describes the form of the files.
 
@@ -17,11 +17,22 @@ It reads the lessons and takes the signs from the blocks `words`, `signs` and `s
 | Chinese | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi), `graphics.txt` | Arphic Public License | the shapes, the lines and the order |
 | Japanese | [AnimCJK](https://github.com/parsimonhi/animCJK), `graphicsJa.txt` and `graphicsJaKana.txt` | Arphic Public License | the shapes, the lines and the order |
 | Chinese | AnimCJK, `graphicsZhHans.txt` | Arphic Public License | only the number of strokes, as a check |
-| Japanese | [KanjiVG](https://github.com/KanjiVG/kanjivg) | CC BY-SA 3.0 | only the number of strokes, as a check |
+| Chinese | [Conway Stroke Data](https://github.com/stroke-input/stroke-input-data), `codepoint-character-sequence.txt` | CC BY 4.0 | only the order of the strokes, as a check |
+| Japanese | [KanjiVG](https://github.com/KanjiVG/kanjivg) | CC BY-SA 3.0 | only the number, the order and the direction of the strokes, as a check |
 
-Each source has a fixed version and a sha256 in `strokes.py`. The tool stops when a sha256 is wrong, when a sign has no data, and when the two sources of a language do not have the same number of strokes.
+Each source has a fixed version and a sha256 in `strokes.py`. The tool stops when a sha256 is wrong, when a sign has no data, and when the two sources of a language do not agree on the number or the order of the strokes.
+
+## The check of the order
+
+`order.py` compares our data with the second source. For Japanese it compares each line with the lines of KanjiVG, so it sees another order and another direction. Conway Stroke Data has only the kinds of the strokes in their order: a line to the right, a line down, a stroke to the lower left, a dot, or a stroke with a bend. So for Chinese the tool does not see it when two strokes of the same kind change places.
+
+`strokes.py` has the few signs where the sources differ: `MIDDLE_FIRST` changes three kanji to the order of KanjiVG, `AGREED` has two Chinese signs where a third source agrees with our data, and `STYLE` has one kanji with a stroke of another form.
 
 Our changes to the data: the square has 1000 units, y goes down, the lines are smooth, and each stroke has a place for its number. AnimCJK cuts a stroke that crosses itself into pieces, and the tool joins them again. The output stays under the Arphic Public License, so keep the text of the licence beside `zh.json` and `ja.json`, and give the credit.
+
+## Hangul
+
+`hangul.py` has our own drawing of the 40 letters, as centre lines. `brush()` in `strokes.py` makes the shape of a soft brush from them. The order of the strokes follows two Korean pages, [geulssibang.com](https://geulssibang.com/hangul/order/) and [sandpia.com](https://sandpia.com/my-ganada/ko/stroke-order). They agree on the 14 basic consonants and the 10 basic vowels. The first page also has the rule for the double consonants and the vowels of two parts: first the left or the upper part.
 
 ## Tengwar
 
