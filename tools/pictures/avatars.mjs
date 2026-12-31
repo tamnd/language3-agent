@@ -32,7 +32,11 @@ const WIDE = '-200 -200 2144 1944' // for a person with a size of their own
 // Where our own parts lie: on the clothes, behind the hair, on the hair, or on the face.
 const LAYER = {
   apron: 'clothes', headphones: 'top', stethoscope: 'clothes', 'bow-tie': 'clothes',
-  pencil: 'behind', earrings: 'top',
+  badge: 'clothes', oil: 'clothes', necklace: 'clothes', 'headphones-neck': 'clothes', cloth: 'clothes', popcorn: 'clothes',
+  baby: 'clothes', guitar: 'clothes', accordion: 'clothes', microphone: 'clothes', tape: 'clothes', strap: 'clothes',
+  spoon: 'clothes', 'scarf-striped': 'clothes', brooch: 'clothes', plait: 'clothes', 'plait-light': 'clothes',
+  pencil: 'behind', 'pencil-ear': 'top', earrings: 'top', headband: 'top', strand: 'top', cord: 'top', 'sunglasses-up': 'top',
+  'hat-brim': 'top', 'paper-cap': 'top', stubble: 'face', freckles: 'face',
   'glasses-up': 'top', helmet: 'top', 'motor-helmet': 'top', towel: 'top', 'station-cap': 'top', 'sun-hat': 'top',
   lines: 'face', 'eye-lines': 'face', cheeks: 'face', mask: 'face',
 }

@@ -93,9 +93,21 @@ OWN_PARTS = {
     "apron": "own drawing of an apron", "glasses-up": "own drawing of glasses on the hair",
     "headphones": "own drawing of headphones", "helmet": "own drawing of a bicycle helmet",
     "motor-helmet": "own drawing of a helmet", "mask": "own drawing of a mask", "towel": "own drawing of a towel",
-    "pencil": "own drawing of a pencil", "station-cap": "own drawing of a cap", "sun-hat": "own drawing of a hat",
+    "pencil": "own drawing of a pencil", "pencil-ear": "own drawing of a pencil",
+    "station-cap": "own drawing of a cap", "sun-hat": "own drawing of a hat",
     "stethoscope": "own drawing of a stethoscope", "bow-tie": "own drawing of a bow tie",
-    "earrings": "own drawing of an earring",
+    "earrings": "own drawing of an earring", "badge": "own drawing of a badge", "oil": "own drawing of a stain",
+    "necklace": "own drawing of a necklace", "headphones-neck": "own drawing of headphones",
+    "cloth": "own drawing of a cloth", "popcorn": "own drawing of popcorn", "baby": "own drawing of a baby",
+    "guitar": "own drawing of a guitar", "accordion": "own drawing of an accordion",
+    "microphone": "own drawing of a microphone", "tape": "own drawing of a measuring tape",
+    "strap": "own drawing of a strap", "spoon": "own drawing of a spoon", "scarf-striped": "own drawing of a scarf",
+    "brooch": "own drawing of a brooch", "plait": "own drawing of a plait", "plait-light": "own drawing of a plait",
+    "headband": "own drawing of a hair band", "strand": "own drawing of a white strand",
+    "cord": "own drawing of a cord", "sunglasses-up": "own drawing of sunglasses on the hair",
+    "hat-brim": "own drawing of a hat", "paper-cap": "own drawing of a paper cap",
+    "stubble": "own drawing of a short beard",
+    "freckles": "own drawing of freckles",
 }
 
 

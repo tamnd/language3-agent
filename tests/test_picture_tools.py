@@ -45,12 +45,17 @@ def test_a_person_is_complete(key):
 
 
 def test_two_people_in_one_book_are_different():
+    """People with the same hair have other clothes, and also another hat, beard or pair of glasses."""
     seen = {}
     for key, person in PEOPLE.items():
-        if "parts" in person:
-            look = (key.split("/")[0], person["parts"]["hair"], person.get("light"))
-            assert look not in seen, f"{key} has the hair of {seen.get(look)}"
-            seen[look] = key
+        if "parts" not in person:
+            continue
+        parts = person["parts"]
+        head = (parts.get("beard"), parts.get("glasses"), tuple(person.get("own", [])), person.get("child"))
+        same = seen.setdefault((key.split("/")[0], parts["hair"], person.get("light")), [])
+        for other, body, other_head in same:
+            assert parts["body"] != body and head != other_head, f"{key} looks like {other}"
+        same.append((key, parts["body"], head))
 
 
 def test_each_animal_has_a_text_and_is_a_drawing_of_its_own():
