@@ -1,0 +1,1 @@
+- Fixed: `pr.py` opens no pull request when a file of the branch has the marks of a merge conflict.

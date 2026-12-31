@@ -1,0 +1,2 @@
+- Changed: `update_branch.py` lets the handbook write its table of the books, so a branch with a new book gets the links of each level.
+- Fixed: The tests of the project tools also run on a computer that signs each Git tag.

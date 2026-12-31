@@ -18,23 +18,30 @@ export LANGUAGE3_HOST_FOLDER=language3      # the folder for the work, below the
 export LANGUAGE3_HOST_PATH=.local/bin       # where `uv` is, when it is not in PATH there
 ```
 
-The host needs `bash`, `git`, `rsync`, [uv](https://docs.astral.sh/uv/), Java for EPUBCheck, and `pdftoppm` and `pdfinfo` from Poppler. Your computer needs Python 3.12, `ssh`, `rsync` and `ffmpeg`, and `pdftoppm` for `pair`. The scripts write only into the folders `preview` and `work` in the folder of the host. They remove files there that your worktree does not have, so keep nothing of your own in these two folders.
+When more than one person or program works on one host with the same folder, let the heavy commands wait for each other. This number is how many can run at the same time. A command waits at most 15 minutes for a free place, and the host needs `flock` for it.
+
+```sh
+export LANGUAGE3_HOST_JOBS=3
+```
+
+The host needs `bash`, `git`, `rsync`, [uv](https://docs.astral.sh/uv/), Java for EPUBCheck, and `pdftoppm` and `pdfinfo` from Poppler. Your computer needs Python 3.12, `ssh`, `rsync` and `ffmpeg`, and `pdftoppm` for `pair`. The scripts write only into the folders `preview` and `work` in the folder of the host, and into `places` for the waiting. They remove files there that your worktree does not have, so keep nothing of your own in these two folders.
 
 ## One book
 
 ```sh
-python3 tools/preview/preview.py book ../language3-handbook books/vi/en
+python3 tools/preview/preview.py book ../language3-handbook books/vi/en/a1
 ```
 
-The last lines are the sheet with all pages and the PDF. The first run takes longer, because the host gets the fonts and EPUBCheck. Make the first book alone, and the next ones at the same time if you like. The status is 1 when a check found a fault, also when the book was made.
+The last lines are the sheet with all pages and the PDF. The checks are those of the handbook: the form of each block, the level, and the method. A line with `look:` is only a hint. The first run takes longer, because the host gets the fonts and EPUBCheck. Make the first book alone, and the next ones at the same time if you like. The status is 1 when a check found a fault, also when the book was made.
 
 - `--pages 4-9 --dpi 110` gives single pages that you can read, in the folder `pages` beside the PDF.
+- `--last 16` gives the last 16 pages, for the unit that you wrote now.
 - `--no-epub` makes only the PDF.
-- `--press ../other-worktree` takes the design, the scripts and all other files from another worktree, and only the lessons of the language and the pictures from the first one. So a writer sees the lessons in a new design before it is merged. Add `--name` to keep both books.
+- `--press ../other-worktree` takes the design, the scripts and all other files from another worktree, and only the books of the same target language and the pictures from the first one. So a writer sees the lessons in a new design before it is merged. Add `--name` to keep both books.
 - `--pictures FOLDER` adds pictures that are not in the repository yet.
 
 ```sh
-python3 tools/preview/preview.py pair /tmp/language3-preview/vi-from-en/vi-from-en.pdf 6 7
+python3 tools/preview/preview.py pair /tmp/language3-preview/vi-from-en-a1/vi-from-en-a1.pdf 6 7
 ```
 
 ## The checks and all books
@@ -50,5 +57,5 @@ python3 tools/preview/remote.py ../language3-agent 'CHANGES_BASE=$(git rev-parse
 To see that a change of one lesson makes only the books of this lesson, build two times and change a lesson between them:
 
 ```sh
-python3 tools/preview/remote.py ../language3-handbook "scripts/build.sh && echo 'One more line.' >>books/vi/en/01.md && scripts/build.sh"
+python3 tools/preview/remote.py ../language3-handbook "scripts/build.sh && echo 'One more line.' >>books/vi/en/a1/01.md && scripts/build.sh"
 ```

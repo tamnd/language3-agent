@@ -8,6 +8,8 @@ You need Python 3.12 or later, `git`, and the program [gh](https://cli.github.co
 | --- | --- |
 | `issues.py` | Makes and changes labels, milestones and issues, ticks boxes, and closes issues with a report |
 | `pr.py` | Opens a pull request with the reference to its issue, and waits until pull requests are merged |
+| `update_branch.py` | Merges the newest main into a branch and solves the conflicts that have a clear answer |
+| `wave_issues.py` | Writes the issues of new languages for `plan.toml` from their language plans |
 | `release.py` | Makes a release: the change notes, the pull request, the tag and the files |
 | `unit_text.py` | Writes the text of the pull request for one unit of a course |
 
@@ -47,7 +49,21 @@ When an issue is complete, `done` ticks all boxes, closes the issue, ticks its l
 python3 tools/project/issues.py done "v0.3.0|Build the lesson player" --pull https://github.com/OWNER/NAME/pull/12 --say "A learner can now do a unit from the start to the end."
 ```
 
+For new languages, `wave_issues.py` prints one issue for each language plan. Each plan has the table `## Levels` and the list `## Checklist`. Read the text and add it to `plan.toml`.
+
+```sh
+python3 tools/project/wave_issues.py ../plans/languages ko=Korean es=Spanish >issues.toml
+```
+
 ## Pull requests
+
+GitHub joins all commits of a pull request into one commit. A branch that started from the merged branch then has conflicts with its own old text. Before you open the next pull request, bring the branch up to date:
+
+```sh
+python3 tools/project/update_branch.py ../language3-handbook
+```
+
+The script keeps the file of the branch only when the file of main is in the history of the branch. It removes change notes that are in a release, and it runs `scripts/books_table.py` of the handbook, which writes the table of the books in the README. When a conflict has no clear answer, it names the file and makes no commit. It pushes nothing.
 
 Commit your work on a branch, and write the text of the pull request into a file outside of the repository. The text has the parts `## Changes`, `## Checks` and `## Not checked`. The script adds the first line with the references.
 

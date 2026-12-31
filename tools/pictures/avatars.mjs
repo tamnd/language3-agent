@@ -27,6 +27,15 @@ const PLACE = {
 const MAYBE = ['beard', 'glasses', 'gesture'] // the parts that a person can be without
 const HEAD = '365 185 990 990' // the part of the drawing that goes into a circle
 const ALL = '0 0 1744 1744'
+const WIDE = '-200 -200 2144 1944' // for a person with a size of their own
+
+// Where our own parts lie: on the clothes, behind the hair, on the hair, or on the face.
+const LAYER = {
+  apron: 'clothes', headphones: 'top', stethoscope: 'clothes',
+  pencil: 'behind',
+  'glasses-up': 'top', helmet: 'top', 'motor-helmet': 'top', towel: 'top', 'station-cap': 'top', 'sun-hat': 'top',
+  lines: 'face', 'eye-lines': 'face', cheeks: 'face', mask: 'face',
+}
 
 const pen = drawing => '<g fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">'
   + drawing.replaceAll("'", '"') + '</g>'
@@ -72,11 +81,20 @@ function draw(person, parts) {
     if (mine) drawn[part] = pen(mine)
   }
   if (parts.glasses) drawn.brows = `<g transform="translate(0 -46)">${drawn.brows}</g>`
-  if (person.light && parts.hair !== 'bald') {
-    drawn.hair = drawn.hair.replaceAll('fill="#000"',
-      'fill="#fff" stroke="#000" stroke-width="15" stroke-linejoin="round"')
-  }
+  const white = drawing => drawing.replaceAll('fill="#000"',
+    'fill="#fff" stroke="#000" stroke-width="15" stroke-linejoin="round"')
+  if (person.light && parts.hair !== 'bald') drawn.hair = white(drawn.hair)
+  if (person.lightBeard) drawn.beard = white(drawn.beard)
+  if (person.child) child(drawn)
   return drawn
+}
+
+/** A child has a small body, a short neck and a face that sits low in a large head. */
+function child(drawn) {
+  drawn.body = `<g transform="translate(168 0) scale(0.8 1)">${drawn.body}</g>`
+  for (const part of ['eyes', 'brows', 'glasses']) drawn[part] = `<g transform="translate(0 52)">${drawn[part]}</g>`
+  drawn.nose = `<g transform="translate(0 34)">${drawn.nose}</g>`
+  drawn.lips = `<g transform="translate(0 16)">${drawn.lips}</g>`
 }
 
 function picture(id, person, kind, mood) {
@@ -84,12 +102,15 @@ function picture(id, person, kind, mood) {
   const parts = { ...rest, ...moods[mood], ...person.moods?.[mood] }
   if (kind === 'body') parts.gesture = gesture
   const d = draw(person, parts)
-  const mine = name => person.own?.includes(name) ? pen(own[name]) : ''
+  const mine = layer => (person.own ?? []).filter(name => LAYER[name] === layer).map(name => pen(own[name])).join('')
   const [language, name] = id.split('/')
   const key = `${language}-${name}-${kind}${mood === 'normal' ? '' : mood}-` // two pictures on one page share no id
-  const drawing = [d.base, d.body, mine('apron'), d.hair, d.lips, d.beard, d.nose, d.eyes, d.glasses, d.brows,
-    mine('lines'), mine('cheeks'), d.gesture].join('').replaceAll(' id="', ` id="${key}`).replaceAll('url(#', `url(#${key}`)
-  const box = kind === 'body' ? ALL : person.box ?? HEAD
+  let drawing = [d.base, d.body, mine('clothes'), mine('behind'), d.hair, mine('top'), d.lips, d.beard, d.nose, d.eyes,
+    d.glasses, d.brows, mine('face'), d.gesture].join('').replaceAll(' id="', ` id="${key}`).replaceAll('url(#', `url(#${key}`)
+  const box = kind === 'body' ? (person.size ? WIDE : ALL) : person.box ?? HEAD
+  if (kind === 'body' && person.size) { // smaller or larger than the others, on the same lower edge
+    drawing = `<g transform="translate(872 1744) scale(${person.size}) translate(-872 -1744)">${drawing}</g>`
+  }
   fs.mkdirSync(`${out}/${language}`, { recursive: true })
   fs.writeFileSync(`${out}/${language}/${kind}-${name}${mood === 'normal' ? '' : `-${mood}`}.svg`,
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" fill="none">${drawing}</svg>\n`)

@@ -1,0 +1,170 @@
+# The plan that the catalogue reads: which language comes in which wave, and the rule that fills wave 4.
+# The codes are ISO 639-3, as Glottolog prints them. The name is only for the reader of this file.
+
+# The languages that a person put into a wave.
+[waves.0]
+"Vietnamese" = "vie"
+"English" = "eng"
+"Mandarin" = "cmn"
+"Japanese" = "jpn"
+"Esperanto" = "epo"
+"Latin" = "lat"
+"Sindarin" = "sjn"
+
+[waves.1]
+"Korean" = "kor"
+"French" = "fra"
+"Spanish" = "spa"
+"German" = "deu"
+"Portuguese" = "por"
+"Italian" = "ita"
+"Hindi" = "hin"
+"Khmer" = "khm"
+
+[waves.2]
+"Russian" = "rus"
+"Indonesian" = "ind"
+"Turkish" = "tur"
+"Polish" = "pol"
+"Ukrainian" = "ukr"
+"Dutch" = "nld"
+"Thai" = "tha"
+"Lao" = "lao"
+"Burmese" = "mya"
+"Malay" = "zsm"
+"Tagalog" = "tgl"
+"Cantonese" = "yue"
+"Standard Arabic" = "arb"
+"Egyptian Arabic" = "arz"
+"Bengali" = "ben"
+"Urdu" = "urd"
+"Tamil" = "tam"
+"Telugu" = "tel"
+"Marathi" = "mar"
+"Eastern Punjabi" = "pan"
+"Persian" = "pes"
+"Swahili" = "swh"
+"Hausa" = "hau"
+"Amharic" = "amh"
+"Yoruba" = "yor"
+"Igbo" = "ibo"
+"Toki Pona" = "tok"
+
+[waves.3]
+"Gujarati" = "guj"
+"Kannada" = "kan"
+"Malayalam" = "mal"
+"Odia" = "ory"
+"Assamese" = "asm"
+"Nepali" = "npi"
+"Sinhala" = "sin"
+"Sindhi" = "snd"
+"Western Punjabi" = "pnb"
+"Saraiki" = "skr"
+"Bhojpuri" = "bho"
+"Maithili" = "mai"
+"Magahi" = "mag"
+"Kurmanji" = "kmr"
+"Sorani" = "ckb"
+"Pashto" = "pbu"
+"Azerbaijani" = "azj"
+"Uzbek" = "uzn"
+"Kazakh" = "kaz"
+"Hebrew" = "heb"
+"Romanian" = "ron"
+"Greek" = "ell"
+"Czech" = "ces"
+"Hungarian" = "hun"
+"Swedish" = "swe"
+"Norwegian" = "nor"
+"Danish" = "dan"
+"Finnish" = "fin"
+"Bulgarian" = "bul"
+"Bosnian-Croatian-Montenegrin-Serbian" = "hbs"
+"Catalan" = "cat"
+"Javanese" = "jav"
+"Sundanese" = "sun"
+"Cebuano" = "ceb"
+"Ilocano" = "ilo"
+"Madurese" = "mad"
+"Taigi" = "nan"
+"Wu" = "wuu"
+"Hakka" = "hak"
+"Levantine" = "apc"
+"Moroccan" = "ary"
+"Iraqi" = "acm"
+"Oromo" = "gaz"
+"Somali" = "som"
+"Zulu" = "zul"
+"Xhosa" = "xho"
+"Shona" = "sna"
+"Chichewa" = "nya"
+"Kinyarwanda" = "kin"
+"Lingala" = "lin"
+"Wolof" = "wol"
+"Twi" = "aka"
+"Malagasy" = "plt"
+"Haitian Creole" = "hat"
+"Nigerian Pidgin" = "pcm"
+"Tigrinya" = "tir"
+"Quechua" = "quz"
+"Guaraní" = "gug"
+"Ancient Greek" = "grc"
+"Sanskrit" = "san"
+
+# Smaller languages with strong institutions. They come into wave 4 with no test.
+[named]
+"Irish" = "gle"
+"Welsh" = "cym"
+"Basque" = "eus"
+"Icelandic" = "isl"
+"Estonian" = "ekk"
+"Latvian" = "lav"
+"Lithuanian" = "lit"
+"Georgian" = "kat"
+"Armenian" = "hye"
+"Mongolian" = "khk"
+"Tibetan" = "bod"
+"Maltese" = "mlt"
+
+# The partner lane: a language here gets a profile page, and nothing more until its community says yes.
+# The names are groups, and each code is one language of the group.
+[partner_lane]
+"Mông" = ["mww", "hnj"]
+"Thái" = ["blt", "twh"]
+"Tày" = "tyz"
+"Nùng" = "nut"
+"Mường" = "mtq"
+"Ê Đê" = "rad"
+"Gia Rai" = "jra"
+"Ba Na" = "bdq"
+"Chăm" = ["cjm", "cja"]
+"Mnông" = ["mng", "cmo"]
+"Dao" = ["ium", "mji"]
+"Cơ Tu" = "ktv"
+"Raglai" = ["rog", "rgs", "roc"]
+
+[lists]
+# Languages of the waves above that also need a partner.
+with_partner = ["quz", "gug"]
+# Languages from films and books that the plan leaves out.
+left_out = ["qya", "tlh"]
+# Glottocodes of languages of a community that Glottolog does not list as a first language of people.
+community_owned = ["pala1356"]
+# Members of these macrolanguages are separate languages for us.
+separate = ["zh"]
+
+# Near doubles that no macrolanguage code shows: code = the language that stands for it.
+[same_as]
+fil = "tgl"
+
+# In a macrolanguage the member with the largest open data stands for all. Here the standard language is another one.
+[stands_for]
+sq = "als"
+
+# The rule of wave 4, and the people hours of one starter course: our own estimate, the low and the high one.
+[rule]
+places = 200
+articles = 1000
+speakers = 1000000
+hours = [135, 165]

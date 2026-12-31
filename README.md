@@ -109,7 +109,7 @@ The program has no rule for one language by name. It reads the rules from `langu
 
 The plan of the work is in the [milestone issues of tamnd/language3](https://github.com/tamnd/language3/issues?q=is%3Aissue+label%3Akind%2Ftracking).
 
-The folder [tools/](tools/README.md) has the scripts for the people who make Language 3.0: the plan, the issues, the pull requests, the releases and the pictures of the books. You do not need them to use `lhb`.
+The folder [tools/](tools/README.md) has the scripts for the people who make Language 3.0: the plan, the issues, the pull requests, the releases, the pictures of the books, and the sound of the lessons ([tools/audio/](tools/audio/README.md)). You do not need them to use `lhb`.
 
 ## Help
 

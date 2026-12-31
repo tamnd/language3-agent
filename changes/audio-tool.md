@@ -1,0 +1,1 @@
+- Added: The folder `tools/audio/` has the tool that makes the sound of the lessons in Vietnamese, English, Chinese, Japanese, Latin, Esperanto and Sindarin. It uses only free voices, makes a clip at natural speed and at learner speed, checks each clip, and joins the lines of a book to tracks.

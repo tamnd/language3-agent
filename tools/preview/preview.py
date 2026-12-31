@@ -36,24 +36,39 @@ def pages(text):
     return int(found[1]), int(found[2] or found[1])
 
 
-def script(book, name, span=None, dpi=60, epub=True):
+def number(text):
+    if not text.isdecimal() or not int(text):
+        raise argparse.ArgumentTypeError(f"{text} is not a number from 1")
+    return int(text)
+
+
+def script(book, name, span=None, dpi=60, epub=True, last=None):
     """What the host does. The fonts are the same for each preview, so they have one folder."""
     q, press = shlex.quote, "uv run -q --locked python -m press"
     pdf = q(f"dist/{name}.pdf")
     lines = ["mkdir -p build ../fonts", "rm -rf dist png build/fonts", "mkdir png", "ln -s ../../fonts build/fonts",
              "uv run -q --locked python scripts/fonts.py ../fonts", "faults=0",
-             f"{press}.check {q(book)} || faults={FAULTS}",
-             f"{press} {q(book)} --out dist{'' if epub else ' --no-epub'}"]
+             f"{press}.check {q(book)} || faults={FAULTS}"]
+    if book.startswith("books/"):       # a worktree from before the levels does not have these two checks
+        lines += [f"if [ -f press/{x}.py ]; then {press}.{x} {q(book)} || faults={FAULTS}; fi"
+                  for x in ("levels", "method")]
+    lines += [f"{press} {q(book)} --out dist{'' if epub else ' --no-epub'}",
+              f"count=$(pdfinfo {pdf} | sed -n 's/^Pages: *//p')"]
     if epub:
         lines += [f"echo {q(f'dist/{name}.epub')} >build/made.txt", f"bash scripts/epubcheck.sh || faults={FAULTS}"]
-    first_last = f"-f {span[0]} -l {span[1]} " if span else ""
-    lines += [f"pdftoppm -r {dpi} {first_last}-png {pdf} png/p", f"pdfinfo {pdf} | grep Pages", "exit $faults"]
+    chosen = ""
+    if span:
+        chosen = f"-f {span[0]} -l {span[1]} "
+    elif last:
+        chosen = f"-f $((count > {last} ? count - {last} + 1 : 1)) "
+    lines += [f"pdftoppm -r {dpi} {chosen}-png {pdf} png/p", 'echo "$count pages"', "exit $faults"]
     return "\n".join(lines)
 
 
 def send(host, folder, tree, book, press=None, pictures=None):
-    """The files for one book. With `press` the design comes from another worktree and the lessons from this one."""
-    lessons = str(pathlib.PurePosixPath(book).parent)
+    """The files for one book. With `press` the design comes from another worktree, and from this one all books of the
+    same language, as books/vi: the checks compare the versions for different learners."""
+    lessons = "/".join(book.split("/")[:2])
     if press:
         host.send(press, folder, exclude=[*MADE, "/png", f"/{lessons}"])
         host.run(folder, f"mkdir -p {shlex.quote(lessons)}")
@@ -80,7 +95,7 @@ def make(host, a):
     tree, book = a.worktree.resolve(), pathlib.PurePosixPath(a.book).as_posix()
     name = book_name(tree / book)
     label = a.name or name
-    if not NAME.fullmatch(label) or label == "fonts":
+    if not NAME.fullmatch(label) or label in ("fonts", "places"):
         raise ValueError(f"{label} cannot be the name of a folder")
     lessons = sorted(str(p.relative_to(tree)) for p in (tree / book).glob("*.md"))
     if subprocess.run([sys.executable, "scripts/style.py", *lessons], cwd=tree).returncode:
@@ -88,7 +103,7 @@ def make(host, a):
     folder = f"preview/{label}"
     host.run(folder, "true")
     send(host, folder, tree, book, a.press and a.press.resolve(), a.pictures)
-    status = host.run(folder, script(book, name, a.pages, a.dpi, a.epub))
+    status = host.run(folder, script(book, name, a.pages, a.dpi, a.epub, a.last), heavy=True)
     if status not in (0, FAULTS):
         raise ValueError("the book was not made")
     out = a.out or pathlib.Path(tempfile.gettempdir()) / "language3-preview" / label
@@ -118,8 +133,10 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="command", required=True)
     b = sub.add_parser("book", help="make one book and look at its pages")
     b.add_argument("worktree", type=pathlib.Path, help="a worktree of language3-handbook")
-    b.add_argument("book", help="the folder of the book in it, as books/vi/en")
-    b.add_argument("--pages", type=pages, help="only these pages as pictures, as 4-9 (all)")
+    b.add_argument("book", help="the folder of the book in it, as books/vi/en/a1")
+    some = b.add_mutually_exclusive_group()
+    some.add_argument("--pages", type=pages, help="only these pages as pictures, as 4-9 (all)")
+    some.add_argument("--last", type=number, metavar="N", help="only the last N pages as pictures")
     b.add_argument("--dpi", type=int, default=60, help="the size of the pictures: 60 for a sheet, 110 to read (60)")
     b.add_argument("--columns", type=int, default=6, help="how many pages stand side by side on the sheet (6)")
     b.add_argument("--press", type=pathlib.Path, help="take the design from this other worktree of the handbook")
