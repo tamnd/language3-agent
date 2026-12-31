@@ -646,6 +646,14 @@
     "light": true,
     "own": ["stethoscope", "mask", "lines"]
   },
+  "ja/yui": {
+    "name": {"en": "Yui", "vi": "Yui", "zh": "Yui"},
+    "look": {"en": "a girl of about 5 with two puffs of black hair and a school blouse with a name tag, who raises a finger and asks", "vi": "bé gái khoảng 5 tuổi, tóc đen buộc hai chỏm, mặc áo mẫu giáo có bảng tên, giơ một ngón tay để hỏi", "zh": "五岁左右的女孩，黑发扎成两个小揪，穿幼儿园衣服，别着名牌，举着一根手指提问"},
+    "parts": {"hair": "59", "body": "21", "nose": "16", "brows": "12", "eyes": "05", "lips": "14", "gesture": "pointLongArm"},
+    "child": true,
+    "size": 0.76,
+    "own": ["name-tag"]
+  },
   "eo/petro": {
     "name": {"en": "Petro", "vi": "Petro", "zh": "Petro"},
     "look": {"en": "a man of about 65 with white hair, a white moustache and a jacket", "vi": "người đàn ông khoảng 65 tuổi, tóc bạc, ria mép bạc, mặc áo khoác", "zh": "六十五岁左右的男人，白头发，白胡子，穿外套"},
@@ -1639,6 +1647,26 @@
     "look": {"en": "a woman of about 41 with dark hair in a knot and a white coat, who raises a finger and keeps a secret", "vi": "người phụ nữ khoảng 41 tuổi, tóc sẫm màu búi sau gáy, mặc áo choàng trắng, giơ một ngón tay, giữ kín bí mật", "zh": "四十一岁左右的女人，深色头发盘在脑后，穿白大褂，竖着一根手指，保守着秘密"},
     "parts": {"hair": "30", "body": "16", "nose": "16", "brows": "04", "eyes": "05", "lips": "22", "gesture": "pointLongArm"},
     "own": ["name-tag"]
+  },
+  "it/conte": {
+    "name": {"en": "the count", "vi": "ông bá tước", "zh": "伯爵"},
+    "look": {"en": "an old actor of about 84 with long white hair combed back, a thin moustache and a black cape, who lays a hand on his heart", "vi": "ông diễn viên già khoảng 84 tuổi, tóc bạc dài chải ngược, ria mép mỏng, khoác áo choàng đen, đặt tay lên ngực", "zh": "八十四岁左右的老演员，白色长发向后梳，留着细细的小胡子，披着黑色斗篷，一只手放在胸口"},
+    "parts": {"hair": "35", "body": "21", "nose": "10", "brows": "05", "eyes": "05", "lips": "22", "beard": "05"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["mane", "cape", "hand-heart", "lines"]
+  },
+  "it/commessa": {
+    "name": {"en": "the shop assistant", "vi": "cô bán hàng", "zh": "女店员"},
+    "look": {"en": "a woman of about 30 with a black plait, a plain jumper and a tape measure round her neck, who smiles patiently", "vi": "người phụ nữ khoảng 30 tuổi, tóc đen tết bím, mặc áo len trơn, quàng thước dây ở cổ, cười kiên nhẫn", "zh": "三十岁左右的女人，黑发编成辫子，穿素色毛衣，脖子上挂着软尺，耐心地微笑"},
+    "parts": {"hair": "24", "body": "21", "nose": "13", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["knit", "tape", "plait"]
+  },
+  "it/portiere": {
+    "name": {"en": "the hotel porter", "vi": "người trực khách sạn", "zh": "旅馆前台"},
+    "look": {"en": "a bald man of about 52 with a short dark beard, a black waistcoat, a tie and a big key, with a very serious look", "vi": "người đàn ông hói khoảng 52 tuổi, râu ngắn sẫm màu, mặc áo gi lê đen, thắt cà vạt, cầm chìa khóa to, vẻ mặt rất nghiêm", "zh": "五十二岁左右的秃顶男人，留着深色短胡子，穿黑马甲，系领带，拿着一把大钥匙，表情很严肃"},
+    "parts": {"hair": "bald", "body": "20", "nose": "18", "brows": "07", "eyes": "05", "lips": "21", "beard": "08", "gesture": "okLongArm"},
+    "own": ["waistcoat", "big-key", "eye-lines"]
   },
   "pt/hai": {
     "name": {"en": "Hải", "vi": "Hải", "zh": "Hải"},
