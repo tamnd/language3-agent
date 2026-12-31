@@ -52,11 +52,12 @@ KANA = "\u3041-\u3096\u309b-\u309e\u30a1-\u30fa\u30fc-\u30fe"
 SIGN = re.compile(rf"[{KANA}\u3005\u3400-\u9fff]")
 BLOCK = re.compile(r"^::: (signs|strokes|words)\b[^\n]*\n(.*?)^:::$", re.S | re.M)
 # Japanese signs where AnimCJK has another order than KanjiVG: the middle of the lower part of 糸 comes first.
-MIDDLE_FIRST = {"約": (3, 4), "絵": (3, 4), "緒": (3, 4)}
+MIDDLE_FIRST = "約絵緒紙紅純級細紹終組経結絡給統絶続綿緑線練縦"
 # Chinese signs where Conway Stroke Data has another order. The numbers on the pages of zdic.net agree with ours:
 # 125211 and 41525135112534354. For 再 the picture 再-bw.png on Wikimedia Commons does so too.
 AGREED = {"再", "赢"}
-STYLE = {"曜": ["direction of 13"]}       # the same stroke is a dot in one source and a short line in the other
+# The same stroke is a dot in one source and a short line in the other. 筆 and 笑 have the last one of the bamboo.
+STYLE = {"曜": ["direction of 13"], **{x: ["direction of 6"] for x in "笑筆等筋答算"}}
 BOX = 1000      # each sign stands in a square of 1000 units, and y goes down
 FRAME = Polygon([(28, 28), (972, 28), (972, 972), (28, 972)])
 
@@ -248,9 +249,9 @@ def signs_of(target, signs, cache):
         found = dict(rows("kana", signs, cache)) | dict(rows("kanji", signs, cache))
         lines = kanjivg(signs, cache)
         second = {x: len(s) for x, s in lines.items()}
-        for x, (i, j) in MIDDLE_FIRST.items():
+        for x in MIDDLE_FIRST:
             if x in found:
-                found[x][i], found[x][j] = found[x][j], found[x][i]
+                found[x][3], found[x][4] = found[x][4], found[x][3]
     if missing := sorted(signs - found.keys()):
         raise SystemExit(f"strokes: no data for {' '.join(missing)}")
     if other := [f"{x} ({len(found[x])} and {second.get(x)})" for x in sorted(found) if second.get(x) != len(found[x])]:

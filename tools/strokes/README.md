@@ -26,7 +26,7 @@ Each source has a fixed version and a sha256 in `strokes.py`. The tool stops whe
 
 `order.py` compares our data with the second source. For Japanese it compares each line with the lines of KanjiVG, so it sees another order and another direction. Conway Stroke Data has only the kinds of the strokes in their order: a line to the right, a line down, a stroke to the lower left, a dot, or a stroke with a bend. So for Chinese the tool does not see it when two strokes of the same kind change places.
 
-`strokes.py` has the few signs where the sources differ: `MIDDLE_FIRST` changes three kanji to the order of KanjiVG, `AGREED` has two Chinese signs where a third source agrees with our data, and `STYLE` has one kanji with a stroke of another form.
+`strokes.py` has the few signs where the sources differ: `MIDDLE_FIRST` changes the kanji with 糸 on the left to the order of KanjiVG, `AGREED` has two Chinese signs where a third source agrees with our data, and `STYLE` has the kanji with a stroke of another form.
 
 Our changes to the data: the square has 1000 units, y goes down, the lines are smooth, and each stroke has a place for its number. AnimCJK cuts a stroke that crosses itself into pieces, and the tool joins them again. The output stays under the Arphic Public License, so keep the text of the licence beside `zh.json` and `ja.json`, and give the credit.
 
