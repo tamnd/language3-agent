@@ -2,3 +2,4 @@
 - Added: Esperanto, Latin and Sindarin have the voice slot `m4`, the low voice of an older man.
 - Changed: The audio tool uses other voices for Chinese women and for Vietnamese men, after a test of 11 Chinese voices and 4 Vietnamese voices.
 - Fixed: The Sindarin voice says the end of *têw* and *dêw*.
+- Added: Qwen3-TTS speaks Korean. It can say the difference between 살 and 쌀, and Kitten TTS cannot. The check asks Whisper which of the two it hears.

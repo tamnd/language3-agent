@@ -214,8 +214,6 @@ class Maker:
                 )
             if answer.get("signs"):  # the engine knows the times of its syllables better than Whisper
                 pieces = [(c, s - cut, e - cut) for c, s, e in answer["signs"]]
-            if answer.get("signs"):  # the engine knows the times of its syllables better than Whisper
-                pieces = [(c, s - cut, e - cut) for c, s, e in answer["signs"]]
             got["words"] = hearing.words_of(text, pieces, line["language"], line.get("words"), (a, b))
         if line["language"] in phones.RULES:
             got["words"] = [

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Set up l3audio in this folder: two Python environments and the models. Needs python3 (3.12) and ffmpeg. About 9 GB.
+# Set up l3audio in this folder: three Python environments and the models. Needs python3 (3.12) and ffmpeg. About 13 GB.
 # sh setup.sh            the engines that the lessons use
 # sh setup.sh compare    also the model LatinLingo, for the comparison only
 set -e
@@ -22,6 +22,10 @@ $U venv/speech/bin/python $CPU torch==2.10.0+cpu torchaudio==2.10.0+cpu torchao=
   "safetensors>=0.7" sentencepiece llvmlite numba pyyaml tqdm peft unidic-lite==1.0.8 "dacvae @ git+https://github.com/facebookresearch/dacvae" \
   "silentcipher @ git+https://github.com/SesameAILabs/silentcipher.git@d46d7d0893a583d8968ab3a6626e2289faec9152"
 
+[ -d venv/qwen ] || python3 -m venv venv/qwen
+$U venv/qwen/bin/python $CPU torch==2.10.0+cpu torchaudio==2.10.0+cpu transformers==4.57.3 accelerate==1.12.0 librosa soundfile==0.14.0 soxr==1.2.0 sox onnxruntime==1.32.0 einops num2words==0.5.14
+$U venv/qwen/bin/python --no-deps qwen-tts==0.1.1  # it asks for gradio, and we need no web page
+
 venv/main/bin/python - "$1" <<'P'
 import pathlib
 import sys
@@ -30,6 +34,7 @@ MODELS = [
     ("hexgrad/Kokoro-82M", "f3ff3571791e39611d31c381e3a41a3af07b4987", None),
     ("hexgrad/Kokoro-82M-v1.1-zh", "01e7505bd6a7a2ac4975463114c3a7650a9f7218", None),
     ("KittenML/kitten-tts-2-mini", "8e89ae2a718ee4bb893c67d67657e520e6112faf", ["vocab.json", "config.json", "kitten_tts_2_mini.onnx", "voices_*.npz"]),
+    ("Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice", "85e237c12c027371202489a0ec509ded67b5e4b5", None),
     ("pnnbao-ump/VieNeu-TTS-v3-Turbo", "b5daee790bf7f94da74232259b4d8388dd2b80a7", None),
     ("OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX", "ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae", None),
     ("deepdml/faster-whisper-large-v3-turbo-ct2", "4df90f75321148c3a29a9e2351b7ddf8f5b115a8", None),

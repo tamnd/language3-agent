@@ -353,11 +353,24 @@ def serve(ear, lines, out):
 VI_ALL = ["", "\u0300", "\u0301", "\u0309", "\u0323"]
 
 
+KO_FIRST = (
+    (0, 1, 15),
+    (3, 4, 16),
+    (7, 8, 17),
+    (9, 10),
+    (12, 13, 14),
+)  # ㄱㄲㅋ ㄷㄸㅌ ㅂㅃㅍ ㅅㅆ ㅈㅉㅊ, places in Unicode
+
+
 def rivals(word, language):
     """The words that a learner must not hear in the place of this one: the same syllable with another tone, the
-    other length of a vowel.
+    other length of a vowel, or in Korean the plain, the tense and the breathy form of the first consonant.
     """
     w = plain(word)
+    if language == "ko" and 0 < len(w) < 3 and "가" <= w[0] <= "힣":
+        first, rest = divmod(ord(w[0]) - 0xAC00, 588)
+        group = next((g for g in KO_FIRST if first in g), (first,))
+        return [w] + [chr(0xAC00 + k * 588 + rest) + w[1:] for k in group if k != first]
     if language == "en" and len(w) == 1:
         return [w] + [c for c in "abcdefghijklmnopqrstuvwxyz" if c != w]
     if language == "vi" and " " not in w:

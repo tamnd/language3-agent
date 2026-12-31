@@ -80,6 +80,19 @@
     "weights": "Apache-2.0"
    },
    "own_pace": true
+  },
+  "qwen": {
+   "name": "Qwen3-TTS 0.6B CustomVoice",
+   "version": "qwen-tts 0.1.1",
+   "venv": "qwen",
+   "worker": "qwen_worker.py",
+   "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+   "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+   "licence": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "own_pace": false
   }
  },
  "voices": {
@@ -712,6 +725,28 @@
    "language": "ko",
    "sex": "m",
    "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-q-f1": {
+   "engine": "qwen",
+   "voice": "sohee",
+   "language": "ko",
+   "sex": "f",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)",
+   "pitch": 230
+  },
+  "ko-q-m1": {
+   "engine": "qwen",
+   "voice": "uncle_fu",
+   "language": "ko",
+   "sex": "m",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)"
+  },
+  "ko-q-m2": {
+   "engine": "qwen",
+   "voice": "ryan",
+   "language": "ko",
+   "sex": "m",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)"
   },
   "es-k-f1": {
    "engine": "kitten",
