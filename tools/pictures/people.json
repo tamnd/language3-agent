@@ -269,6 +269,17 @@
     "lightBeard": true,
     "own": ["headphones-neck", "eye-lines"]
   },
+  "vi/duy": {
+    "name": {"en": "Duy", "vi": "Duy", "zh": "Duy"},
+    "look": {"en": "a man of about 33 with smooth black hair and a very clean white shirt with a tie, who holds a telephone and smiles politely", "vi": "người đàn ông khoảng 33 tuổi, tóc đen chải mượt, áo sơ mi trắng tinh, thắt cà vạt, cầm điện thoại, cười lịch sự", "zh": "三十三岁左右的男人，黑发梳得光滑，白衬衫非常干净，系着领带，拿着手机，礼貌地微笑"},
+    "parts": {"hair": "21", "body": "19", "nose": "16", "brows": "12", "eyes": "05", "lips": "22", "gesture": "handPhone"}
+  },
+  "vi/maiuc": {
+    "name": {"en": "Mai", "vi": "Mai", "zh": "Mai"},
+    "look": {"en": "a woman of about 31 with black hair cut short in points, a suit jacket and a filled loaf in her hand, who is about to laugh", "vi": "người phụ nữ khoảng 31 tuổi, tóc đen ngắn tỉa nhọn, mặc áo vest, cầm ổ bánh mì, sắp bật cười", "zh": "三十一岁左右的女人，黑色短发，发梢尖尖的，穿西装外套，拿着一个越南面包，快要笑出来了"},
+    "parts": {"hair": "58", "body": "16", "nose": "13", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["loaf"]
+  },
   "zh/xiaolan": {
     "name": {"en": "Xiaolan", "vi": "Tiểu Lan", "zh": "小兰"},
     "look": {"en": "a woman of about 35 with black hair in a bun and an apron", "vi": "người phụ nữ khoảng 35 tuổi, tóc đen búi sau đầu, đeo tạp dề", "zh": "三十五岁左右的女人，黑发盘在脑后，围着围裙"},
@@ -419,6 +430,18 @@
     "look": {"en": "a woman with black hair to the shoulders, a smart jacket over a black top and a contract in her hand", "vi": "người phụ nữ tóc đen ngang vai, mặc áo khoác lịch sự bên ngoài áo đen, cầm bản hợp đồng", "zh": "黑发到肩膀的女人，黑色上衣外面穿着正式外套，拿着一份合同"},
     "parts": {"hair": "10", "body": "09", "nose": "16", "brows": "07", "eyes": "05", "lips": "22"},
     "own": ["sheet", "earrings"]
+  },
+  "zh/clerk": {
+    "name": {"en": "the clerk", "vi": "nhân viên phòng đăng ký", "zh": "工作人员"},
+    "look": {"en": "a woman of about 45 with black hair in a high knot, glasses on a cord, a shirt with a black tie, a name tag and a stamp in front of her", "vi": "người phụ nữ khoảng 45 tuổi, tóc đen búi cao, đeo kính có dây, áo sơ mi thắt cà vạt đen, có bảng tên, trước mặt có con dấu", "zh": "四十五岁左右的女人，黑发高高盘起，戴挂绳眼镜，系黑领带，衬衫上别着名牌，面前有一枚印章"},
+    "parts": {"hair": "57", "body": "20", "nose": "17", "brows": "09", "eyes": "05", "lips": "21", "glasses": "08"},
+    "own": ["cord", "name-tag", "stamp"]
+  },
+  "zh/driver": {
+    "name": {"en": "the bus driver", "vi": "bác tài xế xe buýt", "zh": "司机"},
+    "look": {"en": "a man of about 50 with very short hair, sunglasses on his head and a large steering wheel in front of him", "vi": "người đàn ông khoảng 50 tuổi, tóc rất ngắn, kính râm gài trên đầu, trước mặt là vô lăng to", "zh": "五十岁左右的男人，头发很短，墨镜推在头上，面前是一个大方向盘"},
+    "parts": {"hair": "60", "body": "13", "nose": "19", "brows": "07", "eyes": "05", "lips": "25"},
+    "own": ["sunglasses-up", "wheel", "eye-lines"]
   },
   "en/linh": {
     "name": {"en": "Linh", "vi": "Linh", "zh": "Linh"},

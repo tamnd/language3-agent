@@ -115,6 +115,8 @@ OWN_PARTS = {
     "plan": "own drawing of a rolled plan", "keys": "own drawing of a bunch of keys",
     "open-book": "own drawing of an open book", "cap-back": "own drawing of a cap turned back",
     "life-jacket": "own drawing of a life jacket", "notebooks": "own drawing of a pile of notebooks",
+    "wheel": "own drawing of a steering wheel", "stamp": "own drawing of a stamp and a paper",
+    "loaf": "own drawing of a filled loaf",
     "hard-hat": "own drawing of a safety helmet", "dust": "own drawing of dust", "mango": "own drawing of a mango",
     "clock": "own drawing of an alarm clock", "plaits": "own drawing of two plaits with bows",
     "boat": "own drawing of a small wooden boat", "stripes": "own drawing of stripes on the clothes",
