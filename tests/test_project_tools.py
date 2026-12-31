@@ -250,7 +250,8 @@ def test_the_result_of_a_pull_request(state, checks, result):
 
 def git(folder, *args):
     setup = "user.name=x", "user.email=x@example.invalid", "commit.gpgsign=false", "tag.gpgsign=false"
-    subprocess.run(["git", *(part for s in setup for part in ("-c", s)), *args], cwd=folder, check=True, capture_output=True)
+    options = [part for s in setup for part in ("-c", s)]
+    subprocess.run(["git", *options, *args], cwd=folder, check=True, capture_output=True)
 
 
 @pytest.fixture
