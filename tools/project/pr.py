@@ -53,6 +53,8 @@ def open_pull(shell, gh, plan, key, title, labels, text, complete=True):
         faults.append("the folder has changes with no commit: commit them, or take them away")
     if shell.read("git", "rev-list", "--count", "origin/main..HEAD") == "0":
         faults.append("the branch has no commit that `origin/main` does not have")
+    for path in shell.read("git", "diff", "--name-only", "-G^(<<<<<<<|>>>>>>>) ", "origin/main...HEAD").splitlines():
+        faults.append(f"the file `{path}` has the marks of a merge conflict")
     faults += [f"the label `{x}` is not in the plan" for x in labels if x not in plan.labels]
     if faults:
         raise p.PlanError("\n".join(faults))

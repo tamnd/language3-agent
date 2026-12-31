@@ -288,6 +288,11 @@ def test_the_dry_run_of_a_pull_request(clone, hub, capsys):
         pr.open_pull(*args)
     git(clone, "add", "-A")
     git(clone, "commit", "-q", "-m", "Page")
+    (clone / "page.txt").write_text("<<<<<<< HEAD\npage\n=======\n>>>>>>> origin/main\n", encoding="utf-8")
+    git(clone, "commit", "-q", "-a", "-m", "Marks")
+    with pytest.raises(p.PlanError, match="`page.txt` has the marks of a merge conflict"):
+        pr.open_pull(*args)
+    git(clone, "revert", "--no-edit", "HEAD")
     assert pr.open_pull(*args) is None
     out = capsys.readouterr().out
     assert "would run: git push -q -u origin page" in out and "milestone: v0.9.0 First" in out
