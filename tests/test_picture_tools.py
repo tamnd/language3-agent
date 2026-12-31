@@ -32,7 +32,7 @@ def three(texts):
 @pytest.mark.parametrize("key", PEOPLE)
 def test_a_person_is_complete(key):
     person = PEOPLE[key]
-    assert re.fullmatch(r"[a-z]+/[a-z]+", key)
+    assert re.fullmatch(r"[a-z]+/[a-z]+[0-9]?", key)
     three(person["name"])
     three(person["look"])
     if "parts" not in person:
