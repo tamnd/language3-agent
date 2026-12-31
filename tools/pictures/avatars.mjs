@@ -38,6 +38,13 @@ const LAYER = {
   pencil: 'behind', 'pencil-ear': 'top', earrings: 'top', headband: 'top', strand: 'top', cord: 'top', 'sunglasses-up': 'top',
   'hat-brim': 'top', 'paper-cap': 'top', stubble: 'face', freckles: 'face',
   'glasses-up': 'top', helmet: 'top', 'motor-helmet': 'top', towel: 'top', 'station-cap': 'top', 'sun-hat': 'top',
+  drum: 'clothes', buttons: 'clothes', rolls: 'clothes', 'book-box': 'clothes', lantern: 'clothes',
+  'oil-lamp': 'clothes', 'neck-pillow': 'clothes', rope: 'clothes', 'fruit-basket': 'clothes',
+  whistle: 'clothes', sheet: 'clothes', fan: 'clothes', 'neck-scarf': 'clothes', sari: 'clothes',
+  umbrella: 'clothes', bag: 'clothes',
+  veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
+  loupe: 'top',
+  scar: 'face',
   lines: 'face', 'eye-lines': 'face', cheeks: 'face', mask: 'face',
 }
 

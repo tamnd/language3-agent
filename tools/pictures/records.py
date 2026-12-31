@@ -108,6 +108,16 @@ OWN_PARTS = {
     "hat-brim": "own drawing of a hat", "paper-cap": "own drawing of a paper cap",
     "stubble": "own drawing of a short beard",
     "freckles": "own drawing of freckles",
+    "drum": "own drawing of a drum", "buttons": "own drawing of the buttons of a uniform",
+    "veil": "own drawing of a veil", "rolls": "own drawing of book rolls", "book-box": "own drawing of a box",
+    "lantern": "own drawing of a lantern", "oil-lamp": "own drawing of an oil lamp",
+    "headset": "own drawing of a headset", "loupe": "own drawing of a small magnifying glass",
+    "cap-small": "own drawing of a small cap", "neck-pillow": "own drawing of a neck pillow",
+    "rope": "own drawing of a rope", "fruit-basket": "own drawing of a basket of fruit",
+    "whistle": "own drawing of a whistle", "sheet": "own drawing of a sheet of paper",
+    "cone-hat": "own drawing of a hat of leaves", "fan": "own drawing of a fan",
+    "neck-scarf": "own drawing of a small scarf", "sari": "own drawing of a sari", "scar": "own drawing of a scar",
+    "umbrella": "own drawing of an umbrella", "bag": "own drawing of a bag",
 }
 
 

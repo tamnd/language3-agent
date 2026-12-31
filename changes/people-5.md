@@ -1,0 +1,2 @@
+- Added: The drawings of the people of the German and Hindi books.
+- Added: More parts for a person, for example a drum, a sari, a headset, a neck pillow, a lantern, a rope and a hat of leaves.

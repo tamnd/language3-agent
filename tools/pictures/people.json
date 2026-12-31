@@ -980,5 +980,159 @@
     "look": {"en": "a man of about 29 with short black curls, an apron and a folded blanket over his shoulder", "vi": "người đàn ông khoảng 29 tuổi, tóc đen xoăn ngắn, mặc tạp dề, vắt chăn gấp trên vai", "zh": "二十九岁左右的男人，黑色短卷发，围着围裙，肩上搭着叠好的毯子"},
     "parts": {"hair": "40", "body": "21", "nose": "20", "brows": "01", "eyes": "05", "lips": "14"},
     "own": ["apron", "cloth"]
+  },
+  "de/mai": {
+    "name": {"en": "Mai", "vi": "Mai", "zh": "Mai"},
+    "look": {"en": "a woman of about 24 with a short black ponytail, a shirt and a white apron, who smiles a little", "vi": "cô gái khoảng 24 tuổi, tóc đen buộc đuôi ngựa ngắn, mặc áo sơ mi và tạp dề trắng, cười nhẹ nhàng", "zh": "二十四岁左右的女人，黑发扎成短马尾，穿衬衫，围着白围裙，微微笑着"},
+    "parts": {"hair": "39", "body": "14", "nose": "16", "brows": "01", "eyes": "05", "lips": "22"},
+    "own": ["apron"]
+  },
+  "de/kowalski": {
+    "name": {"en": "Herr Kowalski", "vi": "Herr Kowalski", "zh": "Herr Kowalski"},
+    "look": {"en": "a broad man of about 64 with a short grey beard, a baker's cap and an apron", "vi": "người đàn ông to lớn khoảng 64 tuổi, râu bạc ngắn, đội mũ thợ làm bánh, mặc tạp dề", "zh": "六十四岁左右的魁梧男人，花白短胡子，戴面包师的帽子，围着围裙"},
+    "parts": {"hair": "05", "body": "13", "nose": "19", "brows": "07", "eyes": "05", "lips": "21", "beard": "02"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["paper-cap", "apron", "lines"]
+  },
+  "de/jana": {
+    "name": {"en": "Jana", "vi": "Jana", "zh": "Jana"},
+    "look": {"en": "a woman of about 41 with light hair in a loose knot, a pencil behind the ear and an apron, with a small smile", "vi": "người phụ nữ khoảng 41 tuổi, tóc sáng màu búi lỏng, bút chì cài sau tai, mặc tạp dề, cười nhẹ", "zh": "四十一岁左右的女人，浅色头发松松地盘起，耳后夹着铅笔，围着围裙，微微笑着"},
+    "parts": {"hair": "57", "body": "21", "nose": "13", "brows": "06", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["pencil-ear", "apron"]
+  },
+  "de/amara": {
+    "name": {"en": "Amara", "vi": "Amara", "zh": "Amara"},
+    "look": {"en": "a woman of about 33 with short black curls, tired eyes and a nurse's shirt with a stethoscope", "vi": "người phụ nữ khoảng 33 tuổi, tóc đen xoăn ngắn, mắt buồn ngủ, mặc áo y tá, đeo ống nghe", "zh": "三十三岁左右的女人，黑色短卷发，眼神困倦，穿护士服，戴着听诊器"},
+    "parts": {"hair": "22", "body": "13", "nose": "20", "brows": "12", "eyes": "04", "lips": "14"},
+    "own": ["stethoscope", "earrings"]
+  },
+  "de/ionut": {
+    "name": {"en": "Ionuț", "vi": "Ionuț", "zh": "Ionuț"},
+    "look": {"en": "a man of about 52 with a black moustache, a cap and a work jacket, who raises a finger and talks", "vi": "người đàn ông khoảng 52 tuổi, ria mép đen, đội mũ, mặc áo khoác lao động, giơ ngón tay nói chuyện", "zh": "五十二岁左右的男人，黑色小胡子，戴帽子，穿工作外套，竖着手指说话"},
+    "parts": {"hair": "60", "body": "16", "nose": "19", "brows": "08", "eyes": "05", "lips": "25", "beard": "10", "gesture": "pointLongArm"},
+    "own": ["cap-small", "eye-lines"]
+  },
+  "de/schulz": {
+    "name": {"en": "Frau Schulz", "vi": "Frau Schulz", "zh": "Frau Schulz"},
+    "look": {"en": "a small woman of about 79 with short white hair and a dark coat, who looks straight at you", "vi": "bà cụ nhỏ người khoảng 79 tuổi, tóc bạc ngắn, mặc áo khoác sẫm màu, nhìn thẳng vào người đối diện", "zh": "七十九岁左右的小个子老太太，白色短发，穿深色大衣，直直地看着人"},
+    "parts": {"hair": "11", "body": "08", "nose": "17", "brows": "07", "eyes": "05", "lips": "23"},
+    "light": true,
+    "size": 0.93,
+    "own": ["lines"]
+  },
+  "de/emil": {
+    "name": {"en": "Emil", "vi": "Emil", "zh": "Emil"},
+    "look": {"en": "a boy of about 8 with untidy light hair and a school backpack, who raises one finger", "vi": "cậu bé khoảng 8 tuổi, tóc sáng màu bù xù, đeo cặp sách, giơ một ngón tay", "zh": "八岁左右的男孩，浅色头发乱蓬蓬的，背着书包，竖着一根手指"},
+    "parts": {"hair": "42", "body": "01", "nose": "13", "brows": "12", "eyes": "05", "lips": "14", "gesture": "pointLongArm"},
+    "light": true,
+    "child": true,
+    "size": 0.85,
+    "own": ["freckles"]
+  },
+  "hi/tara": {
+    "name": {"en": "तारा", "vi": "तारा Tara", "zh": "तारा（塔拉）"},
+    "look": {"en": "a woman of about 22 with short dark curls and a hooded jumper with a stain of paint, who points and is very sure", "vi": "cô gái khoảng 22 tuổi, tóc sẫm màu xoăn ngắn, mặc áo có mũ dính sơn, giơ ngón tay, rất tự tin", "zh": "二十二岁左右的女人，深色短卷发，穿沾了颜料的连帽衫，竖着手指，很有把握的样子"},
+    "parts": {"hair": "20", "body": "23", "nose": "05", "brows": "12", "eyes": "05", "lips": "14", "gesture": "pointLongArm"},
+    "own": ["oil"]
+  },
+  "hi/nana": {
+    "name": {"en": "नाना", "vi": "नाना Nana", "zh": "नाना（外公）"},
+    "look": {"en": "a thin man of about 73 with white hair, a large white moustache and a pencil behind the ear", "vi": "ông cụ gầy khoảng 73 tuổi, tóc bạc, ria mép bạc rậm, bút cài sau tai", "zh": "七十三岁左右的瘦老人，白头发，浓密的白胡子，耳后夹着笔"},
+    "parts": {"hair": "18", "body": "05", "nose": "19", "brows": "08", "eyes": "04", "lips": "21", "beard": "03"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["pencil-ear", "lines"]
+  },
+  "hi/naina": {
+    "name": {"en": "नैना", "vi": "नैना Naina", "zh": "नैना（奈娜）"},
+    "look": {"en": "a woman of about 66 with grey hair in a knot, glasses and a sari, with a very small smile", "vi": "người phụ nữ khoảng 66 tuổi, tóc bạc búi sau gáy, đeo kính, mặc sari, cười rất nhẹ", "zh": "六十六岁左右的女人，花白头发盘在脑后，戴眼镜，穿纱丽，微微一笑"},
+    "parts": {"hair": "30", "body": "13", "nose": "17", "brows": "12", "eyes": "05", "lips": "22", "glasses": "11"},
+    "light": true,
+    "own": ["sari", "lines"]
+  },
+  "hi/bablu": {
+    "name": {"en": "बबलू", "vi": "बबलू Bablu", "zh": "बबलू（巴布卢）"},
+    "look": {"en": "a man of about 24 with thick black hair, a thin beard and a tea towel over his shoulder, who tells news", "vi": "chàng trai khoảng 24 tuổi, tóc đen dày, râu thưa, vắt khăn trên vai, đang kể tin mới", "zh": "二十四岁左右的小伙子，浓密的黑发，稀疏的胡子，肩上搭着毛巾，正在讲新消息"},
+    "parts": {"hair": "03", "body": "21", "nose": "02", "brows": "12", "eyes": "05", "lips": "25", "gesture": "waveLongArm"},
+    "own": ["stubble", "cloth"]
+  },
+  "hi/munna": {
+    "name": {"en": "मुन्ना", "vi": "मुन्ना Munna", "zh": "मुन्ना（蒙纳）"},
+    "look": {"en": "a man of about 45 with a round face, short hair and a patterned shirt, behind a basket of mangoes", "vi": "người đàn ông khoảng 45 tuổi, mặt tròn, tóc ngắn, mặc áo có họa tiết, trước mặt là giỏ xoài", "zh": "四十五岁左右的男人，圆脸，短发，穿花纹衬衫，面前有一篮芒果"},
+    "parts": {"hair": "05", "body": "22", "nose": "04", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["fruit-basket", "cheeks"]
+  },
+  "hi/samosa": {
+    "name": {"en": "समोसे वाला", "vi": "समोसे वाला (người bán samosa)", "zh": "समोसे वाला（卖萨莫萨的人）"},
+    "look": {"en": "a man of about 50 with little hair, a moustache, a white shirt, an apron and a big spoon", "vi": "người đàn ông khoảng 50 tuổi, đầu hói, có ria mép, mặc áo trắng, tạp dề, cầm muôi lớn", "zh": "五十岁左右的男人，秃头，有小胡子，穿白衣服，围着围裙，拿着大勺子"},
+    "parts": {"hair": "bald", "body": "21", "nose": "19", "brows": "07", "eyes": "05", "lips": "22", "beard": "07"},
+    "own": ["apron", "spoon"]
+  },
+  "hi/naai": {
+    "name": {"en": "नाई", "vi": "नाई (thợ cắt tóc)", "zh": "नाई（理发师）"},
+    "look": {"en": "a man of about 40 with very neat black hair, a thin black moustache and a white jacket", "vi": "người đàn ông khoảng 40 tuổi, tóc đen chải rất gọn, ria mép đen mỏng, mặc áo choàng trắng", "zh": "四十岁左右的男人，黑发梳得很整齐，细细的黑胡子，穿白色外衣"},
+    "parts": {"hair": "49", "body": "13", "nose": "10", "brows": "12", "eyes": "05", "lips": "14", "beard": "05", "gesture": "okLongArm"}
+  },
+  "hi/darzii": {
+    "name": {"en": "दर्ज़ी", "vi": "दर्ज़ी (thợ may)", "zh": "दर्ज़ी（裁缝）"},
+    "look": {"en": "a man of about 60 with grey hair, a grey beard, glasses on his forehead and a tape measure round his neck", "vi": "người đàn ông khoảng 60 tuổi, tóc và râu bạc, kính đẩy lên trán, đeo thước dây quanh cổ", "zh": "六十岁左右的男人，头发胡子花白，眼镜推在额头上，脖子上挂着软尺"},
+    "parts": {"hair": "13", "body": "14", "nose": "17", "brows": "12", "eyes": "05", "lips": "22", "beard": "02"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["glasses-up", "tape", "lines"]
+  },
+  "hi/teacher": {
+    "name": {"en": "टीचर", "vi": "टीचर (cô giáo)", "zh": "टीचर（老师）"},
+    "look": {"en": "a woman of about 35 with a long black plait, big round earrings and a flowered blouse, who sings", "vi": "người phụ nữ khoảng 35 tuổi, tóc đen tết bím dài, đeo khuyên tai tròn to, mặc áo hoa, đang hát", "zh": "三十五岁左右的女人，长长的黑辫子，戴大圆耳环，穿花衬衫，正在唱歌"},
+    "parts": {"hair": "24", "body": "15", "nose": "05", "brows": "12", "eyes": "closed", "lips": "25"},
+    "own": ["plait", "earrings"]
+  },
+  "hi/bachchaa": {
+    "name": {"en": "बच्चा", "vi": "बच्चा (em bé)", "zh": "बच्चा（孩子）"},
+    "look": {"en": "a child of about 8 with short black hair, a school shirt with a tie and a very serious look", "vi": "em bé khoảng 8 tuổi, tóc đen ngắn, mặc áo đồng phục có cà vạt, vẻ mặt rất nghiêm túc", "zh": "八岁左右的孩子，黑色短发，穿校服，系领带，表情非常认真"},
+    "parts": {"hair": "25", "body": "20", "nose": "13", "brows": "07", "eyes": "05", "lips": "21", "gesture": "pointLongArm"},
+    "child": true,
+    "size": 0.85
+  },
+  "hi/band": {
+    "name": {"en": "बैंड वाला", "vi": "बैंड वाला (người đánh trống)", "zh": "बैंड वाला（鼓手）"},
+    "look": {"en": "a man of about 35 in a band uniform with a cap and a big drum, with a wide smile", "vi": "người đàn ông khoảng 35 tuổi, mặc đồng phục ban nhạc, đội mũ, đánh trống lớn, cười tươi", "zh": "三十五岁左右的男人，穿乐队制服，戴帽子，挂着大鼓，笑得很开心"},
+    "parts": {"hair": "06", "body": "14", "nose": "20", "brows": "12", "eyes": "05", "lips": "25", "beard": "06"},
+    "own": ["station-cap", "buttons", "drum"]
+  },
+  "hi/shaayar": {
+    "name": {"en": "शायर", "vi": "शायर (nhà thơ)", "zh": "शायर（诗人）"},
+    "look": {"en": "a man of about 55 with long grey hair, a grey beard and a black waistcoat, who speaks a poem with one hand in the air", "vi": "người đàn ông khoảng 55 tuổi, tóc bạc dài, râu bạc, mặc áo gi lê đen, giơ tay đọc thơ", "zh": "五十五岁左右的男人，花白的长发，花白胡子，穿黑马甲，举着手朗诵诗"},
+    "parts": {"hair": "36", "body": "17", "nose": "10", "brows": "05", "eyes": "05", "lips": "25", "beard": "02", "gesture": "waveLongArm"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["lines"]
+  },
+  "hi/sunaar": {
+    "name": {"en": "सुनार", "vi": "सुनार (thợ kim hoàn)", "zh": "सुनार（金匠）"},
+    "look": {"en": "a man of about 50 with neat grey hair and a small magnifying glass at one eye, who holds something tiny", "vi": "người đàn ông khoảng 50 tuổi, tóc bạc gọn gàng, đeo kính lúp nhỏ ở một mắt, cầm vật gì rất nhỏ", "zh": "五十岁左右的男人，整齐的花白头发，一只眼睛上戴着小放大镜，手里捏着很小的东西"},
+    "parts": {"hair": "54", "body": "06", "nose": "03", "brows": "12", "eyes": "05", "lips": "22", "gesture": "okLongArm"},
+    "light": true,
+    "own": ["loupe"]
+  },
+  "hi/rikshaa1": {
+    "name": {"en": "रिक्शा वाला", "vi": "रिक्शा वाला (người lái xe kéo)", "zh": "रिक्शा वाला（车夫）"},
+    "look": {"en": "a thin man of about 40 with black hair, a moustache and a striped cloth round his neck, who shows the way", "vi": "người đàn ông gầy khoảng 40 tuổi, tóc đen, có ria mép, quàng khăn sọc, giơ tay mời đi trước", "zh": "四十岁左右的瘦男人，黑头发，有小胡子，脖子上围着条纹布，伸手请别人先走"},
+    "parts": {"hair": "15", "body": "14", "nose": "16", "brows": "06", "eyes": "05", "lips": "22", "beard": "09", "gesture": "waveLongArm"},
+    "own": ["scarf-striped"]
+  },
+  "hi/doctor": {
+    "name": {"en": "डॉक्टर", "vi": "डॉक्टर (bác sĩ)", "zh": "डॉक्टर（医生）"},
+    "look": {"en": "a woman of about 45 with short black hair, a white coat and a stethoscope", "vi": "người phụ nữ khoảng 45 tuổi, tóc đen ngắn, mặc áo choàng trắng, đeo ống nghe", "zh": "四十五岁左右的女人，黑色短发，穿白大褂，戴着听诊器"},
+    "parts": {"hair": "43", "body": "16", "nose": "02", "brows": "04", "eyes": "05", "lips": "14", "glasses": "08"},
+    "own": ["stethoscope"]
+  },
+  "hi/rikshaa2": {
+    "name": {"en": "दूसरा रिक्शा वाला", "vi": "दूसरा रिक्शा वाला (người lái xe kéo khác)", "zh": "दूसरा रिक्शा वाला（另一个车夫）"},
+    "look": {"en": "a man of about 45 with a short beard, a small cap and a waistcoat, who shows the way", "vi": "người đàn ông khoảng 45 tuổi, râu ngắn, đội mũ nhỏ, mặc áo gi lê, giơ tay mời đi trước", "zh": "四十五岁左右的男人，短胡子，戴小帽，穿马甲，伸手请别人先走"},
+    "parts": {"hair": "13", "body": "05", "nose": "19", "brows": "12", "eyes": "05", "lips": "22", "beard": "08", "gesture": "waveLongArm"},
+    "own": ["cap-small"]
   }
 }
