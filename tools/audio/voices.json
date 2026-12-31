@@ -143,7 +143,8 @@
    "language": "vi",
    "sex": "m",
    "variety": "south",
-   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)"
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 97
   },
   "vi-s-m4": {
    "engine": "vieneu",
@@ -151,7 +152,8 @@
    "language": "vi",
    "sex": "m",
    "variety": "south",
-   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)"
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 153
   },
   "en-f1": {
    "engine": "kokoro",
@@ -435,7 +437,7 @@
   },
   "la-m4": {
    "engine": "kokoro",
-   "voice": "im_nicola:0.5+em_alex:0.5",
+   "voice": "im_nicola:0.3+am_onyx:0.7",
    "language": "la",
    "sex": "m",
    "variety": null,
@@ -499,7 +501,7 @@
   },
   "eo-m4": {
    "engine": "kokoro",
-   "voice": "im_nicola:0.5+em_alex:0.5",
+   "voice": "im_nicola:0.3+am_onyx:0.7",
    "language": "eo",
    "sex": "m",
    "variety": null,
@@ -563,7 +565,7 @@
   },
   "sjn-m4": {
    "engine": "kokoro",
-   "voice": "im_nicola:0.5+em_alex:0.5",
+   "voice": "im_nicola:0.3+am_onyx:0.7",
    "language": "sjn",
    "sex": "m",
    "variety": null,
@@ -1148,7 +1150,7 @@
  },
  "cast": {
   "vi": {
-   "minh": "vi-s-m1",
+   "minh": "vi-s-m3",
    "anna": "vi-s-f3",
    "lan": "vi-s-f1",
    "tu": "vi-s-f2"
@@ -1161,7 +1163,7 @@
    "wei": "en-m2"
   },
   "zh": {
-   "xiaolan": "zh-f1",
+   "xiaolan": "zh-f4",
    "xiaomei": "zh-f2",
    "tom": "zh-m1",
    "wang": "zh-m2"
@@ -1205,9 +1207,9 @@
    "f2": "vi-s-f1",
    "f3": "vi-s-f2",
    "f4": "vi-s-f4",
-   "m1": "vi-s-m1",
-   "m2": "vi-s-m2",
-   "m3": "vi-s-m3"
+   "m1": "vi-s-m3",
+   "m2": "vi-s-m4",
+   "m3": "vi-s-m2"
   },
   "en": {
    "f1": "en-f1",
@@ -1218,12 +1220,12 @@
    "m3": "en-m3"
   },
   "zh": {
-   "f1": "zh-f1",
+   "f1": "zh-f4",
    "f2": "zh-f2",
-   "f3": "zh-f3",
+   "f3": "zh-f1",
    "m1": "zh-m1",
    "m2": "zh-m2",
-   "m3": "zh-m3"
+   "m3": "zh-m5"
   },
   "ja": {
    "f1": "ja-f1",
@@ -1238,7 +1240,8 @@
    "f3": "la-f3",
    "m1": "la-m1",
    "m2": "la-m2",
-   "m3": "la-m3"
+   "m3": "la-m3",
+   "m4": "la-m4"
   },
   "eo": {
    "f1": "eo-f4",
@@ -1247,7 +1250,8 @@
    "f4": "eo-f2",
    "m1": "eo-m1",
    "m2": "eo-m2",
-   "m3": "eo-m3"
+   "m3": "eo-m3",
+   "m4": "eo-m4"
   },
   "sjn": {
    "f1": "sjn-f1",
@@ -1255,7 +1259,8 @@
    "f3": "sjn-f3",
    "m1": "sjn-m1",
    "m2": "sjn-m2",
-   "m3": "sjn-m3"
+   "m3": "sjn-m3",
+   "m4": "sjn-m4"
   }
  },
  "listeners": {

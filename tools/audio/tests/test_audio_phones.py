@@ -91,6 +91,9 @@ CASES = {
     "sjn": {
         "nin": "ˈnin",
         "nín": "ˈniːn",
+        "têw": "ˈtɛːu",
+        "naw": "ˈnau",
+        "Uuuuuuu": "ˈwuːuː",
         "calad": "ˈkalad",
         "galad": "ˈɡalad",
         "cûr": "ˈkuːr",
