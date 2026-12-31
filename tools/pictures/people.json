@@ -580,6 +580,20 @@
     "size": 1.15,
     "box": "430 260 860 860"
   },
+  "ja/ruth": {
+    "name": {"en": "Ruth", "vi": "Ruth", "zh": "Ruth"},
+    "look": {"en": "a woman of about 61 with light hair, a flowered blouse and a necklace, very proud of her daughter", "vi": "người phụ nữ khoảng 61 tuổi, tóc sáng màu, mặc áo hoa, đeo vòng cổ, rất tự hào về con gái", "zh": "六十一岁左右的女人，浅色头发，穿花上衣，戴项链，为女儿感到非常骄傲"},
+    "parts": {"hair": "02", "body": "15", "nose": "06", "brows": "04", "eyes": "05", "lips": "25"},
+    "light": true,
+    "own": ["necklace", "lines"]
+  },
+  "ja/sensei": {
+    "name": {"en": "the doctor", "vi": "bác sĩ", "zh": "医生"},
+    "look": {"en": "a doctor of about 78 with white hair, a white coat, a stethoscope and a mask", "vi": "bác sĩ khoảng 78 tuổi, tóc bạc, mặc áo choàng trắng, đeo ống nghe và khẩu trang", "zh": "七十八岁左右的医生，白头发，穿白大褂，戴着听诊器和口罩"},
+    "parts": {"hair": "06", "body": "16", "nose": "18", "brows": "12", "eyes": "04", "lips": "22"},
+    "light": true,
+    "own": ["stethoscope", "mask", "lines"]
+  },
   "eo/petro": {
     "name": {"en": "Petro", "vi": "Petro", "zh": "Petro"},
     "look": {"en": "a man of about 65 with white hair, a white moustache and a jacket", "vi": "người đàn ông khoảng 65 tuổi, tóc bạc, ria mép bạc, mặc áo khoác", "zh": "六十五岁左右的男人，白头发，白胡子，穿外套"},
@@ -686,6 +700,14 @@
     "look": {"en": "a woman of about 38 with black hair in a high ponytail and a dark waistcoat, who laughs loudly", "vi": "người phụ nữ khoảng 38 tuổi, tóc đen buộc cao, mặc áo gi lê sẫm màu, cười to", "zh": "三十八岁左右的女人，黑发扎成高马尾，穿深色马甲，放声大笑"},
     "parts": {"hair": "47", "body": "17", "nose": "16", "brows": "12", "eyes": "05", "lips": "25", "gesture": "waveLongArms"},
     "own": ["earrings"]
+  },
+  "eo/walter": {
+    "name": {"en": "Walter", "vi": "Walter", "zh": "Walter"},
+    "look": {"en": "a man of about 80 with white hair, a white moustache, glasses and a pen in his pocket, who waits", "vi": "ông cụ khoảng 80 tuổi, tóc bạc, ria mép bạc, đeo kính, cài bút trong túi áo, đang chờ", "zh": "八十岁左右的老人，白头发，白胡子，戴眼镜，口袋里插着笔，正在等待"},
+    "parts": {"hair": "35", "body": "25", "nose": "17", "brows": "12", "eyes": "05", "lips": "22", "glasses": "08", "beard": "03"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["lines"]
   },
   "la/felix": {
     "name": {"en": "Felix", "vi": "Felix", "zh": "Felix"},
@@ -1452,6 +1474,29 @@
     "parts": {"hair": "headwrap", "body": "15", "nose": "20", "brows": "12", "eyes": "05", "lips": "25", "glasses": "03", "gesture": "waveLongArm"},
     "own": ["cheeks"]
   },
+  "fr/costa": {
+    "name": {"en": "Madame Costa", "vi": "bà Costa", "zh": "科斯塔女士"},
+    "look": {"en": "a plumber of about 45 with a black ponytail and a large wrench", "vi": "người phụ nữ thợ ống nước khoảng 45 tuổi, tóc đen buộc đuôi ngựa, cầm cờ lê lớn", "zh": "四十五岁左右的女水管工，黑色马尾，拿着大扳手"},
+    "parts": {"hair": "39", "body": "13", "nose": "05", "brows": "07", "eyes": "05", "lips": "21"},
+    "own": ["wrench", "eye-lines"]
+  },
+  "fr/fabre": {
+    "name": {"en": "Madame Fabre", "vi": "bà Fabre", "zh": "法布尔女士"},
+    "look": {"en": "a woman of about 50 with dark hair, round glasses on a cord and a jacket, with a form in front of her", "vi": "người phụ nữ khoảng 50 tuổi, tóc sẫm màu, đeo kính tròn có dây, mặc áo khoác, trước mặt có tờ đơn", "zh": "五十岁左右的女人，深色头发，戴挂绳圆眼镜，穿外套，面前有一张表格"},
+    "parts": {"hair": "23", "body": "07", "nose": "02", "brows": "04", "eyes": "05", "lips": "13", "glasses": "11"},
+    "own": ["cord", "sheet", "eye-lines"]
+  },
+  "fr/simone": {
+    "name": {"en": "Simone", "vi": "Simone", "zh": "Simone"},
+    "look": {"en": "a woman of about 64 with short silver hair, a black coat and a striped scarf", "vi": "người phụ nữ khoảng 64 tuổi, tóc bạc ngắn, mặc áo khoác đen, quàng khăn sọc", "zh": "六十四岁左右的女人，银色短发，穿黑色大衣，围着条纹围巾"},
+    "parts": {"hair": "11", "body": "08", "nose": "06", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["scarf-striped", "lines"]
+  },
+  "fr/machine": {
+    "name": {"en": "the cash machine", "vi": "máy rút tiền", "zh": "取款机"},
+    "look": {"en": "a cash machine with a friendly face, a banknote comes out", "vi": "máy rút tiền có khuôn mặt vui vẻ, đang nhả ra một tờ tiền", "zh": "长着笑脸的取款机，正吐出一张钞票"}
+  },
   "it/wen": {
     "name": {"en": "Wen", "vi": "Wen", "zh": "Wen"},
     "look": {"en": "a woman of about 26 with a short black ponytail, round glasses and a dark jacket with a badge", "vi": "cô gái khoảng 26 tuổi, tóc đen buộc đuôi ngựa ngắn, đeo kính tròn, mặc áo khoác sẫm màu có bảng tên", "zh": "二十六岁左右的女人，黑发扎成短马尾，戴圆眼镜，穿深色外套，别着名牌"},
@@ -1512,6 +1557,12 @@
     "parts": {"hair": "20", "body": "15", "nose": "02", "brows": "12", "eyes": "05", "lips": "23"},
     "light": true,
     "own": ["necklace", "lines"]
+  },
+  "it/farmacista": {
+    "name": {"en": "the pharmacist", "vi": "dược sĩ", "zh": "药剂师"},
+    "look": {"en": "a woman of about 41 with dark hair in a knot and a white coat, who raises a finger and keeps a secret", "vi": "người phụ nữ khoảng 41 tuổi, tóc sẫm màu búi sau gáy, mặc áo choàng trắng, giơ một ngón tay, giữ kín bí mật", "zh": "四十一岁左右的女人，深色头发盘在脑后，穿白大褂，竖着一根手指，保守着秘密"},
+    "parts": {"hair": "30", "body": "16", "nose": "16", "brows": "04", "eyes": "05", "lips": "22", "gesture": "pointLongArm"},
+    "own": ["name-tag"]
   },
   "pt/hai": {
     "name": {"en": "Hải", "vi": "Hải", "zh": "Hải"},
@@ -1710,6 +1761,17 @@
     "child": true,
     "size": 0.85,
     "own": ["freckles"]
+  },
+  "de/kunde": {
+    "name": {"en": "the customer", "vi": "khách hàng", "zh": "顾客"},
+    "look": {"en": "a man of about 40 with neat dark hair, a dark moustache and a scarf, very polite", "vi": "người đàn ông khoảng 40 tuổi, tóc sẫm màu gọn gàng, ria mép đen, quàng khăn, rất lịch sự", "zh": "四十岁左右的男人，深色头发整齐，黑色小胡子，围着围巾，非常有礼貌"},
+    "parts": {"hair": "18", "body": "12", "nose": "05", "brows": "12", "eyes": "05", "lips": "22", "beard": "11"}
+  },
+  "de/kundin": {
+    "name": {"en": "the customer", "vi": "nữ khách hàng", "zh": "女顾客"},
+    "look": {"en": "a woman of about 35 with long wavy dark hair and a flowered blouse, who finds everything interesting", "vi": "người phụ nữ khoảng 35 tuổi, tóc sẫm màu dài gợn sóng, mặc áo hoa, thấy cái gì cũng thú vị", "zh": "三十五岁左右的女人，深色长卷发，穿花上衣，觉得什么都有意思"},
+    "parts": {"hair": "37", "body": "15", "nose": "16", "brows": "04", "eyes": "05", "lips": "25"},
+    "own": ["earrings"]
   },
   "hi/tara": {
     "name": {"en": "तारा", "vi": "तारा Tara", "zh": "तारा（塔拉）"},

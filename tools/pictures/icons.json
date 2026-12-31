@@ -1,7 +1,8 @@
 {
   "asked": {
     "vi": {"ca-phe": "coffee", "tra": "tea-bag", "ly": "pint-glass", "giao-vien": "chalkboard-teacher", "ky-su": "hard-hat", "sua-dac": "own/condensed-milk", "da": "own/ice-glass", "duong": "own/sugar-bowl", "banh-mi": "own/banh-mi", "ao-dai": "own/ao-dai", "banh-tet": "own/banh-tet", "li-xi": "own/li-xi"},
-    "zh": {"noodle-bowl": "bowl-food", "ten-yuan": "currency-cny", "chili": "pepper", "water": "pint-glass", "teacher": "chalkboard-teacher", "friends": "users", "tea": "tea-bag", "bowl": "bowl-steam", "soy-milk": "own/soy-milk", "lift": "elevator", "traffic-light": "tabler/traffic-lights", "fridge": "tabler/fridge"},
+    "zh": {"noodle-bowl": "bowl-food", "ten-yuan": "currency-cny", "chili": "pepper", "water": "pint-glass", "teacher": "chalkboard-teacher", "friends": "users", "tea": "tea-bag", "bowl": "bowl-steam", "soy-milk": "own/soy-milk", "lift": "elevator", "traffic-light": "tabler/traffic-lights", "fridge": "tabler/fridge",
+      "chopsticks": "own/chopsticks", "garlic": "own/garlic", "passport": "own/passport"},
     "en": {"cook": "chef-hat", "bus-driver": "steering-wheel", "teacher": "chalkboard-teacher", "student": "student", "office": "building-office", "coffee": "coffee", "tea": "tea-bag", "soup": "bowl-steam", "egg": "egg", "sandwich": "lucide/sandwich"},
     "ja": {"word-e": "image", "word-mizu": "pint-glass", "word-ocha": "tea-bag", "word-koohii": "coffee", "word-biiru": "beer-stein", "word-onna": "gender-female", "word-otoko": "gender-male", "word-gyuunyuu": "lucide/milk", "word-yu": "own/hot-water"},
     "eo": {"word-kato": "cat", "word-urbo": "city", "word-dentisto": "tooth", "word-postisto": "mailbox", "word-muzikisto": "music-notes", "word-kafo": "coffee", "word-teo": "tea-bag", "word-kuko": "cake", "word-supo": "bowl-steam"},
@@ -170,6 +171,9 @@
     "lucide/sandwich": {"en": "a sandwich", "vi": "một cái bánh sandwich", "zh": "一个三明治"},
     "tabler/banana": {"en": "a banana", "vi": "một quả chuối", "zh": "一根香蕉"},
     "own/cucumber": {"en": "a cucumber and a slice of it", "vi": "một quả dưa chuột và một lát dưa", "zh": "一根黄瓜和一片黄瓜"},
+    "own/chopsticks": {"en": "a pair of chopsticks", "vi": "một đôi đũa", "zh": "一双筷子"},
+    "own/garlic": {"en": "a head of garlic", "vi": "một củ tỏi", "zh": "一头大蒜"},
+    "own/passport": {"en": "a passport with a globe on it", "vi": "quyển hộ chiếu có hình quả địa cầu", "zh": "封面上有地球的护照"},
     "own/condensed-milk": {"en": "a can of thick sweet milk that runs over the edge", "vi": "một lon sữa đặc, sữa chảy qua miệng lon", "zh": "一罐炼乳，炼乳从罐口流下来"},
     "own/ice-glass": {"en": "a glass with ice cubes", "vi": "một ly nước có đá viên", "zh": "一杯加冰块的水"},
     "own/sugar-bowl": {"en": "a bowl with cubes of sugar", "vi": "một hũ đường viên", "zh": "一碗方糖"},

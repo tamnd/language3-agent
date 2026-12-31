@@ -109,6 +109,7 @@ OWN_PARTS = {
     "stubble": "own drawing of a short beard",
     "freckles": "own drawing of freckles",
     "name-tag": "own drawing of a name tag", "tablet": "own drawing of a wax tablet",
+    "wrench": "own drawing of a wrench",
     "drum": "own drawing of a drum", "buttons": "own drawing of the buttons of a uniform",
     "veil": "own drawing of a veil", "rolls": "own drawing of book rolls", "book-box": "own drawing of a box",
     "lantern": "own drawing of a lantern", "oil-lamp": "own drawing of an oil lamp",
