@@ -105,3 +105,42 @@ def test_the_file_of_the_reader_keeps_the_ceiling(tmp_path):
     assert abs(peak - sound.true_peak(sound.decoded(file))) < 0.01
     assert peak <= -1.0, peak
     assert sorted(p.name for p in tmp_path.iterdir()) == ["a.m4a", "a.wav"]
+
+
+def last_consonant(letter, extra):
+    """A vowel (0.2 s), a hiss (0.1 s), for a stop also a closure and a burst, and then a vowel nobody asked for."""
+    rate = 24000
+    rng = np.random.default_rng(2)
+
+    def tone(seconds):
+        t = np.arange(int(seconds * rate)) / rate
+        return 0.3 * np.sin(2 * np.pi * 150 * t) + 0.1 * np.sin(2 * np.pi * 600 * t)
+
+    def noise(seconds):
+        x = rng.normal(size=int(seconds * rate))
+        return 0.05 * np.diff(x, prepend=0)
+
+    begin = 0.3 if letter == "t" else 0.2
+    parts = [tone(0.2), noise(0.1)]
+    if letter == "t":
+        parts += [np.zeros(int(0.05 * rate)), noise(0.02)]
+    end = sum(map(len, parts)) / rate
+    return np.concatenate([*parts, tone(extra), np.zeros(rate // 5)]), rate, begin, end
+
+
+def test_no_vowel_after_a_last_stop_or_hiss():
+    for letter in "ts":
+        x, rate, begin, end = last_consonant(letter, 0.1)
+        y = sound.no_vowel_after(x, rate, [(letter, begin, end + 0.08, None)])
+        n = int((end - 0.01) * rate)
+        assert np.allclose(x[:n], y[:n]), "the consonant itself stays"
+        assert np.abs(y[int((end + 0.03) * rate) :]).max() == 0, "the vowel is away"
+
+
+def test_the_word_after_a_rest_stays():
+    x, rate, begin, end = last_consonant("t", 0.0)
+    x = np.concatenate([x, x])
+    after = len(x) / 2 / rate
+    y = sound.no_vowel_after(x, rate, [("t", begin, end, after)])
+    n = int((after - 0.03) * rate)
+    assert np.allclose(x[n:], y[n:])

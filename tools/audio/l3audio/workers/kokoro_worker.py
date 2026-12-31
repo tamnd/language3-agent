@@ -20,7 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 import numpy as np
 import soundfile
 import torch
-from l3audio import phones
+from l3audio import phones, sound
 
 RATE = 24000
 FRAME = 600  # samples for each frame of the length model
@@ -414,7 +414,7 @@ def syllables(pinyin, count):
 
 
 def rests_of(tokens, starts):
-    """Where nobody must speak, in seconds: (end of a sound, start of the next sound or None at the end of the line)."""
+    """Where nobody must speak: the last token before it, and in seconds (its end, the next sound or None)."""
     out, last = [], None
     for i, t in enumerate(tokens):
         if t["s"] in ".,!?;:…—。，！？、 " or t["kind"] in ("pause", "space"):
@@ -426,7 +426,7 @@ def rests_of(tokens, starts):
         out.append((last, None))
     late = [0.08 if tokens[a]["s"] in "ptkbdɡg" else 0.0 for a, _ in out]  # a stop opens a little later
     ends = [None if b is None else starts[b + 1] * FRAME / RATE for _, b in out]
-    return [(starts[a + 2] * FRAME / RATE + x, e) for (a, _), x, e in zip(out, late, ends, strict=True)]
+    return [(a, (starts[a + 2] * FRAME / RATE + x, e)) for (a, _), x, e in zip(out, late, ends, strict=True)]
 
 
 def quiet(audio, rests, low=-30.0, end=False):
@@ -516,7 +516,15 @@ def speak(job):
     starts = np.maximum(np.cumsum([0] + count) - EARLY, 0)
     sounds = [t.get("of") or t["kind"] for t in tokens if t["kind"] not in ("pause", "space", "mark")]
     end = language in phones.RULES and sounds and sounds[-1]
-    audio = quiet(audio, rests_of(tokens, starts), end=end).astype(np.float32)
+    rests = rests_of(tokens, starts)
+    if language in phones.RULES:
+        parts = [
+            (tokens[i]["s"], starts[i + 1] * FRAME / RATE, end, after)
+            for i, (end, after) in rests
+            if tokens[i]["s"] in sound.STOPS | sound.HISSES
+        ]
+        audio = sound.no_vowel_after(audio, RATE, parts)
+    audio = quiet(audio, [r for _, r in rests], end=end).astype(np.float32)
     soundfile.write(job["out"], audio, RATE, subtype="FLOAT")
     if words:
         times = []
