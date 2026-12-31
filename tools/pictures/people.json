@@ -1866,6 +1866,33 @@
     "parts": {"hair": "37", "body": "15", "nose": "16", "brows": "04", "eyes": "05", "lips": "25"},
     "own": ["earrings"]
   },
+  "de/berger": {
+    "name": {"en": "Frau Berger", "vi": "Frau Berger", "zh": "Frau Berger"},
+    "look": {"en": "an old woman with grey hair in a knot, round glasses, a jacket and a bag", "vi": "bà cụ tóc hoa râm búi sau gáy, đeo kính tròn, mặc áo khoác, đeo túi", "zh": "花白头发盘在脑后的老太太，戴圆眼镜，穿外套，背着包"},
+    "parts": {"hair": "30", "body": "07", "nose": "17", "brows": "12", "eyes": "05", "lips": "22", "glasses": "11"},
+    "light": true,
+    "own": ["bag", "lines"]
+  },
+  "de/otto": {
+    "name": {"en": "Herr Otto", "vi": "Herr Otto", "zh": "Herr Otto"},
+    "look": {"en": "an old man with short grey hair, a white moustache and a waistcoat, who raises a finger and knows better", "vi": "ông cụ tóc bạc ngắn, ria mép bạc, mặc áo gi lê, giơ một ngón tay, cái gì cũng biết rõ hơn", "zh": "灰色短发、白胡子的老先生，穿马甲，竖着一根手指，什么都比别人懂"},
+    "parts": {"hair": "55", "body": "17", "nose": "19", "brows": "08", "eyes": "05", "lips": "22", "beard": "10", "gesture": "pointLongArm"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["lines"]
+  },
+  "de/vermieter": {
+    "name": {"en": "the landlord", "vi": "người cho thuê nhà", "zh": "房东"},
+    "look": {"en": "a man with dark hair combed to the side, a tie and a bunch of keys", "vi": "người đàn ông tóc sẫm màu chải lệch, thắt cà vạt, cầm chùm chìa khóa", "zh": "深色头发梳向一边的男人，系领带，拿着一串钥匙"},
+    "parts": {"hair": "19", "body": "20", "nose": "10", "brows": "04", "eyes": "05", "lips": "25"},
+    "own": ["keys"]
+  },
+  "de/stimme": {
+    "name": {"en": "the voice on the phone", "vi": "giọng nói trong điện thoại", "zh": "电话里的声音"},
+    "look": {"en": "a woman with short dark hair and a headset, who speaks in a friendly way", "vi": "người phụ nữ tóc sẫm màu ngắn, đeo tai nghe có micro, nói chuyện thân thiện", "zh": "深色短发、戴着耳麦的女人，说话很亲切"},
+    "parts": {"hair": "43", "body": "25", "nose": "16", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["headset"]
+  },
   "hi/tara": {
     "name": {"en": "तारा", "vi": "तारा Tara", "zh": "तारा（塔拉）"},
     "look": {"en": "a woman of about 22 with short dark curls and a hooded jumper with a stain of paint, who points and is very sure", "vi": "cô gái khoảng 22 tuổi, tóc sẫm màu xoăn ngắn, mặc áo có mũ dính sơn, giơ ngón tay, rất tự tin", "zh": "二十二岁左右的女人，深色短卷发，穿沾了颜料的连帽衫，竖着手指，很有把握的样子"},
