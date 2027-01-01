@@ -12,6 +12,7 @@ You need Python 3.12 or later, `git`, and the program [gh](https://cli.github.co
 | `wave_issues.py` | Writes the issues of new languages for `plan.toml` from their language plans |
 | `release.py` | Makes a release: the change notes, the pull request, the tag and the files |
 | `regular.py` | Makes a patch release of the handbook at a fixed time, when main has something new |
+| `progress.py` | Compares two releases of the handbook, ticks the boxes of the language issues and lists the new units |
 | `unit_text.py` | Writes the text of the pull request for one unit of a course |
 
 **Each command that changes GitHub is a dry run first.** It shows the requests with all their texts. Read them, and then run the same command with `--go`.
@@ -89,7 +90,15 @@ The new version must be the next patch, minor or major version after the last ta
 python3 tools/project/regular.py --milestone v0.2.0 --dir ../language3-handbook-release --books ~/books --hours 3
 ```
 
-With `--go`, the script looks at main of the handbook every three hours. When there is a new change note, it makes the next patch release, brings the new books to the folder `~/books`, and starts the refresh of the site. It removes no file from the folder, and it names the files that are not in the release. `--dir` must be a clean worktree that no person uses. After a fault the script stops, because a person must look. Without `--hours` it does one round.
+With `--go`, the script looks at main of the handbook every three hours. When there is a new change note, it makes the next patch release, brings the new books to the folder `~/books`, starts the refresh of the site, and runs `progress.py`. It removes no file from the folder, and it names the files that are not in the release. `--dir` must be a clean worktree that no person uses. After a fault the script stops, because a person must look. Without `--hours` it does one round.
+
+### The issues of the languages after a release
+
+```sh
+python3 tools/project/progress.py v0.1.14 v0.1.15 --dir ../language3-handbook
+```
+
+The script reads only the names of the files in the two releases. A box as "B1 for English speakers, 36 units in 2 books" or "The plan of the story and the words of C1" gets a tick when the release has all these units or the plan. Each issue gets one comment with the new units. Boxes about sound, voices and readers are for a person. Run it only once for each pair of releases, because each run writes the comments again.
 
 ## The text for a unit
 
