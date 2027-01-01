@@ -73,6 +73,12 @@ const LAYER = {
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
   loupe: 'top', fedora: 'top',
+  calculator: 'clothes', 'finger-lips': 'face', 'loupe-cord': 'clothes', 'apron-flowers': 'clothes',
+  'pan-tapioca': 'clothes', watch: 'clothes', 'helmet-arm': 'clothes', 'arms-folded': 'clothes',
+  tweezers: 'clothes', 'ticket-pocket': 'clothes', handkerchief: 'clothes', 'tape-measure': 'clothes',
+  'hammer-pocket': 'clothes', baton: 'clothes', drops: 'top', 'tuning-fork': 'clothes', 'book-cloth': 'clothes',
+  'flat-cap': 'top', receiver: 'face', shawl: 'clothes', 'hand-cheek': 'face', 'hand-spoon': 'clothes',
+  'chalk-sleeve': 'clothes', tear: 'face',
   scar: 'face',
   lines: 'face', 'eye-lines': 'face', cheeks: 'face', mask: 'face',
 }

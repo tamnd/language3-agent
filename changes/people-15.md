@@ -1,0 +1,3 @@
+- Added: Drawings of 33 more people of the C1, B2 and B1 books: two of German, one of English, one of Esperanto, seven of Spanish, five of French, four of Italian, seven of Japanese, one of Korean, one of Portuguese and four of Chinese.
+- Added: A drawing of an old telephone for the voice in Portuguese B2. It shows no person, so that it does not say who speaks.
+- Added: New parts for the drawings, such as a pocket calculator, a tuning fork, a shawl, folded arms, a finger on the lips and a motorcycle helmet with envelopes.
