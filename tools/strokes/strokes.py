@@ -56,6 +56,8 @@ MIDDLE_FIRST = "約絵緒紙紅純級細紹終組経結絡給統絶続綿緑線�
 # Chinese signs where Conway Stroke Data has another order. The numbers on the pages of zdic.net agree with ours:
 # 125211 and 41525135112534354. For 再 the picture 再-bw.png on Wikimedia Commons does so too.
 AGREED = {"再", "赢"}
+# Chinese signs where Make Me a Hanzi has another order. AnimCJK and Conway Stroke Data agree: 盖 starts as 美.
+EXCHANGE = {"盖": (4, 5)}
 # The same stroke is a dot in one source and a short line in the other. 筆 and 笑 have the last one of the bamboo.
 STYLE = {"曜": ["direction of 13"], **{x: ["direction of 6"] for x in "笑筆等筋答算"}}
 BOX = 1000      # each sign stands in a square of 1000 units, and y goes down
@@ -245,6 +247,9 @@ def signs_of(target, signs, cache):
     if target == "zh":
         found = dict(rows("hanzi", signs, cache))
         second = {x: len(s) for x, s in rows("simplified", signs, cache)}
+        for x, (i, j) in EXCHANGE.items():
+            if x in found:
+                found[x][i], found[x][j] = found[x][j], found[x][i]
     else:
         found = dict(rows("kana", signs, cache)) | dict(rows("kanji", signs, cache))
         lines = kanjivg(signs, cache)
