@@ -4043,5 +4043,68 @@
     "parts": {"hair": "bald", "body": "tunic-mantle", "nose": "02", "brows": "12", "eyes": "05", "lips": "25"},
     "size": 0.85,
     "own": ["mug", "cheeks"]
+  },
+  "la/certus": {
+    "name": {"en": "Certus", "vi": "Certus", "zh": "Certus"},
+    "look": {"en": "a scholar with short grey hair, a neat beard, round glasses and an old book, who believes only the lost copy", "vi": "nhà bác học tóc bạc ngắn, râu gọn, kính tròn, ôm cuốn sách cũ, chỉ tin bản chép đã mất", "zh": "灰白短发的学者，胡子整齐，戴圆眼镜，拿着旧书，只相信那本失传的抄本"},
+    "parts": {"hair": "54", "body": "21", "nose": "18", "brows": "12", "eyes": "05", "lips": "13", "beard": "02", "glasses": "11"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["open-book"]
+  },
+  "la/certior": {
+    "name": {"en": "Certior", "vi": "Certior", "zh": "Certior"},
+    "look": {"en": "a scholar with no hair at all, high brows and a big smile, who holds up a finger because he has an idea", "vi": "nhà bác học đầu hói hẳn, lông mày nhướng cao, cười tươi, giơ ngón tay vì vừa có một ý", "zh": "光头学者，眉毛高挑，笑容满面，竖起手指，因为他有了主意"},
+    "parts": {"hair": "bald", "body": "16", "nose": "19", "brows": "09", "eyes": "05", "lips": "25", "gesture": "pointLongArm"},
+    "own": ["bow-tie"]
+  },
+  "la/certissima": {
+    "name": {"en": "Certissima", "vi": "Certissima", "zh": "Certissima"},
+    "look": {"en": "a scholar with dark hair pinned up, a sharp look, a light jacket and a folder under her arm", "vi": "nữ học giả tóc đen búi cao, ánh mắt sắc sảo, áo khoác sáng màu, kẹp một tập hồ sơ", "zh": "黑发盘起的女学者，目光锐利，穿浅色外套，夹着一个文件夹"},
+    "parts": {"hair": "30", "body": "07", "nose": "16", "brows": "09", "eyes": "04", "lips": "23"},
+    "own": ["folder", "earrings"]
+  },
+  "la/augustinus": {
+    "name": {"en": "Augustīnus", "vi": "Augustīnus", "zh": "Augustīnus"},
+    "look": {"en": "a bishop of old Roman Africa with dark curls, a full dark beard, a plain robe and an open book, close to tears", "vi": "vị giám mục ở châu Phi thời La Mã, tóc xoăn đen, râu đen rậm, áo choàng giản dị, cầm sách mở, mắt rưng rưng", "zh": "罗马时代北非的主教，黑色卷发，浓密黑胡子，朴素长袍，捧着打开的书，眼里快有泪水"},
+    "parts": {"hair": "22", "body": "robe", "nose": "19", "brows": "06", "eyes": "04", "lips": "22", "beard": "02"},
+    "own": ["open-book", "eye-lines"]
+  },
+  "la/dido": {
+    "name": {"en": "Dīdō", "vi": "Dīdō", "zh": "Dīdō"},
+    "look": {"en": "a queen of about 30 with long dark hair, a narrow crown, earrings, a cloak with a brooch and a proud, calm look", "vi": "nữ hoàng khoảng 30 tuổi, tóc đen dài, vương miện, hoa tai, áo choàng cài trâm, vẻ kiêu hãnh và bình thản", "zh": "约三十岁的女王，黑色长发，戴王冠和耳环，斗篷上别着胸针，神情骄傲而平静"},
+    "parts": {"hair": "41", "body": "tunic-mantle", "nose": "16", "brows": "12", "eyes": "05", "lips": "23"},
+    "own": ["crown", "earrings", "brooch"]
+  },
+  "la/lucretius": {
+    "name": {"en": "Lucrētius", "vi": "Lucrētius", "zh": "Lucrētius"},
+    "look": {"en": "a Roman poet with thick dark hair, bright eyes, a light tunic and a bowl of honey with a spoon", "vi": "nhà thơ La Mã tóc đen dày, mắt sáng, áo dài sáng màu, tay cầm bát mật ong có thìa", "zh": "古罗马诗人，浓密的黑发，眼睛明亮，穿浅色长衣，端着一碗带勺的蜂蜜"},
+    "parts": {"hair": "19", "body": "tunic", "nose": "13", "brows": "09", "eyes": "05", "lips": "25"},
+    "own": ["bowl-spoon"]
+  },
+  "la/ulpianus": {
+    "name": {"en": "Ulpiānus", "vi": "Ulpiānus", "zh": "Ulpiānus"},
+    "look": {"en": "a Roman lawyer of about 45 with short dark hair, a fine tunic and book rolls under his arm, who has just read something that troubles him", "vi": "luật gia La Mã khoảng 45 tuổi, tóc đen ngắn, áo dài có sọc, ôm các cuộn sách, vừa đọc điều làm ông bối rối", "zh": "约四十五岁的古罗马法学家，黑色短发，穿带条纹的长衣，抱着书卷，刚读到让他不安的话"},
+    "parts": {"hair": "27", "body": "tunic-clavi", "nose": "20", "brows": "06", "eyes": "05", "lips": "13"},
+    "own": ["rolls"]
+  },
+  "la/oblivio": {
+    "name": {"en": "Oblīviō", "vi": "Oblīviō", "zh": "Oblīviō"},
+    "look": {"en": "an elegant woman of 68 today with silver hair, a light scarf and a cup of tea, whose friendly look goes past us", "vi": "người phụ nữ 68 tuổi thời nay, thanh lịch, tóc bạc, khăn quàng nhẹ, cầm tách trà, ánh mắt thân thiện nhìn lướt qua ta", "zh": "当代六十八岁的优雅女士，银发，围着薄围巾，端着一杯茶，和善的目光越过我们"},
+    "parts": {"hair": "30", "body": "24", "nose": "17", "brows": "12", "eyes": "04", "lips": "25"},
+    "light": true,
+    "own": ["neck-scarf", "mug", "lines"]
+  },
+  "la/parsimonius": {
+    "name": {"en": "Parsimōnius", "vi": "Parsimōnius", "zh": "Parsimōnius"},
+    "look": {"en": "a man of 51 today in a worn suit with flat hair, tired eyes and a folding ruler half open", "vi": "người đàn ông 51 tuổi thời nay, com lê sờn, tóc chải ép, mắt mệt mỏi, cầm thước gấp mở nửa chừng", "zh": "当代五十一岁的男人，穿旧西装，头发梳平，眼神疲倦，手里的折尺半开着"},
+    "parts": {"hair": "13", "body": "16", "nose": "18", "brows": "06", "eyes": "05", "lips": "22"},
+    "own": ["folding-ruler", "eye-lines"]
+  },
+  "la/lien": {
+    "name": {"en": "Liên", "vi": "Liên", "zh": "Liên"},
+    "look": {"en": "a woman of 60 today who sells flowers in the street, with an apron, a bunch of flowers and a teasing smile", "vi": "người phụ nữ 60 tuổi bán hoa trên phố, đeo tạp dề, ôm bó hoa, nụ cười trêu chọc", "zh": "当代六十岁的街头卖花女士，系着围裙，捧着一束花，笑容调皮"},
+    "parts": {"hair": "37", "body": "13", "nose": "05", "brows": "09", "eyes": "05", "lips": "25"},
+    "own": ["apron", "flower-bunch", "eye-lines"]
   }
 }
