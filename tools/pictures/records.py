@@ -186,6 +186,9 @@ OWN_PARTS = {
     "typewriter": "own drawing of a typewriter",
     "register": "own drawing of an old register",
     "bucket": "own drawing of a wooden bucket",
+    "watering-can": "own drawing of a watering can",
+    "linen-cap": "own drawing of a linen cap",
+    "paper-pile": "own drawing of a pile of paper",
     "beads": "own drawing of a string of beads", "hand-ear": "own drawing of a hand behind the ear",
 }
 
