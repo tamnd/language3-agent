@@ -1,0 +1,2 @@
+- Added: Drawings of six more people: Monsieur Vidal of French B2, Herr Esser of German B2, and Researcher Cha, Chunja, the sign language interpreter and the station worker of Korean C1. New parts are a diving hood with goggles, a bunch of seaweed, a high pile of files and a bowl with a spoon.
+- Changed: The sari covers the body and no longer looks like a strap. Seu Orlando of Portuguese B2 has a bowl and a spoon.
