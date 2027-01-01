@@ -189,6 +189,9 @@ OWN_PARTS = {
     "watering-can": "own drawing of a watering can",
     "linen-cap": "own drawing of a linen cap",
     "paper-pile": "own drawing of a pile of paper",
+    "seaweed": "own drawing of a bunch of seaweed",
+    "file-piles": "own drawing of a high pile of files",
+    "bowl-spoon": "own drawing of a bowl with a spoon",
     "beads": "own drawing of a string of beads", "hand-ear": "own drawing of a hand behind the ear",
 }
 
