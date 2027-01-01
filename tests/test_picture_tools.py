@@ -50,6 +50,9 @@ def test_two_people_in_one_book_are_different():
     for key, person in PEOPLE.items():
         if "parts" not in person:
             continue
+        if "same" in person:    # one person with two names in the book
+            assert person["parts"] == PEOPLE[person["same"]]["parts"], key
+            continue
         parts = person["parts"]
         head = (parts.get("beard"), parts.get("glasses"), tuple(person.get("own", [])), person.get("child"))
         same = seen.setdefault((key.split("/")[0], parts["hair"], person.get("light")), [])

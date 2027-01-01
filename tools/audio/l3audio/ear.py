@@ -13,6 +13,8 @@ import sys
 import time
 import unicodedata
 
+from . import spelling
+
 EAR = os.environ.get("L3_EAR", "deepdml/faster-whisper-large-v3-turbo-ct2")
 THREADS = int(os.environ.get("L3_THREADS", "3"))
 
@@ -86,12 +88,15 @@ SAME = {
         "buy": "bye",
         "by": "bye",
         "grey": "gray",
-    }
+    },
+    "es": {"hà": "ja", "ha": "ja", "já": "ja", "jah": "ja", "huế": "hue", "jue": "hue", "hué": "hue", "we": "hue"},
+    "pt": {"hải": "hai", "rai": "hai", "rái": "hai", "hạnh": "hanh"},
+    "fr": {"vi": "vy", "élène": "hélène", "vousss": "vous", "êtesss": "êtes"},
 }
 
 
 def units(text, language):
-    """What to compare: words for vi, en, la; syllables with tone for zh; kana for ja."""
+    """What to compare: syllables with tone for zh, syllables for ko, kana for ja, words for the others."""
     if language == "en":
         text = re.sub(
             r"\b\w(?:[-. ]+\w\b)+", lambda m: re.sub(r"[-. ]", "", m.group()), text
@@ -108,10 +113,13 @@ def units(text, language):
 
         kana = pyopenjtalk.g2p(re.sub(r"\s", "", text), kana=True).replace("ヲ", "オ").replace("’", "")
         return list(re.sub(r"(?<=[オコソトノホモヨロゴゾドボポョ])ウ|(?<=[エケセテネヘメレゲゼデベペ])イ", "ー", kana))
-    if language == "en":
+    if language == "ko":  # Whisper puts the spaces of Korean in other places than the lesson
+        return list(re.sub(r"\s", "", spelling.korean_numbers(text)))
+    if language in ("en", "es", "pt", "fr", "it", "de"):
         from num2words import num2words
 
-        text = re.sub(r"\d+", lambda m: num2words(int(m.group())).replace("-", " "), text)
+        name = {"pt": "pt_BR"}.get(language, language)
+        text = re.sub(r"\d+", lambda m: plain(num2words(int(m.group()), lang=name)), text)
         text = re.sub(r"\bo k\b", "ok", text)
     words = [SAME.get(language, {}).get(w, w) for w in text.split()]
     if language == "vi":
@@ -345,11 +353,24 @@ def serve(ear, lines, out):
 VI_ALL = ["", "\u0300", "\u0301", "\u0309", "\u0323"]
 
 
+KO_FIRST = (
+    (0, 1, 15),
+    (3, 4, 16),
+    (7, 8, 17),
+    (9, 10),
+    (12, 13, 14),
+)  # ㄱㄲㅋ ㄷㄸㅌ ㅂㅃㅍ ㅅㅆ ㅈㅉㅊ, places in Unicode
+
+
 def rivals(word, language):
     """The words that a learner must not hear in the place of this one: the same syllable with another tone, the
-    other length of a vowel.
+    other length of a vowel, or in Korean the plain, the tense and the breathy form of the first consonant.
     """
     w = plain(word)
+    if language == "ko" and 0 < len(w) < 3 and "가" <= w[0] <= "힣":
+        first, rest = divmod(ord(w[0]) - 0xAC00, 588)
+        group = next((g for g in KO_FIRST if first in g), (first,))
+        return [w] + [chr(0xAC00 + k * 588 + rest) + w[1:] for k in group if k != first]
     if language == "en" and len(w) == 1:
         return [w] + [c for c in "abcdefghijklmnopqrstuvwxyz" if c != w]
     if language == "vi" and " " not in w:

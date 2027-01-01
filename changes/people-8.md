@@ -1,0 +1,1 @@
+- Added: The drawings of four new people: the clerk and the bus driver of Chinese B1, and Duy and Mai of Vietnamese B2. New parts are a steering wheel, a stamp with a paper and a filled loaf.

@@ -1,0 +1,7 @@
+- Added: The audio tool speaks Korean, Spanish, Portuguese, French, German, Italian and Hindi with Kitten TTS 2 Mini or Kokoro. Both engines are free and run without a graphics card.
+- Added: Esperanto, Latin and Sindarin have the voice slot `m4`, the low voice of an older man.
+- Changed: The audio tool uses other voices for Chinese women and for Vietnamese men, after a test of 11 Chinese voices and 4 Vietnamese voices.
+- Fixed: The Sindarin voice says the end of *têw* and *dêw*.
+- Added: Qwen3-TTS speaks Korean. It can say the difference between 살 and 쌀, and Kitten TTS cannot. The check asks Whisper which of the two it hears.
+- Fixed: A Chinese line with a sign in its reading, such as "tā吃fěn", no longer stops the audio tool or loses the sound of this sign.
+- Fixed: `pack` no longer takes an old slow or repeat version of a track that has only the natural sound now, and `tracks` deletes such a version.

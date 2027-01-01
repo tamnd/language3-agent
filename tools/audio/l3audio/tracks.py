@@ -23,6 +23,7 @@ import time
 
 from .join import join
 from .make import Maker
+from .pack import voiced
 from .phones import clean
 
 LOOK = "2"  # change this when the way to join changes
@@ -63,6 +64,7 @@ def link(source, target):
     part.unlink(missing_ok=True)
     os.link(source, part)
     os.replace(part, target)
+    part.unlink(missing_ok=True)  # when both names are the same file already, the system keeps both
 
 
 def make_tracks(book, out, only=None, takes=4, voices=None, say=print, masters=False):
@@ -76,6 +78,7 @@ def make_tracks(book, out, only=None, takes=4, voices=None, say=print, masters=F
     index = {k: v for k, v in index.items() if k in now}
     problems, count, start = [], 0, time.time()
     chosen = [t for t in book["tracks"] if not only or any(t["id"].startswith(x) for x in only)]
+    chosen = [dict(t, lines=voiced(t)) for t in chosen]
     cut = [[clip_line(x, language, voice_for(maker.reg, language, x)) for x in t["lines"]] for t in chosen]
     seen = 0
     for n, t in enumerate(chosen):
@@ -142,6 +145,9 @@ def make_tracks(book, out, only=None, takes=4, voices=None, say=print, masters=F
             )
             link(sound, folder / (t["id"] + ending + ".m4a"))
             link(record, folder / (t["id"] + ending + ".json"))
+        for ending in {".slow", ".repeat"} - {k[0] for k in kinds}:  # from a time when the track was of another kind
+            for end in (".m4a", ".json"):
+                (folder / (t["id"] + ending + end)).unlink(missing_ok=True)
         index[t["id"]] = entry
         seconds = entry["files"]["natural"]["seconds"]
         say(f"{t['id']} {t['kind']} {len(lines)} lines, {seconds:.0f} s of sound, {time.time() - start:.0f} s of work")
