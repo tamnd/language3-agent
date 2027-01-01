@@ -2,7 +2,8 @@
 """Make a patch release of the handbook at a fixed time, when main has something new.
 
 Each round looks at `changes/` on main. With a note it makes the next patch release, brings the new books to a folder
-on this computer, and starts the refresh of the site. Without a note it does nothing. Without --go it shows the steps.
+on this computer, starts the refresh of the site, and reports the new units in the issues of the languages. Without a
+note it does nothing. Without --go it shows the steps.
 """
 
 import argparse
@@ -15,6 +16,8 @@ import time
 
 import plan as p
 from github import CommandError, GitHub, Shell, repository
+from issues import alone
+from progress import books, progress
 from release import latest, release
 
 SITE = "tamnd/language3"
@@ -84,6 +87,11 @@ def one_round(shell, gh, plan, milestone, folder, minutes, least):
         if old:
             print(f"not in {version}: {', '.join(old)}")
     shell.do("gh", "workflow", "run", "refresh.yml", "-R", SITE)
+    if shell.go:
+        shell.read("git", "fetch", "-q", "--tags", "origin")
+        with alone():
+            count = progress(plan, gh, books(shell, last), books(shell, version), version)
+        print(f"{count} issues of languages changed")
     return True
 
 
