@@ -387,6 +387,26 @@ def test_only_new_books_come_into_the_folder(tmp_path):
     assert sorted(x.name for x in tmp_path.iterdir()) == ["epub", "ko-a1.pdf", "la-a1.pdf", "my.pdf"]
 
 
+def test_a_full_disk_does_not_stop_the_site_and_the_issues(clone, hub, capsys, tmp_path, monkeypatch):
+    class Live(Local):
+        def do(self, *args):
+            print("run:", *args)
+
+    def full(*args):
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(regular, "release", lambda *args: None)
+    monkeypatch.setattr(regular, "books", lambda *args: None)
+    monkeypatch.setattr(regular, "progress", lambda *args: 2)
+    monkeypatch.setattr(regular, "bring", full)
+    shell = Live(clone)
+    shell.go = True
+    assert regular.one_round(shell, hub, p.parse(PLAN), "v0.9.0", tmp_path, 1, 1)
+    out, err = capsys.readouterr()
+    assert "run: gh workflow run refresh.yml" in out and "2 issues of languages changed" in out
+    assert "are not all in" in err and "No space left" in err
+
+
 def test_the_version_goes_into_the_files(tmp_path):
     (tmp_path / "prog").mkdir()
     (tmp_path / "prog/__init__.py").write_text('"""Text."""\n\n__version__ = "0.1.9"\n', encoding="utf-8")
