@@ -14,11 +14,8 @@ import language_index  # noqa: E402
 import update_branch as u  # noqa: E402
 import wave_issues  # noqa: E402
 
-LINK = "https://example.org/xx-from-en.pdf\n"
-TABLE = """import pathlib
-readme = pathlib.Path(__file__).parent.parent / "README.md"
-readme.write_text(readme.read_text().replace("en.pdf", "en-a1.pdf"))
-"""
+ROW = "| [A1](https://example.org/releases/latest/download/xx-from-en-a1.pdf) |\n"
+LINK = "# Books\n\n| Course |\n| --- |\n" + ROW + "\nText\n"
 
 
 def git(folder, *args):
@@ -47,7 +44,7 @@ def repo(tmp_path):
     git(tmp_path, "checkout", "-q", "main")
     save(tmp_path, {"plan.md": "part one\n", "changes/one.md": "- Added: one.\n"}, "one (#1)")
     git(tmp_path, "rm", "-q", "changes/one.md")
-    save(tmp_path, {"README.md": LINK, "scripts/books_table.py": TABLE}, "release")
+    save(tmp_path, {"README.md": LINK}, "release")
     git(tmp_path, "checkout", "-q", "work")
     save(tmp_path, {"plan.md": "part two\n", "README.md": "other\n", "changes/two.md": "- Added: two.\n"}, "two")
     return tmp_path
@@ -56,9 +53,18 @@ def repo(tmp_path):
 def test_branch_keeps_its_own_newer_text(repo):
     assert u.update(repo, fetch=False, main="main") == []
     assert (repo / "plan.md").read_text() == "part two\n"
-    assert (repo / "README.md").read_text() == LINK.replace("en.pdf", "en-a1.pdf")
+    assert (repo / "README.md").read_text() == LINK
     assert [p.name for p in (repo / "changes").iterdir()] == ["two.md"]
     assert u.git(repo, "status", "--porcelain") == ""
+
+
+def test_the_table_of_the_books_comes_from_main(repo):
+    git(repo, "checkout", "-q", "main")
+    git(repo, "checkout", "-q", "-b", "new")
+    save(repo, {"README.md": LINK.replace(ROW, ROW + ROW.replace("a1", "a2")).replace("Text", "New text")}, "new")
+    assert u.update(repo, fetch=False, main="main") == []
+    assert (repo / "README.md").read_text() == LINK.replace("Text", "New text")
+    assert not u.main_table(repo, "main")
 
 
 def test_real_conflict_stays_for_a_person(repo):

@@ -1,0 +1,1 @@
+- Added: `tools/strokes` makes the stroke data of the Chinese and Japanese signs and of the Tengwar letters that the books of language3-handbook use.
