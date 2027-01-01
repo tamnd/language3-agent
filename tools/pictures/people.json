@@ -2314,6 +2314,14 @@
     "parts": {"hair": "30", "body": "16", "nose": "05", "brows": "12", "eyes": "05", "lips": "22"},
     "own": ["station-cap", "keys", "eye-lines"]
   },
+  "ko/kang": {
+    "name": {"en": "Mr Kang", "vi": "ông Kang", "zh": "姜先生"},
+    "look": {"en": "a man of 84 with a black hat, a white moustache, a bow tie and a light jacket, who stands very straight", "vi": "ông cụ 84 tuổi, đội mũ phớt đen, ria mép bạc, đeo nơ bướm, mặc áo khoác sáng màu, đứng rất thẳng", "zh": "八十四岁的男人，戴黑色礼帽，留着白胡子，系领结，穿浅色外套，站得笔直"},
+    "parts": {"hair": "35", "body": "16", "nose": "10", "brows": "08", "eyes": "05", "lips": "22", "beard": "07"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["fedora", "bow-tie", "lines"]
+  },
   "es/ha": {
     "name": {"en": "Hà", "vi": "Hà", "zh": "Hà"},
     "look": {"en": "a woman of about 27 with straight black hair, large headphones and a hooded jumper", "vi": "người phụ nữ khoảng 27 tuổi, tóc đen thẳng, đeo tai nghe lớn, mặc áo có mũ", "zh": "二十七岁左右的女人，黑色直发，戴大耳机，穿连帽衫"},
