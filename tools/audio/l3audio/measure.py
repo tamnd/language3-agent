@@ -41,6 +41,11 @@ def tones(x, line, times):
     return out
 
 
+def tone_alone(x, line, middle):
+    """Does a clip of one Chinese syllable have its tone?"""
+    return pitch.zh_alone(tones_of(line)[0][1], pitch.contour(x), middle)
+
+
 def accent_of(answer, f, cut=0.0):
     """How many steps between two beats of a Japanese clip go the way of the dictionary, and how many there are."""
     spans = {}

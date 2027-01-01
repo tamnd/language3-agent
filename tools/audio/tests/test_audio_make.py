@@ -4,6 +4,7 @@ import json
 import pathlib
 import sys
 import tempfile
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
@@ -80,6 +81,15 @@ def test_whisper_does_not_hear_latin_or_sindarin():
         assert m.ear.looks == [] and m.engines.jobs == [] and m.ahead == {}
 
 
+def test_an_engine_with_batches_gets_many_lines_at_one_time():
+    with tempfile.TemporaryDirectory() as d:
+        m, got = maker(d), []
+        m.reg["engines"][m.reg["voices"]["en-f1"]["engine"]]["batch"] = 2
+        m.engines.say = lambda name, job: got.append([j["text"] for j in job["many"]])
+        m.batch(LINES)
+        assert got == [["Bye.", "One cup of tea."], ["Two cups of coffee."]]
+
+
 def test_a_clip_is_made_one_time():
     with tempfile.TemporaryDirectory() as d:
         m = maker(d)
@@ -92,6 +102,29 @@ def test_a_clip_is_made_one_time():
         _, changed = m.make(dict(LINES[0], text="One cup of milk."))
         assert changed
         assert json.loads((pathlib.Path(d) / "en/a.json").read_text())["text"] == "One cup of milk."
+
+
+def test_an_engine_can_have_no_more_takes():
+    with tempfile.TemporaryDirectory() as d:
+        m, n = maker(pathlib.Path(d)), []
+        say = m.engines.say
+        m.engines.say = lambda name, job: n.append(1) or (dict(ok=True, end=True) if len(n) > 1 else say(name, job))
+        m.ear.listen = lambda x, language, text="", whole=False: ("no", [(" no", 0.0, 0.3)])
+        line = dict(LINES[0], language="en")
+        got = m.best(line, m.voice_of(line)[1], 1.0)
+        assert got["takes"] == 1 and len(n) == 2
+
+
+def test_the_shelf_gives_the_sound_of_another_computer():
+    from l3audio.workers import qwen_worker
+
+    with tempfile.TemporaryDirectory() as d:
+        job = dict(language="zh", voice="vivian", text="你好。", take=1, out=str(pathlib.Path(d) / "out.wav"))
+        with mock.patch.dict("os.environ", L3_QWEN_SHELF=d):
+            assert qwen_worker.speak(job) == dict(ok=True, end=True)
+            soundfile.write(qwen_worker.shelf(d, job), np.full(24000, 0.1), 24000, subtype="FLOAT")
+            assert qwen_worker.speak(job)["seconds"] == 1.0
+            assert qwen_worker.speak(dict(job, take=2)) == dict(ok=True, end=True)
 
 
 if __name__ == "__main__":

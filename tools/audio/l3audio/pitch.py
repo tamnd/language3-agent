@@ -94,6 +94,30 @@ def zh_shape(tone, c, final=False):
     }[tone]
 
 
+def zh_alone(tone, f, middle):
+    """True if a single Chinese syllable has its tone. `f` is the contour in Hz, `middle` the usual pitch of the voice.
+
+    Without a neighbour only the place in the voice shows the third tone (low) and the first tone (high)."""
+    on = np.where(f > 0)[0]
+    if tone == "5":
+        return True
+    if len(on) < 16:
+        return False
+    run = max(np.split(on, np.where(np.diff(on) > 3)[0] + 1), key=len)  # a creak makes a hole and wild values after it
+    if len(run) < 16:
+        return False
+    c = 12 * np.log2(np.interp(np.linspace(run[0], run[-1], 12), run, f[run]) / middle)[1:-1]
+    top, low = c[:5].max(), c[1:9].min()
+    return bool(
+        {
+            "1": abs(c[7:].mean() - c[:3].mean()) < 3 and c.mean() > 0.5 and np.ptp(c) < 5,
+            "2": c[-3:].max() - c[:6].min() > 2.5 and c[-3:].max() > 1 and c[:3].mean() < c[-3:].mean(),
+            "3": low < -1.5 and top < 4 and c[2:8].mean() < 0.5,
+            "4": top > 1.5 and top - c[-4:].min() > 4.5,
+        }[tone]
+    )
+
+
 def accents(beats, st):
     """Japanese: for each step between two beats of one phrase, does the pitch go the way of the dictionary?"""
     good = total = 0
