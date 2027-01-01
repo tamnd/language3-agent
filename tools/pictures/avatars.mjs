@@ -29,6 +29,9 @@ const HEAD = '365 185 990 990' // the part of the drawing that goes into a circl
 const ALL = '0 0 1744 1744'
 const WIDE = '-200 -200 2144 1944' // for a person with a size of their own
 
+// Tall things that stand beside the head. A face in a circle would show only a piece of them, so it has none.
+const BESIDE = ['cupboard', 'big-key', 'motorbike']
+
 // Where our own parts lie: on the clothes, behind the hair, on the hair, or on the face.
 const LAYER = {
   apron: 'clothes', headphones: 'top', stethoscope: 'clothes', 'bow-tie': 'clothes',
@@ -55,6 +58,7 @@ const LAYER = {
   'shirt-quiet': 'clothes', handbag: 'clothes', mirror: 'clothes', pot: 'clothes', corsage: 'clothes',
   stylus: 'clothes', laptop: 'clothes', folder: 'clothes', cupboard: 'clothes', headdress: 'top',
   'long-beard': 'face',
+  motorbike: 'clothes', 'house-model': 'clothes', notebook: 'clothes', chalk: 'clothes',
   beret: 'top', crown: 'top', stick: 'clothes', letter: 'clothes', cabbage: 'clothes',
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
@@ -129,7 +133,8 @@ function picture(id, person, kind, mood) {
   const parts = { ...rest, ...moods[mood], ...person.moods?.[mood] }
   if (kind === 'body') parts.gesture = gesture
   const d = draw(person, parts)
-  const mine = layer => (person.own ?? []).filter(name => LAYER[name] === layer).map(name => pen(own[name])).join('')
+  const shown = (person.own ?? []).filter(name => kind === 'body' || !BESIDE.includes(name))
+  const mine = layer => shown.filter(name => LAYER[name] === layer).map(name => pen(own[name])).join('')
   const [language, name] = id.split('/')
   const key = `${language}-${name}-${kind}${mood === 'normal' ? '' : mood}-` // two pictures on one page share no id
   let drawing = [d.base, d.body, mine('clothes'), mine('behind'), d.hair, mine('top'), d.lips, d.beard, d.nose, d.eyes,

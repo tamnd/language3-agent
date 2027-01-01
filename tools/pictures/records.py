@@ -155,6 +155,8 @@ OWN_PARTS = {
     "cone-hat": "own drawing of a hat of leaves", "fan": "own drawing of a fan",
     "neck-scarf": "own drawing of a small scarf", "sari": "own drawing of a sari", "scar": "own drawing of a scar",
     "umbrella": "own drawing of an umbrella", "bag": "own drawing of a bag",
+    "motorbike": "own drawing of a motorbike", "house-model": "own drawing of a model of a house",
+    "notebook": "own drawing of a notebook", "chalk": "own drawing of a piece of chalk",
 }
 
 
