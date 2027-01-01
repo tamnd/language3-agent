@@ -28,11 +28,14 @@ from shapely import LineString, Point, Polygon, affinity, unary_union
 from shapely.geometry.polygon import orient
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import hangul  # noqa: E402
+import order  # noqa: E402
 import tengwar  # noqa: E402
 
 RAW = "https://raw.githubusercontent.com/"
 HANZI = RAW + "skishore/makemeahanzi/00a40192cc20ebf7d44fcd2978fba3a72cee798a/"
 CJK = RAW + "parsimonhi/animCJK/5bcfadee2ecdea8f87bea22fef6985017b116191/"
+CONWAY = RAW + "stroke-input/stroke-input-data/9cc6aab87b41a7ffe81734520f2ae01a0fc898dc/"
 KANJIVG = "https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714.xml.gz"
 SOURCES = {     # name: (address, sha256)
     "hanzi": (HANZI + "graphics.txt", "a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee"),
@@ -40,9 +43,24 @@ SOURCES = {     # name: (address, sha256)
     "kanji": (CJK + "graphicsJa.txt", "60d53220b3b09935c912a8cf1b7d3ba256af0803b7b0abb3b1bb1ba5f1c3e795"),
     "kana": (CJK + "graphicsJaKana.txt", "75bebed86fe1e69198406738927c79f2c39655c8f3a4e533559ed358add5a7eb"),
     "kanjivg": (KANJIVG, "d4a8e5e11533fe6a5d81a158b2c153964322641d2982c90a919461f3c06dca6b"),
+    "kinds": (
+        CONWAY + "codepoint-character-sequence.txt",
+        "1304919cad309c7c75be5b6aa9dfa343b588665d183b1270c9bf8b273812b2f0",
+    ),
 }
-SIGN = re.compile(r"[\u3041-\u3096\u30a1-\u30fa\u30fc\u3005\u3400-\u9fff]")
+KANA = "\u3041-\u3096\u309b-\u309e\u30a1-\u30fa\u30fc-\u30fe"
+SIGN = re.compile(rf"[{KANA}\u3005\u3400-\u9fff]")
 BLOCK = re.compile(r"^::: (signs|strokes|words)\b[^\n]*\n(.*?)^:::$", re.S | re.M)
+# Japanese signs where AnimCJK has another order than KanjiVG: the middle of the lower part of 糸 comes first.
+MIDDLE_FIRST = "約絵緒紙紅純級細紹終組経結絡給統絶続綿緑線練縦"
+# Chinese signs where Conway Stroke Data has another order. The numbers on the pages of zdic.net agree with ours:
+# 125211 and 41525135112534354. For 再 the picture 再-bw.png on Wikimedia Commons does so too.
+AGREED = {"再", "赢"}
+# Chinese signs where Make Me a Hanzi has another order. AnimCJK and Conway Stroke Data agree: 盖 starts as 美.
+EXCHANGE = {"盖": (4, 5)}
+# The same stroke is a dot in one source and a short line in the other. For 筆 and 笑 it is the last one of the bamboo,
+# and for 線 the last one of the thread.
+STYLE = {"曜": ["direction of 13"], **{x: ["direction of 6"] for x in "笑筆等筋答算符筒箸範築簿籍籠線"}}
 BOX = 1000      # each sign stands in a square of 1000 units, and y goes down
 FRAME = Polygon([(28, 28), (972, 28), (972, 972), (28, 972)])
 
@@ -118,6 +136,21 @@ def pen(line, scale=1.0):
     nib = LineString([(-x, -y), (x, y)]).buffer(tengwar.HAIR / 2, quad_segs=4)
     places = [affinity.translate(nib, *p) for p in line]
     return unary_union([a.union(b).convex_hull for a, b in zip(places, places[1:], strict=False)])
+
+
+def brush(line, thin_end=False, width=84):
+    """The area of a soft brush: a little wider at the start, and thin at the end if the stroke has a thin end."""
+    line = LineString(line)
+    out = []
+    for i in range(n := max(8, round(line.length / 8))):
+        at = i / (n - 1) * line.length
+        size = 0.86 + 0.2 * math.exp(-at / 45)
+        if thin_end:
+            size *= 1 - 0.72 * (at / line.length) ** 2.2
+        else:
+            size += 0.12 * math.exp(-(line.length - at) / 40)
+        out.append(line.interpolate(at).buffer(width / 2 * size, quad_segs=6))
+    return unary_union([a.union(b).convex_hull for a, b in zip(out, out[1:], strict=False)])
 
 
 def number(line, whole, taken, box):
@@ -204,25 +237,52 @@ def outlines(strokes):
 
 
 def kanjivg(signs, cache):
-    """The number of strokes of each sign in KanjiVG."""
+    """The lines of the strokes of each sign in KanjiVG."""
     all_signs = ET.fromstring(gzip.decompress(fetch("kanjivg", cache)))
-    out = {chr(int(x.get("id").rpartition("_")[2], 16)): len(list(x.iter("path"))) for x in all_signs}
-    return {x: n for x, n in out.items() if x in signs}
+    named = {chr(int(x.get("id").rpartition("_")[2], 16)): x for x in all_signs}
+    return {x: [order.curve(p.get("d")) for p in named[x].iter("path")] for x in signs if x in named}
 
 
 def signs_of(target, signs, cache):
-    """The data of the signs. A second source must have the same number of strokes for each sign."""
+    """The data of the signs. A second source must have the same number of strokes for each sign, and the same order."""
     if target == "zh":
         found = dict(rows("hanzi", signs, cache))
         second = {x: len(s) for x, s in rows("simplified", signs, cache)}
+        for x, (i, j) in EXCHANGE.items():
+            if x in found:
+                found[x][i], found[x][j] = found[x][j], found[x][i]
     else:
         found = dict(rows("kana", signs, cache)) | dict(rows("kanji", signs, cache))
-        second = kanjivg(signs, cache)
+        lines = kanjivg(signs, cache)
+        second = {x: len(s) for x, s in lines.items()}
+        for x in MIDDLE_FIRST:
+            if x in found:
+                found[x][3], found[x][4] = found[x][4], found[x][3]
     if missing := sorted(signs - found.keys()):
         raise SystemExit(f"strokes: no data for {' '.join(missing)}")
     if other := [f"{x} ({len(found[x])} and {second.get(x)})" for x in sorted(found) if second.get(x) != len(found[x])]:
         raise SystemExit(f"strokes: the two sources do not have the same number of strokes: {', '.join(other)}")
-    return {x: outlines(found[x]) for x in sorted(found)}
+    out = {x: outlines(found[x]) for x in sorted(found)}
+    ours = {x: [s["line"] for s in v] for x, v in out.items()}
+    if target == "zh":
+        known = order.conway(fetch("kinds", cache).decode())
+        other = [x for x in ours if x not in AGREED and not order.same(ours[x], known.get(x, []))]
+    else:
+        found = {x: order.differences(ours[x], lines[x]) for x in ours}
+        other = [f"{x} ({', '.join(d)})" for x, d in found.items() if d != STYLE.get(x, [])]
+    if other:
+        raise SystemExit(f"strokes: the second source has another order of the strokes: {', '.join(other)}")
+    return out
+
+
+def jamo():
+    """The letters of Hangul."""
+    out = {}
+    for name, lines in sorted(hangul.LETTERS.items()):
+        lines = [(points(d.rstrip(">")), d.endswith(">")) for d in lines]
+        areas = [brush(p, thin, 76 if name in "ㄲㄸㅃㅆㅉ" else 84) for p, thin in lines]
+        out[name] = finish([(p, a, path(a)) for (p, _), a in zip(lines, areas, strict=True)])
+    return out
 
 
 def letters():
@@ -286,10 +346,13 @@ def main(argv=None):
     for folder in a.lessons:
         for target, found in wanted(folder).items():
             signs[target] |= found
+    if signs["ja"]:     # a learner needs all kana, also when no lesson shows one of them
+        signs["ja"] |= {chr(c) for c in range(0x3041, 0x30FF) if re.match(f"[{KANA}]", chr(c))}
     for target, found in signs.items():
         if found:
             save(a.out / f"{target}.json", signs_of(target, found, a.cache))
             print(f"{target}: {len(found)} signs")
+    save(a.out / "ko.json", jamo())
     save(a.out / "tengwar.json", letters())
 
 
