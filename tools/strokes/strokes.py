@@ -58,8 +58,9 @@ MIDDLE_FIRST = "約絵緒紙紅純級細紹終組経結絡給統絶続綿緑線�
 AGREED = {"再", "赢"}
 # Chinese signs where Make Me a Hanzi has another order. AnimCJK and Conway Stroke Data agree: 盖 starts as 美.
 EXCHANGE = {"盖": (4, 5)}
-# The same stroke is a dot in one source and a short line in the other. 筆 and 笑 have the last one of the bamboo.
-STYLE = {"曜": ["direction of 13"], **{x: ["direction of 6"] for x in "笑筆等筋答算"}}
+# The same stroke is a dot in one source and a short line in the other. For 筆 and 笑 it is the last one of the bamboo,
+# and for 線 the last one of the thread.
+STYLE = {"曜": ["direction of 13"], **{x: ["direction of 6"] for x in "笑筆等筋答算符筒箸範築簿籍籠線"}}
 BOX = 1000      # each sign stands in a square of 1000 units, and y goes down
 FRAME = Polygon([(28, 28), (972, 28), (972, 972), (28, 972)])
 
