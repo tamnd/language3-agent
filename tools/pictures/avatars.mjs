@@ -68,7 +68,7 @@ const LAYER = {
   register: 'clothes', bucket: 'clothes',
   'watering-can': 'clothes', 'linen-cap': 'top', 'paper-pile': 'clothes',
   seaweed: 'clothes', 'file-piles': 'clothes', 'folding-ruler': 'clothes', 'flower-bunch': 'clothes',
-  'bowl-spoon': 'clothes',
+  'bowl-spoon': 'clothes', hammer: 'clothes',
   beret: 'top', crown: 'top', stick: 'clothes', letter: 'clothes', cabbage: 'clothes',
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',

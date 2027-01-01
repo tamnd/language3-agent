@@ -16,7 +16,9 @@ $U venv/main/bin/python vieneu==3.9.2 faster-whisper==1.2.1 ctranslate2==4.9.5 o
 
 [ -d src/irodori ] || git clone -q --depth 1 https://github.com/Aratako/Irodori-TTS src/irodori
 [ -d venv/speech ] || python3 -m venv venv/speech
-$U venv/speech/bin/python $CPU torch==2.10.0+cpu torchaudio==2.10.0+cpu torchao==0.16.0 transformers==5.27.1 soxr==1.2.0 scipy==1.18.1 soundfile==0.14.0 onnxruntime==1.32.0 \
+# A tool of the Japanese engine asks for protobuf below 3.20. onnxruntime needs a newer one, and both work with it.
+echo "protobuf>=4.25.8" > venv/overrides.txt
+$U venv/speech/bin/python --overrides venv/overrides.txt $CPU torch==2.10.0+cpu torchaudio==2.10.0+cpu torchao==0.16.0 transformers==5.27.1 soxr==1.2.0 scipy==1.18.1 soundfile==0.14.0 onnxruntime==1.32.0 \
   kokoro==0.9.4 misaki==0.9.4 pypinyin==0.56.0 pypinyin-dict==0.9.0 jieba==0.42.1 cn2an==0.5.24 ordered-set==4.1.0 jaconv mojimoji fugashi==1.5.2 pyopenjtalk-plus==0.4.1.post11 \
   "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" \
   "safetensors>=0.7" sentencepiece llvmlite numba pyyaml tqdm peft unidic-lite==1.0.8 "dacvae @ git+https://github.com/facebookresearch/dacvae" \
