@@ -1,13 +1,15 @@
 {
   "asked": {
+    "hi": {"word-aam": "own/mango", "word-aankh": "eye", "word-aspataal": "hospital", "word-baarish": "cloud-rain", "word-barf": "snowflake", "word-bijlii": "lightning", "word-brash": "paint-brush", "word-chhaataa": "umbrella", "word-davaa": "pill", "word-dil": "heart", "word-fon": "phone", "word-haath": "hand", "word-havaa": "wind", "word-kurtaa": "own/kurta", "word-machhlii": "fish-simple", "word-mez": "own/table", "word-photo": "image", "word-phuul": "flower", "word-suii": "own/needle", "word-tikat": "ticket"},
     "vi": {"ca-phe": "coffee", "tra": "tea-bag", "ly": "pint-glass", "giao-vien": "chalkboard-teacher", "ky-su": "hard-hat", "sua-dac": "own/condensed-milk", "da": "own/ice-glass", "duong": "own/sugar-bowl", "banh-mi": "own/banh-mi", "ao-dai": "own/ao-dai", "banh-tet": "own/banh-tet", "li-xi": "own/li-xi"},
-    "zh": {"noodle-bowl": "bowl-food", "ten-yuan": "currency-cny", "chili": "pepper", "water": "pint-glass", "teacher": "chalkboard-teacher", "friends": "users", "tea": "tea-bag", "bowl": "bowl-steam", "soy-milk": "own/soy-milk", "lift": "elevator", "traffic-light": "tabler/traffic-lights", "fridge": "tabler/fridge"},
+    "zh": {"noodle-bowl": "bowl-food", "ten-yuan": "currency-cny", "chili": "pepper", "water": "pint-glass", "teacher": "chalkboard-teacher", "friends": "users", "tea": "tea-bag", "bowl": "bowl-steam", "soy-milk": "own/soy-milk", "lift": "elevator", "traffic-light": "tabler/traffic-lights", "fridge": "tabler/fridge",
+      "chopsticks": "own/chopsticks", "garlic": "own/garlic", "passport": "own/passport"},
     "en": {"cook": "chef-hat", "bus-driver": "steering-wheel", "teacher": "chalkboard-teacher", "student": "student", "office": "building-office", "coffee": "coffee", "tea": "tea-bag", "soup": "bowl-steam", "egg": "egg", "sandwich": "lucide/sandwich"},
-    "ja": {"word-e": "image", "word-mizu": "pint-glass", "word-ocha": "tea-bag", "word-koohii": "coffee", "word-biiru": "beer-stein", "word-onna": "gender-female", "word-otoko": "gender-male", "word-gyuunyuu": "lucide/milk", "word-yu": "own/hot-water"},
+    "ja": {"word-ame": "cloud-rain", "word-byouin": "hospital", "word-denwa": "phone", "word-hikouki": "airplane", "word-kazoku": "users-three", "word-me": "eye", "word-shashin": "image", "word-te": "hand", "word-uma": "horse", "word-e": "image", "word-mizu": "pint-glass", "word-ocha": "tea-bag", "word-koohii": "coffee", "word-biiru": "beer-stein", "word-onna": "gender-female", "word-otoko": "gender-male", "word-gyuunyuu": "lucide/milk", "word-yu": "own/hot-water", "word-shima": "island", "word-tori": "bird", "word-umi": "waves", "word-isu": "chair", "word-tegami": "envelope-simple", "word-kippu": "ticket", "word-nimotsu": "suitcase-rolling", "word-yuki": "snowflake", "word-keshiki": "mountains", "word-misoshiru": "bowl-steam", "word-omiyage": "gift", "word-hareru": "sun", "word-kaze": "wind"},
     "eo": {"word-kato": "cat", "word-urbo": "city", "word-dentisto": "tooth", "word-postisto": "mailbox", "word-muzikisto": "music-notes", "word-kafo": "coffee", "word-teo": "tea-bag", "word-kuko": "cake", "word-supo": "bowl-steam"},
     "la": {"word-aqua": "drop", "word-vir": "gender-male", "word-femina": "gender-female", "word-nauta": "anchor", "word-panis": "bread", "word-caseus": "cheese", "word-vinum": "wine", "word-as": "coin", "word-corvus": "la/body-albus", "word-malum": "lucide/apple", "word-gallus": "own/cock", "word-oliva": "own/olive", "word-mel": "own/honey-jar"},
     "sjn": {"word-suithlas": "tea-bag", "word-bast": "bread", "word-nen": "pint-glass", "word-cur": "cheese", "word-gli": "own/honey-spoon"},
-    "ko": {"word-uyu": "lucide/milk", "word-banana": "tabler/banana", "word-oi": "own/cucumber", "word-sagwa": "lucide/apple"}
+    "ko": {"word-baeship": "sailboat", "word-daribridge": "bridge", "word-deullyeoyo": "ear", "word-gagyeok": "coins", "word-hanggu": "anchor", "word-hwasalpyo": "arrow-right", "word-jeogeoyo": "pencil-simple", "word-sinmun": "newspaper", "word-uyu": "lucide/milk", "word-banana": "tabler/banana", "word-oi": "own/cucumber", "word-sagwa": "lucide/apple"}
   },
   "icons": {
     "elevator": {"en": "the doors of a lift", "vi": "cửa thang máy", "zh": "电梯门"},
@@ -170,6 +172,17 @@
     "lucide/sandwich": {"en": "a sandwich", "vi": "một cái bánh sandwich", "zh": "一个三明治"},
     "tabler/banana": {"en": "a banana", "vi": "một quả chuối", "zh": "一根香蕉"},
     "own/cucumber": {"en": "a cucumber and a slice of it", "vi": "một quả dưa chuột và một lát dưa", "zh": "一根黄瓜和一片黄瓜"},
+    "own/mango": {"en": "a mango with a leaf", "vi": "một quả xoài có lá", "zh": "一个带叶子的芒果"},
+    "own/kurta": {"en": "a long shirt without a collar", "vi": "một chiếc áo dài tay không cổ, thân dài", "zh": "一件没有领子的长衬衫"},
+    "own/table": {"en": "a table", "vi": "một cái bàn", "zh": "一张桌子"},
+    "lightning": {"en": "a flash of lightning", "vi": "một tia chớp", "zh": "一道闪电"},
+    "paint-brush": {"en": "a paintbrush", "vi": "một cây cọ vẽ", "zh": "一支画笔"},
+    "pill": {"en": "a pill", "vi": "một viên thuốc", "zh": "一粒药"},
+    "arrow-right": {"en": "an arrow that points to the right", "vi": "mũi tên chỉ sang phải", "zh": "指向右边的箭头"},
+    "own/needle": {"en": "a needle with thread", "vi": "cây kim xỏ chỉ", "zh": "穿着线的针"},
+    "own/chopsticks": {"en": "a pair of chopsticks", "vi": "một đôi đũa", "zh": "一双筷子"},
+    "own/garlic": {"en": "a head of garlic", "vi": "một củ tỏi", "zh": "一头大蒜"},
+    "own/passport": {"en": "a passport with a globe on it", "vi": "quyển hộ chiếu có hình quả địa cầu", "zh": "封面上有地球的护照"},
     "own/condensed-milk": {"en": "a can of thick sweet milk that runs over the edge", "vi": "một lon sữa đặc, sữa chảy qua miệng lon", "zh": "一罐炼乳，炼乳从罐口流下来"},
     "own/ice-glass": {"en": "a glass with ice cubes", "vi": "một ly nước có đá viên", "zh": "一杯加冰块的水"},
     "own/sugar-bowl": {"en": "a bowl with cubes of sugar", "vi": "một hũ đường viên", "zh": "一碗方糖"},

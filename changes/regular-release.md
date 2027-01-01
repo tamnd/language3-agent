@@ -1,0 +1,1 @@
+- Added: `tools/project/regular.py` makes a patch release of the handbook every few hours when main has something new. It also brings the new books to a folder and refreshes the site.

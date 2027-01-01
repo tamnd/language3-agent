@@ -11,6 +11,7 @@ You need Python 3.12 or later, `git`, and the program [gh](https://cli.github.co
 | `update_branch.py` | Merges the newest main into a branch and solves the conflicts that have a clear answer |
 | `wave_issues.py` | Writes the issues of new languages for `plan.toml` from their language plans |
 | `release.py` | Makes a release: the change notes, the pull request, the tag and the files |
+| `regular.py` | Makes a patch release of the handbook at a fixed time, when main has something new |
 | `unit_text.py` | Writes the text of the pull request for one unit of a course |
 
 **Each command that changes GitHub is a dry run first.** It shows the requests with all their texts. Read them, and then run the same command with `--go`.
@@ -81,6 +82,14 @@ python3 tools/project/release.py v0.1.4 --milestone v0.2.0 --dir ../language3-ap
 ```
 
 The new version must be the next patch, minor or major version after the last tag. With `--go`, the script joins the change notes, writes the version into the files, opens the pull request, waits for the merge, sets a signed tag and waits for the workflow `release.yml`. You need a key for signed tags in Git. When a run stops after the merge, the same command goes on with the tag.
+
+### Releases at a fixed time
+
+```sh
+python3 tools/project/regular.py --milestone v0.2.0 --dir ../language3-handbook-release --books ~/books --hours 3
+```
+
+With `--go`, the script looks at main of the handbook every three hours. When there is a new change note, it makes the next patch release, brings the new books to the folder `~/books`, and starts the refresh of the site. It removes no file from the folder, and it names the files that are not in the release. `--dir` must be a clean worktree that no person uses. After a fault the script stops, because a person must look. Without `--hours` it does one round.
 
 ## The text for a unit
 

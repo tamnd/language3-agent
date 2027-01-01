@@ -38,6 +38,18 @@ const LAYER = {
   pencil: 'behind', 'pencil-ear': 'top', earrings: 'top', headband: 'top', strand: 'top', cord: 'top', 'sunglasses-up': 'top',
   'hat-brim': 'top', 'paper-cap': 'top', stubble: 'face', freckles: 'face',
   'glasses-up': 'top', helmet: 'top', 'motor-helmet': 'top', towel: 'top', 'station-cap': 'top', 'sun-hat': 'top',
+  drum: 'clothes', 'name-tag': 'clothes', tablet: 'clothes', wrench: 'clothes', 'coffee-cake': 'clothes',
+  buttons: 'clothes', rolls: 'clothes', 'book-box': 'clothes', lantern: 'clothes',
+  'oil-lamp': 'clothes', 'neck-pillow': 'clothes', rope: 'clothes', 'fruit-basket': 'clothes',
+  whistle: 'clothes', sheet: 'clothes', fan: 'clothes', 'neck-scarf': 'clothes', sari: 'clothes',
+  umbrella: 'clothes', bag: 'clothes',
+  dust: 'clothes', mango: 'clothes', clock: 'clothes', plaits: 'clothes', stripes: 'clothes', camera: 'clothes',
+  waistcoat: 'clothes', 'big-key': 'clothes', mane: 'clothes', knit: 'clothes', cape: 'clothes', 'hand-heart': 'clothes',
+  plan: 'clothes', keys: 'clothes', 'open-book': 'clothes', 'life-jacket': 'clothes', notebooks: 'clothes',
+  'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
+  veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
+  loupe: 'top',
+  scar: 'face',
   lines: 'face', 'eye-lines': 'face', cheeks: 'face', mask: 'face',
 }
 
