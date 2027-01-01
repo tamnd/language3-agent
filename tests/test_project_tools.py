@@ -16,6 +16,7 @@ import github  # noqa: E402
 import issues  # noqa: E402
 import plan as p  # noqa: E402
 import pr  # noqa: E402
+import progress  # noqa: E402
 import regular  # noqa: E402
 import release  # noqa: E402
 import unit_text  # noqa: E402
@@ -323,6 +324,50 @@ def test_a_regular_release_needs_a_note(clone, hub, capsys, tmp_path):
     assert capsys.readouterr().out == "v0.1.9: 1 new notes, so no release\n"
 
 
+def test_the_units_of_a_release_tick_the_boxes():
+    def release(*parts):
+        return progress.Books(f"books/la/{part}/{n:02}.{kind}"
+                              for part, last, kind in parts for n in range(1, last + 1))
+
+    old = release(("en/a1", 20, "md"), ("en/b1-1", 18, "md"), ("vi/a1", 10, "md"))
+    new = release(("en/a1", 20, "md"), ("en/b1-1", 18, "md"), ("en/b1-2", 18, "md"), ("vi/a1", 20, "txt"),
+                  ("en/f2", 20, "md"), ("vi/f2", 19, "md"))
+    new.plans = progress.Books(["books/la/story-b2.md"]).plans
+    assert list(progress.news("la", old, new)) == [
+        "A1 for Vietnamese speakers: units 11 to 20", "B1 for English speakers, book 2: units 1 to 18",
+        "F2 for English speakers: units 1 to 20", "F2 for Vietnamese speakers: units 1 to 19"]
+    assert list(progress.news("eo", old, new)) == []
+    for line, before, after in (("A1 for Vietnamese speakers, units 11 to 20", False, True),
+                                ("B1 for English speakers, 36 units in 2 books", False, True),
+                                ("F2 for English speakers", False, True), ("F2 for Vietnamese speakers", False, False),
+                                ("The plan of the story and the words of B2", False, True),
+                                ("Each book has sound for its dialogues and its stories", False, False)):
+        assert (old.true("la", line), new.true("la", line)) == (before, after), line
+
+
+def test_the_issue_gets_ticks_and_one_comment():
+    class Hub:
+        sent = []
+
+        def get(self, path):
+            row = {"title": "Latin, all levels", "number": 7, "milestone": {"title": "v0.9.0 First"},
+                   "body": "- [x] A1 for English speakers, units 1 to 3\n- [ ] A1 for English speakers, units 4 to 5"}
+            return row if path.endswith("/7") else [row]
+
+        def send(self, method, path, **data):
+            self.sent.append((method, path, data["body"]))
+
+    text = PLAN.replace('"Show a page"', '"Latin, all levels"').replace('["kind/app"]\n', '["kind/app", "lang/la"]\n')
+    plan = p.parse(text.replace("[[milestones]]", '"lang/la" = ["006b75", "Latin"]\n\n[[milestones]]', 1))
+    old, new = (progress.Books(f"books/la/en/a1/{n:02}.md" for n in range(1, last)) for last in (5, 6))
+    assert progress.progress(plan, Hub(), old, new, "v0.1.2") == 1
+    (_, path, body), (_, comments, comment) = Hub.sent
+    assert body.count("[x]") == 2 and comments == path + "/comments"
+    assert comment == ("Handbook v0.1.2 has new units:\n\n- A1 for English speakers: unit 5\n\n"
+                       "Now complete in the checklist:\n\n- A1 for English speakers, units 4 to 5")
+    assert progress.progress(plan, Hub(), new, new, "v0.1.3") == 1 and len(Hub.sent) == 4
+
+
 def test_only_new_books_come_into_the_folder(tmp_path):
     files = {"ko-a1.pdf": b"new", "ko-a1.epub": b"book", "la-a1.pdf": b"same", "books.json": b"{}"}
     assets = [{"name": n, "digest": "sha256:" + hashlib.sha256(b).hexdigest()} for n, b in files.items()]
@@ -340,6 +385,26 @@ def test_only_new_books_come_into_the_folder(tmp_path):
     assert (changed, old) == (["ko-a1.epub", "ko-a1.pdf"], ["my.pdf"])
     assert (tmp_path / "ko-a1.pdf").read_bytes() == b"new" and (tmp_path / "epub/ko-a1.epub").read_bytes() == b"book"
     assert sorted(x.name for x in tmp_path.iterdir()) == ["epub", "ko-a1.pdf", "la-a1.pdf", "my.pdf"]
+
+
+def test_a_full_disk_does_not_stop_the_site_and_the_issues(clone, hub, capsys, tmp_path, monkeypatch):
+    class Live(Local):
+        def do(self, *args):
+            print("run:", *args)
+
+    def full(*args):
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(regular, "release", lambda *args: None)
+    monkeypatch.setattr(regular, "books", lambda *args: None)
+    monkeypatch.setattr(regular, "progress", lambda *args: 2)
+    monkeypatch.setattr(regular, "bring", full)
+    shell = Live(clone)
+    shell.go = True
+    assert regular.one_round(shell, hub, p.parse(PLAN), "v0.9.0", tmp_path, 1, 1)
+    out, err = capsys.readouterr()
+    assert "run: gh workflow run refresh.yml" in out and "2 issues of languages changed" in out
+    assert "are not all in" in err and "No space left" in err
 
 
 def test_the_version_goes_into_the_files(tmp_path):

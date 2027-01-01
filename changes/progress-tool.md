@@ -1,0 +1,1 @@
+- Added: `tools/project/progress.py` compares two releases of the handbook, ticks the boxes of the language issues and lists the new units there. `regular.py` runs it after each release.

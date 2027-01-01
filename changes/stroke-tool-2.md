@@ -1,0 +1,1 @@
+- Changed: `tools/strokes` also makes the letters of Hangul and all kana. It compares the order of the strokes with a second source, and not only their number.

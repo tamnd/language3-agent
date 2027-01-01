@@ -29,6 +29,9 @@ const HEAD = '365 185 990 990' // the part of the drawing that goes into a circl
 const ALL = '0 0 1744 1744'
 const WIDE = '-200 -200 2144 1944' // for a person with a size of their own
 
+// Things that stand beside the head, or that a raised hand holds. A face in a circle would show only a piece of them, so it has none.
+const BESIDE = ['cupboard', 'big-key', 'motorbike', 'chalk', 'hand-ear']
+
 // Where our own parts lie: on the clothes, behind the hair, on the hair, or on the face.
 const LAYER = {
   apron: 'clothes', headphones: 'top', stethoscope: 'clothes', 'bow-tie': 'clothes',
@@ -48,6 +51,17 @@ const LAYER = {
   plan: 'clothes', keys: 'clothes', 'open-book': 'clothes', 'life-jacket': 'clothes', notebooks: 'clothes',
   wheel: 'clothes', stamp: 'clothes', loaf: 'clothes', punch: 'clothes', lens: 'clothes',
   mug: 'clothes', cards: 'clothes', clapper: 'clothes', reel: 'clothes', parcel: 'clothes', buns: 'clothes', overalls: 'clothes', goat: 'clothes', rose: 'top',
+  banana: 'clothes', newspaper: 'clothes', tray: 'clothes', 'rice-ball': 'clothes', eggs: 'clothes',
+  krama: 'clothes', cowl: 'clothes', cross: 'clothes', camel: 'clothes', dog: 'clothes', hen: 'clothes',
+  bowl: 'clothes', fish: 'clothes', screwdriver: 'clothes', soap: 'clothes', photo: 'clothes', brush: 'clothes',
+  'brush-ear': 'top', paint: 'clothes', plant: 'clothes', phone: 'clothes', card: 'clothes', drawing: 'clothes',
+  'shirt-quiet': 'clothes', handbag: 'clothes', mirror: 'clothes', pot: 'clothes', corsage: 'clothes',
+  stylus: 'clothes', laptop: 'clothes', folder: 'clothes', cupboard: 'clothes', headdress: 'top',
+  'long-beard': 'face',
+  motorbike: 'clothes', 'house-model': 'clothes', notebook: 'clothes', chalk: 'clothes',
+  'paper-bag': 'clothes', 'paper-cone': 'clothes', curve: 'clothes', 'note-cards': 'clothes',
+  tickets: 'clothes', memoir: 'clothes', quill: 'clothes', 'bridal-ring': 'behind', torch: 'clothes', beads: 'clothes', 'hand-ear': 'top',
+  beret: 'top', crown: 'top', stick: 'clothes', letter: 'clothes', cabbage: 'clothes',
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
   loupe: 'top',
@@ -121,7 +135,8 @@ function picture(id, person, kind, mood) {
   const parts = { ...rest, ...moods[mood], ...person.moods?.[mood] }
   if (kind === 'body') parts.gesture = gesture
   const d = draw(person, parts)
-  const mine = layer => (person.own ?? []).filter(name => LAYER[name] === layer).map(name => pen(own[name])).join('')
+  const shown = (person.own ?? []).filter(name => kind === 'body' || !BESIDE.includes(name))
+  const mine = layer => shown.filter(name => LAYER[name] === layer).map(name => pen(own[name])).join('')
   const [language, name] = id.split('/')
   const key = `${language}-${name}-${kind}${mood === 'normal' ? '' : mood}-` // two pictures on one page share no id
   let drawing = [d.base, d.body, mine('clothes'), mine('behind'), d.hair, mine('top'), d.lips, d.beard, d.nose, d.eyes,

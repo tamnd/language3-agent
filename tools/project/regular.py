@@ -2,7 +2,8 @@
 """Make a patch release of the handbook at a fixed time, when main has something new.
 
 Each round looks at `changes/` on main. With a note it makes the next patch release, brings the new books to a folder
-on this computer, and starts the refresh of the site. Without a note it does nothing. Without --go it shows the steps.
+on this computer, starts the refresh of the site, and reports the new units in the issues of the languages. Without a
+note it does nothing. Without --go it shows the steps.
 """
 
 import argparse
@@ -15,6 +16,8 @@ import time
 
 import plan as p
 from github import CommandError, GitHub, Shell, repository
+from issues import alone
+from progress import books, progress
 from release import latest, release
 
 SITE = "tamnd/language3"
@@ -76,14 +79,23 @@ def one_round(shell, gh, plan, milestone, folder, minutes, least):
     version = next_patch(last)
     release(shell, gh, plan, version, milestone, minutes)
     name = repository(shell.read("git", "remote", "get-url", "origin"))
+    # The copy comes last, because a full disk must stop neither the site nor the issues.
+    shell.do("gh", "workflow", "run", "refresh.yml", "-R", SITE)
     if not shell.go:
         print(f"would bring the books of {version} to {folder}")
-    else:
+        return True
+    shell.read("git", "fetch", "-q", "--tags", "origin")
+    with alone():
+        count = progress(plan, gh, books(shell, last), books(shell, version), version)
+    print(f"{count} issues of languages changed")
+    try:
         changed, old = bring(shell, name, version, folder)
-        print(f"{len(changed)} new files in {folder}")
-        if old:
-            print(f"not in {version}: {', '.join(old)}")
-    shell.do("gh", "workflow", "run", "refresh.yml", "-R", SITE)
+    except (CommandError, OSError) as e:
+        print(f"regular: the books of {version} are not all in {folder}: {e}", file=sys.stderr)
+        return True
+    print(f"{len(changed)} new files in {folder}")
+    if old:
+        print(f"not in {version}: {', '.join(old)}")
     return True
 
 
