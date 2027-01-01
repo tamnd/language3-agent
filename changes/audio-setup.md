@@ -1,0 +1,1 @@
+- Fixed: `tools/audio/setup.sh` can make the environment of the speech engines again. Two packages asked for different versions of protobuf, and the script now names the version that works.
