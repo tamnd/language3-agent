@@ -1,0 +1,1 @@
+- Added: Drawings of the eight people of Latin C1, book 1, units 1 to 4: Tiro, Memoria, Fama, Hortensia, Virgil, Livy, Tacitus and Horace.

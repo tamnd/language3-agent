@@ -210,6 +210,7 @@ OWN_PARTS = {
     "hand-cheek": "own drawing of a hand on the cheek", "hand-spoon": "own drawing of a hand with a spoon",
     "chalk-sleeve": "own drawing of chalk on a sleeve", "tear": "own drawing of a tear",
     "beads": "own drawing of a string of beads", "hand-ear": "own drawing of a hand behind the ear",
+    "folding-ruler": "own drawing of a folding ruler", "flower-bunch": "own drawing of a bunch of flowers",
 }
 
 

@@ -1,0 +1,2 @@
+- Added: Drawings of ten people of Latin C1, book 1: Certus, Certior, Certissima, Augustine, Dido, Lucretius, Ulpian, Oblivio, Parsimonius and Lien. Two new parts: a folding ruler and a bunch of flowers.
+- Fixed: The drawings of Hortensia and Virgil no longer look like three other people of the Latin books.
