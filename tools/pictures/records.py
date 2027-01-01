@@ -159,6 +159,10 @@ OWN_PARTS = {
     "notebook": "own drawing of a notebook", "chalk": "own drawing of a piece of chalk",
     "paper-bag": "own drawing of a paper bag", "paper-cone": "own drawing of a paper cone",
     "curve": "own drawing of a sheet with a curve", "note-cards": "own drawing of a few cards",
+    "memoir": "own drawing of a book with a boat", "tickets": "own drawing of lottery tickets",
+    "torch": "own drawing of a torch", "quill": "own drawing of a quill",
+    "bridal-ring": "own drawing of the round head dress of a bride",
+    "beads": "own drawing of a string of beads", "hand-ear": "own drawing of a hand behind the ear",
 }
 
 

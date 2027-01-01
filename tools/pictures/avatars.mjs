@@ -30,7 +30,7 @@ const ALL = '0 0 1744 1744'
 const WIDE = '-200 -200 2144 1944' // for a person with a size of their own
 
 // Things that stand beside the head, or that a raised hand holds. A face in a circle would show only a piece of them, so it has none.
-const BESIDE = ['cupboard', 'big-key', 'motorbike', 'chalk']
+const BESIDE = ['cupboard', 'big-key', 'motorbike', 'chalk', 'hand-ear']
 
 // Where our own parts lie: on the clothes, behind the hair, on the hair, or on the face.
 const LAYER = {
@@ -60,6 +60,7 @@ const LAYER = {
   'long-beard': 'face',
   motorbike: 'clothes', 'house-model': 'clothes', notebook: 'clothes', chalk: 'clothes',
   'paper-bag': 'clothes', 'paper-cone': 'clothes', curve: 'clothes', 'note-cards': 'clothes',
+  tickets: 'clothes', memoir: 'clothes', quill: 'clothes', 'bridal-ring': 'behind', torch: 'clothes', beads: 'clothes', 'hand-ear': 'top',
   beret: 'top', crown: 'top', stick: 'clothes', letter: 'clothes', cabbage: 'clothes',
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
