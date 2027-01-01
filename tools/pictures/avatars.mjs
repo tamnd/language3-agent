@@ -29,8 +29,8 @@ const HEAD = '365 185 990 990' // the part of the drawing that goes into a circl
 const ALL = '0 0 1744 1744'
 const WIDE = '-200 -200 2144 1944' // for a person with a size of their own
 
-// Tall things that stand beside the head. A face in a circle would show only a piece of them, so it has none.
-const BESIDE = ['cupboard', 'big-key', 'motorbike']
+// Things that stand beside the head, or that a raised hand holds. A face in a circle would show only a piece of them, so it has none.
+const BESIDE = ['cupboard', 'big-key', 'motorbike', 'chalk']
 
 // Where our own parts lie: on the clothes, behind the hair, on the hair, or on the face.
 const LAYER = {
