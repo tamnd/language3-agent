@@ -3988,5 +3988,60 @@
     "look": {"en": "a man of 45 with black hair combed back, round glasses, a white coat, a stethoscope and a notebook, calm and tired", "vi": "người đàn ông 45 tuổi, tóc đen chải ngược, đeo kính tròn, áo blouse trắng, ống nghe, cầm cuốn sổ nhỏ, điềm tĩnh và mệt mỏi", "zh": "四十五岁的男人，黑发向后梳，戴圆眼镜，穿白大褂，挂着听诊器，拿着小本子，平静而疲倦"},
     "parts": {"hair": "18", "body": "16", "nose": "12", "brows": "12", "eyes": "04", "lips": "21", "glasses": "11"},
     "own": ["stethoscope", "notebook", "eye-lines"]
+  },
+  "la/tiroscriba": {
+    "name": {"en": "Tīrō", "vi": "Tīrō", "zh": "Tīrō"},
+    "look": {"en": "a young clerk of today with thick dark hair, a pencil behind his ear and a pile of paper in his arms", "vi": "chàng thư ký trẻ thời nay, tóc đen dày, cài bút chì sau tai, ôm một chồng giấy", "zh": "当代的年轻文员，黑发浓密，耳后夹着铅笔，抱着一叠纸"},
+    "parts": {"hair": "05", "body": "14", "nose": "13", "brows": "07", "eyes": "05", "lips": "25"},
+    "own": ["pencil-ear", "paper-pile"]
+  },
+  "la/memoria": {
+    "name": {"en": "Memoria", "vi": "Memoria", "zh": "Memoria"},
+    "look": {"en": "a woman of 70 with white hair, lines in her face, glasses pushed up into her hair and a bunch of keys", "vi": "người phụ nữ 70 tuổi tóc bạc, mặt có nếp nhăn, kính đẩy lên tóc, mang một chùm chìa khóa", "zh": "七十岁的白发女人，脸上有皱纹，眼镜推在头发上，带着一串钥匙"},
+    "parts": {"hair": "30", "body": "13", "nose": "17", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["glasses-up", "keys", "lines"]
+  },
+  "la/fama": {
+    "name": {"en": "Fāma", "vi": "Fāma", "zh": "Fāma"},
+    "look": {"en": "a messenger of 19 with a black ponytail, a fringe, an open mouth, a bag over her shoulder and one arm in the air", "vi": "cô đưa tin 19 tuổi tóc đen buộc cao, có tóc mái, miệng há, đeo túi qua vai, một tay giơ cao", "zh": "十九岁的女信使，黑色马尾，有刘海，张着嘴，肩上挎包，一只手高举"},
+    "parts": {"hair": "47", "body": "11", "nose": "05", "brows": "07", "eyes": "05", "lips": "25", "gesture": "waveLongArm"},
+    "own": ["strap", "freckles"]
+  },
+  "la/hortensia": {
+    "name": {"en": "Hortēnsia", "vi": "Hortēnsia", "zh": "Hortēnsia"},
+    "look": {"en": "an old Roman lady with white hair under a light cloth, a plain cloak, a few lines and a quiet, direct look", "vi": "bà cụ La Mã tóc bạc dưới khăn sáng màu, áo choàng giản dị, vài nếp nhăn, ánh mắt điềm tĩnh và thẳng thắn", "zh": "古罗马老夫人，浅色头巾下是白发，披朴素斗篷，有几道皱纹，目光平静而直接"},
+    "parts": {"hair": "13", "body": "tunic-mantle", "nose": "06", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["veil", "lines"]
+  },
+  "la/vergilius": {
+    "name": {"en": "Vergilius", "vi": "Vergilius", "zh": "Vergilius"},
+    "look": {"en": "a tall Roman poet of about 50 with short dark hair, a worried brow, a cloak over his tunic and book rolls in his arm", "vi": "nhà thơ La Mã cao, khoảng 50 tuổi, tóc đen ngắn, nét mày lo lắng, khoác áo choàng ngoài áo dài, tay ôm các cuộn sách", "zh": "约五十岁的高个子古罗马诗人，黑色短发，眉头忧虑，长衣外披斗篷，臂中抱着书卷"},
+    "parts": {"hair": "27", "body": "tunic-mantle", "nose": "18", "brows": "06", "eyes": "05", "lips": "23"},
+    "size": 1.06,
+    "own": ["rolls", "eye-lines"]
+  },
+  "la/livius": {
+    "name": {"en": "Līvius", "vi": "Līvius", "zh": "Līvius"},
+    "look": {"en": "a broad Roman writer of history with grey curls, a short grey beard and a round box full of book rolls", "vi": "nhà viết sử La Mã to ngang, tóc xoăn bạc, râu ngắn bạc, mang hộp tròn đầy cuộn sách", "zh": "身材宽大的古罗马史家，灰白卷发，灰白短胡子，带着装满书卷的圆盒"},
+    "parts": {"hair": "22", "body": "tunic-clavi", "nose": "19", "brows": "07", "eyes": "05", "lips": "25", "beard": "02"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["book-box", "cheeks"]
+  },
+  "la/tacitus": {
+    "name": {"en": "Tacitus", "vi": "Tacitus", "zh": "Tacitus"},
+    "look": {"en": "a Roman writer of history with short grey hair, tired eyes, a small mouth and a dark cloak", "vi": "nhà viết sử La Mã tóc bạc ngắn, mắt mệt mỏi, miệng nhỏ, khoác áo choàng sẫm màu", "zh": "古罗马史家，灰白短发，眼神疲倦，嘴小，披深色斗篷"},
+    "parts": {"hair": "54", "body": "cloak", "nose": "20", "brows": "12", "eyes": "04", "lips": "13"},
+    "light": true,
+    "own": ["eye-lines"]
+  },
+  "la/horatius": {
+    "name": {"en": "Horātius", "vi": "Horātius", "zh": "Horātius"},
+    "look": {"en": "a short, round Roman poet with no hair on top, full cheeks, a friendly smile and a cup in his hand", "vi": "nhà thơ La Mã thấp, tròn người, không có tóc trên đỉnh đầu, má đầy, nụ cười thân thiện, tay cầm cốc", "zh": "矮胖的古罗马诗人，头顶无发，脸颊丰满，笑容和善，手里拿着杯子"},
+    "parts": {"hair": "bald", "body": "tunic-mantle", "nose": "02", "brows": "12", "eyes": "05", "lips": "25"},
+    "size": 0.85,
+    "own": ["mug", "cheeks"]
   }
 }
