@@ -180,6 +180,7 @@ OWN_PARTS = {
     "big-book": "own drawing of a large book",
     "bundle": "own drawing of a bundle of letters",
     "film-strip": "own drawing of a strip of film",
+    "fedora": "own drawing of a black hat",
     "glasses-chain": "own drawing of a chain for glasses",
     "straw-hat": "own drawing of a straw hat",
     "bands": "own drawing of the white bands of a lawyer",

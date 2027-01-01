@@ -72,7 +72,7 @@ const LAYER = {
   beret: 'top', crown: 'top', stick: 'clothes', letter: 'clothes', cabbage: 'clothes',
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
-  loupe: 'top',
+  loupe: 'top', fedora: 'top',
   scar: 'face',
   lines: 'face', 'eye-lines': 'face', cheeks: 'face', mask: 'face',
 }
