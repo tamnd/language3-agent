@@ -92,7 +92,8 @@
     "code": "Apache-2.0",
     "weights": "Apache-2.0"
    },
-   "own_pace": false
+   "own_pace": false,
+   "batch": 8
   }
  },
  "voices": {
@@ -351,6 +352,52 @@
    "sex": "m",
    "variety": "mainland",
    "credit": "Kokoro-82M-v1.1-zh by hexgrad, with voices from LongMaoData (Apache-2.0)"
+  },
+  "zh-q-f1": {
+   "engine": "qwen",
+   "voice": "vivian",
+   "language": "zh",
+   "sex": "f",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)",
+   "pitch": 231
+  },
+  "zh-q-f2": {
+   "engine": "qwen",
+   "voice": "serena",
+   "language": "zh",
+   "sex": "f",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)",
+   "pitch": 262
+  },
+  "zh-q-m1": {
+   "engine": "qwen",
+   "voice": "dylan",
+   "language": "zh",
+   "sex": "m",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)"
+  },
+  "zh-q-m2": {
+   "engine": "qwen",
+   "voice": "uncle_fu",
+   "language": "zh",
+   "sex": "m",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)",
+   "pitch": 112
+  },
+  "zh-q-m3": {
+   "engine": "qwen",
+   "voice": "eric",
+   "language": "zh",
+   "sex": "m",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)"
+  },
+  "zh-q-m4": {
+   "engine": "qwen",
+   "voice": "ryan",
+   "language": "zh",
+   "sex": "m",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)",
+   "pitch": 157
   },
   "ja-f1": {
    "engine": "kokoro",
@@ -1255,11 +1302,11 @@
    "m3": "en-m3"
   },
   "zh": {
-   "f1": "zh-f4",
-   "f2": "zh-f2",
+   "f1": "zh-q-f1",
+   "f2": "zh-q-f2",
    "f3": "zh-f1",
-   "m1": "zh-m1",
-   "m2": "zh-m2",
+   "m1": "zh-q-m4",
+   "m2": "zh-q-m2",
    "m3": "zh-m5"
   },
   "ja": {

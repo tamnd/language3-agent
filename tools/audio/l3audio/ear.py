@@ -137,6 +137,11 @@ def units(text, language):
     return words
 
 
+def without_tone(text):
+    """The syllables of a Chinese text without their tones."""
+    return [p[:-1] for p in units(text, "zh")]
+
+
 def error(want, heard, language):
     """The share of wrong units. For Vietnamese also the share after joining the sounds that are one in the south."""
     a, b = units(want, language), units(heard, language)

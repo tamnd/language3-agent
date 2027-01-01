@@ -1,0 +1,5 @@
+- Added: Qwen3-TTS speaks Chinese in the audio tool. Short lines are clearer than with Kokoro, which has only whole sentences right.
+- Added: The audio tool checks the tone of a single Chinese syllable from its pitch, because Whisper writes it with a sign of another tone.
+- Changed: The audio tool says many lines of Qwen3-TTS in one batch, and the environment for this engine is small now.
+- Added: Another computer can make the sounds of Qwen3-TTS before, and the tool takes them from a folder. The model needs about 1 GB of its own memory now and not 4 GB, because its weights stay in files on the disk.
+- Changed: Four of the six Chinese roles have a voice of Qwen3-TTS: f1, f2, m1 and m2.

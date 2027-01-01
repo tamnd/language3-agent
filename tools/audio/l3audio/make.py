@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 
 from . import ear as hearing
-from . import phones, pitch, sound, spelling
+from . import measure, phones, pitch, sound, spelling
 
 VERSION = "5"
 HOME = pathlib.Path(__file__).resolve().parents[1]
@@ -177,17 +177,26 @@ class Maker:
             sound.write_wav(clip, x)
             return self.engines.say("sounds", dict(clip=clip))["phones"]
 
+    def job(self, line):
+        """What an engine must know about a line."""
+        return {f: line[f] for f in ("language", "text", "reading", "ipa", "words", "say_reading") if line.get(f)}
+
     def raw(self, line, voice, k, speed, gap=0.0):
         """The sound of one take with clean ends, before anybody listens to it."""
         with tempfile.TemporaryDirectory() as d:
             raw = str(pathlib.Path(d) / "raw.wav")
-            job = {f: line[f] for f in ("language", "text", "reading", "ipa", "words", "say_reading") if line.get(f)}
             more = dict(voice=voice["voice"], take=k, speed=speed, gap=gap, out=raw)
-            answer = self.engines.say(voice["engine"], {**job, **more})
+            answer = self.engines.say(voice["engine"], {**self.job(line), **more})
+            if answer.get("end"):
+                return None  # the engine has no more takes of this line
             x = sound.read(raw)
         x, cut, ends = sound.frame(x)
         off = pitch.register(x, spoken(line), line["language"], voice.get("pitch"))
-        return dict(x=x, cut=cut, ends=ends, answer=answer, off=off, take=k)
+        tone = None
+        if line["language"] == "zh" and voice.get("pitch") and len(spelling.signs(line["text"])) == 1:
+            tone = measure.tone_alone(x, line, voice["pitch"])
+            off = 0.0 if tone else 4.0  # a high first tone is not a wrong voice, but a wrong tone is a wrong word
+        return dict(x=x, cut=cut, ends=ends, answer=answer, off=off, take=k, tone=tone)
 
     def take(self, line, raw, looked=None):
         """One take: the sound, the times, and what the engine and Whisper say about it."""
@@ -212,6 +221,10 @@ class Maker:
                 got["error"] = round(
                     min(got["error"], 1 - share if share < max(self.chosen.values()) else 0.1 * (1 - share)), 3
                 )
+            if raw.get("tone") is not None:
+                # Whisper writes a single syllable with any sign of this sound, so the pitch decides about the tone.
+                same = hearing.without_tone(text) == hearing.without_tone(heard)
+                got["error"] = (0.0 if same else 1.0) + (0.0 if raw["tone"] else 0.5)
             if answer.get("signs"):  # the engine knows the times of its syllables better than Whisper
                 pieces = [(c, s - cut, e - cut) for c, s, e in answer["signs"]]
             got["words"] = hearing.words_of(text, pieces, line["language"], line.get("words"), (a, b))
@@ -241,6 +254,8 @@ class Maker:
         aside = []
         for k in range(takes * 3 if dice else takes):
             raw = self.raw(line, voice, k, speed, gap)
+            if raw is None:
+                break
             if raw["off"] > 0:  # not the usual pitch of this voice: do not spend the time of Whisper on it
                 aside.append(raw)
                 continue
@@ -251,6 +266,8 @@ class Maker:
         if choice is None:
             for raw in sorted(aside, key=lambda r: r["off"])[:2]:
                 choice, kept = self.better(choice, line, raw, fastest, own, gap), kept + 1
+        if choice is None:
+            raise RuntimeError(f"{voice['engine']} has no sound for {line['text']!r}")
         choice["takes"] = kept
         return choice
 
@@ -285,12 +302,27 @@ class Maker:
                 return old
         return None
 
+    def batch(self, lines):
+        """Some engines say many lines in the time of one line. They get the lines that are not there yet."""
+        jobs = {}
+        for line in lines:
+            _, voice = self.voice_of(line)
+            engine = self.reg["engines"][voice["engine"]]
+            if engine.get("batch") and not self.made(line, key_of(line, voice, engine)):
+                jobs.setdefault(voice["engine"], []).append(dict(self.job(line), voice=voice["voice"], take=0))
+        for name, some in jobs.items():
+            size = self.reg["engines"][name]["batch"]
+            some.sort(key=lambda j: len(j["text"]))  # lines of the same length, because the longest one sets the time
+            for i in range(0, len(some), size):
+                self.engines.say(name, dict(many=some[i : i + size]))
+
     def look_ahead(self, lines):
         """Make the first take of many lines, and let Whisper hear about ten of them in one look.
 
         A line without any mistake is ready. `make` gives each other line its own look and more takes. This saves most
         of the time, because one look costs the same for one line and for ten lines.
         """
+        self.batch(lines)
         todo = {}
         for line in map(self.ready, lines):
             if line["language"] not in HEARS:
@@ -310,6 +342,8 @@ class Maker:
                 self.design(voice)
                 for k in range(3 if voice.get("pitch") and not own else 1):
                     raw = self.raw(line, voice, k, speed, gap)
+                    if raw is None:
+                        break
                     if not raw["off"]:
                         clips.setdefault(line["language"], []).append((key, line, voice, own, speed, gap, raw))
                         break
