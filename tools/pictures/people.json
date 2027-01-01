@@ -4011,14 +4011,14 @@
   "la/hortensia": {
     "name": {"en": "Hortēnsia", "vi": "Hortēnsia", "zh": "Hortēnsia"},
     "look": {"en": "an old Roman lady with white hair under a light cloth, a plain cloak, a few lines and a quiet, direct look", "vi": "bà cụ La Mã tóc bạc dưới khăn sáng màu, áo choàng giản dị, vài nếp nhăn, ánh mắt điềm tĩnh và thẳng thắn", "zh": "古罗马老夫人，浅色头巾下是白发，披朴素斗篷，有几道皱纹，目光平静而直接"},
-    "parts": {"hair": "13", "body": "tunic-mantle", "nose": "06", "brows": "12", "eyes": "05", "lips": "22"},
+    "parts": {"hair": "41", "body": "tunic-mantle", "nose": "06", "brows": "12", "eyes": "05", "lips": "22"},
     "light": true,
     "own": ["veil", "lines"]
   },
   "la/vergilius": {
     "name": {"en": "Vergilius", "vi": "Vergilius", "zh": "Vergilius"},
     "look": {"en": "a tall Roman poet of about 50 with short dark hair, a worried brow, a cloak over his tunic and book rolls in his arm", "vi": "nhà thơ La Mã cao, khoảng 50 tuổi, tóc đen ngắn, nét mày lo lắng, khoác áo choàng ngoài áo dài, tay ôm các cuộn sách", "zh": "约五十岁的高个子古罗马诗人，黑色短发，眉头忧虑，长衣外披斗篷，臂中抱着书卷"},
-    "parts": {"hair": "27", "body": "tunic-mantle", "nose": "18", "brows": "06", "eyes": "05", "lips": "23"},
+    "parts": {"hair": "27", "body": "cloak", "nose": "18", "brows": "06", "eyes": "05", "lips": "23"},
     "size": 1.06,
     "own": ["rolls", "eye-lines"]
   },
