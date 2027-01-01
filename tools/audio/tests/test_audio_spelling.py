@@ -7,14 +7,22 @@ import pytest
 from l3audio import ear, spelling
 
 
+def spoken(line):
+    for needed in ("numpy", "scipy", "soundfile"):
+        pytest.importorskip(needed)
+    from l3audio import make
+
+    return make.spoken(line)
+
+
 def test_the_quotation_marks_of_french_go_away():
     assert spelling.tidy("«\u00a0Vous\u00a0»\u202f?") == "Vous?"
     assert spelling.tidy("Bonjour, bonjour\u202f!") == "Bonjour, bonjour!"
-    assert make.spoken(dict(language="fr", text="Il dit : «\u00a0Oui\u00a0»")) == "Il dit: Oui"
+    assert spoken(dict(language="fr", text="Il dit : «\u00a0Oui\u00a0»")) == "Il dit: Oui"
 
 
 def test_a_line_of_another_language_does_not_change():
-    assert make.spoken(dict(language="en", text="Hello  “you”")) == "Hello  “you”"
+    assert spoken(dict(language="en", text="Hello  “you”")) == "Hello  “you”"
 
 
 def test_fold_keeps_only_symbols_that_the_models_know():
