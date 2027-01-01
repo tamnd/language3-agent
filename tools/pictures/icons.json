@@ -9,7 +9,8 @@
     "eo": {"word-kato": "cat", "word-urbo": "city", "word-dentisto": "tooth", "word-postisto": "mailbox", "word-muzikisto": "music-notes", "word-kafo": "coffee", "word-teo": "tea-bag", "word-kuko": "cake", "word-supo": "bowl-steam"},
     "la": {"word-aqua": "drop", "word-vir": "gender-male", "word-femina": "gender-female", "word-nauta": "anchor", "word-panis": "bread", "word-caseus": "cheese", "word-vinum": "wine", "word-as": "coin", "word-corvus": "la/body-albus", "word-malum": "lucide/apple", "word-gallus": "own/cock", "word-oliva": "own/olive", "word-mel": "own/honey-jar"},
     "sjn": {"word-suithlas": "tea-bag", "word-bast": "bread", "word-nen": "pint-glass", "word-cur": "cheese", "word-gli": "own/honey-spoon"},
-    "ko": {"word-baeship": "sailboat", "word-daribridge": "bridge", "word-deullyeoyo": "ear", "word-gagyeok": "coins", "word-hanggu": "anchor", "word-hwasalpyo": "arrow-right", "word-jeogeoyo": "pencil-simple", "word-sinmun": "newspaper", "word-uyu": "lucide/milk", "word-banana": "tabler/banana", "word-oi": "own/cucumber", "word-sagwa": "lucide/apple"}
+    "ko": {"word-baeship": "sailboat", "word-daribridge": "bridge", "word-deullyeoyo": "ear", "word-gagyeok": "coins", "word-hanggu": "anchor", "word-hwasalpyo": "arrow-right", "word-jeogeoyo": "pencil-simple", "word-sinmun": "newspaper", "word-uyu": "lucide/milk", "word-banana": "tabler/banana", "word-oi": "own/cucumber", "word-sagwa": "lucide/apple"},
+    "km": {"word-chek": "tabler/banana", "word-moan": "own/hen", "word-tuu": "own/cupboard"}
   },
   "icons": {
     "elevator": {"en": "the doors of a lift", "vi": "cửa thang máy", "zh": "电梯门"},
@@ -192,6 +193,9 @@
     "own/cock": {"en": "a cock from the side", "vi": "một con gà trống nhìn từ bên cạnh", "zh": "一只公鸡的侧面"},
     "own/olive": {"en": "two olives with leaves", "vi": "hai quả ô liu có lá", "zh": "两颗带叶子的橄榄"},
     "own/honey-jar": {"en": "a jar of honey", "vi": "một hũ mật ong", "zh": "一罐蜂蜜"},
-    "own/honey-spoon": {"en": "an open jar of honey with a spoon", "vi": "một hũ mật ong mở nắp có cái thìa", "zh": "一罐打开的蜂蜜，里面有一把勺子"}
+    "own/honey-spoon": {"en": "an open jar of honey with a spoon", "vi": "một hũ mật ong mở nắp có cái thìa", "zh": "一罐打开的蜂蜜，里面有一把勺子"},
+    "own/hen": {"en": "a hen from the side", "vi": "một con gà mái nhìn từ bên cạnh", "zh": "一只母鸡的侧面"},
+    "own/cupboard": {"en": "a tall cupboard with two doors", "vi": "một cái tủ cao hai cánh", "zh": "一个有两扇门的高柜子"},
+    "own/corn": {"en": "an ear of corn with its leaves", "vi": "một bắp ngô còn lá", "zh": "一根带叶子的玉米"}
   }
 }

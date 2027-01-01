@@ -1,0 +1,1 @@
+- Added: An own icon of a hen, a cupboard and an ear of corn, and the word icons of Khmer F1. Drawings of the new people of German B1, English B2 and C1, Esperanto B2, Spanish B2 and French B1, with the talking soap and the reading program of Spanish B2. New parts are a banana, a newspaper, a tray, a shirt for sale, a folder, a small card and more things that people hold.
