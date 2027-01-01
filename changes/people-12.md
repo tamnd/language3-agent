@@ -1,2 +1,3 @@
 - Changed: The mediator and the train attendant of Chinese B2 have hair to their shoulders. The face in a circle no longer shows a piece of a tall thing that stands beside the head, as a cupboard or a large key.
 - Added: Drawings of Gus Petrakis of English C1, Frau Nguyen of German B1, Amparo of Spanish B2, Yanis and Madame Léonie of French B2, and the doctor and the motorbike driver of Khmer F1. New parts are a motorbike, the model of a house, a notebook and a piece of chalk.
+- Added: Drawings of Dr. Quinn of English C1, of Malick and the climate researcher Nora of French B2, and of Ada, the director of the festival and two passengers of Italian B1. New parts are a paper bag, a paper cone, a sheet with a curve and a few cards.

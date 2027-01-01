@@ -904,6 +904,13 @@
     "lightBeard": true,
     "own": ["apron", "pencil-ear", "eye-lines"]
   },
+  "en/quinn": {
+    "name": {"en": "Dr. Imani Quinn", "vi": "Dr. Imani Quinn", "zh": "Dr. Imani Quinn"},
+    "look": {"en": "a woman of 58 with short grey curls, large earrings and a long scarf, who hears where people come from and doesn't say it", "vi": "người phụ nữ 58 tuổi, tóc hoa râm xoăn ngắn, khuyên tai to, quàng khăn dài, nghe là biết ai từ đâu đến mà không nói ra", "zh": "五十八岁的女人，灰白短卷发，戴大耳环，围着长围巾，一听就知道别人从哪里来，却不说出来"},
+    "parts": {"hair": "22", "body": "12", "nose": "20", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["earrings", "eye-lines"]
+  },
   "ja/emma": {
     "name": {"en": "Emma", "vi": "Emma", "zh": "Emma"},
     "look": {"en": "a woman of about 30 with light hair in a bun, held by a thin stick, and a hooded jumper", "vi": "người phụ nữ khoảng 30 tuổi, tóc sáng màu búi cao cài một que nhỏ, mặc áo có mũ", "zh": "三十岁左右的女人，浅色头发用细棍盘起，穿连帽衫"},
@@ -2496,6 +2503,19 @@
     "parts": {"hair": "49", "body": "10", "nose": "12", "brows": "12", "eyes": "05", "lips": "25"},
     "own": ["stubble", "house-model"]
   },
+  "fr/malick": {
+    "name": {"en": "Malick", "vi": "Malick", "zh": "Malick"},
+    "look": {"en": "a boy of 8 with short black curls and a patterned hooded sweater, who looks for a door that he can close", "vi": "cậu bé 8 tuổi, tóc đen xoăn ngắn, mặc áo nỉ có mũ và hoa văn, đang tìm một cánh cửa đóng lại được", "zh": "八岁的男孩，黑色短卷发，穿有花纹的连帽衫，想找一扇能关上的门"},
+    "parts": {"hair": "31", "body": "24", "nose": "13", "brows": "12", "eyes": "05", "lips": "14"},
+    "child": true,
+    "size": 0.8
+  },
+  "fr/nora": {
+    "name": {"en": "Nora Belkacem", "vi": "Nora Belkacem", "zh": "Nora Belkacem"},
+    "look": {"en": "a woman of 44 with black curls and one grey lock, a dark raincoat and a sheet with a rising line, who lifts a finger and says not yet", "vi": "người phụ nữ 44 tuổi, tóc đen xoăn có một lọn bạc, áo mưa sẫm màu, cầm tờ giấy có đường cong đi lên, giơ một ngón tay và nói là chưa đâu", "zh": "四十四岁的女人，黑色卷发里有一缕灰白，穿深色雨衣，拿着一张画着上升曲线的纸，举起一根手指说还没有"},
+    "parts": {"hair": "20", "body": "08", "nose": "16", "brows": "12", "eyes": "05", "lips": "21", "gesture": "pointLongArm"},
+    "own": ["strand", "curve"]
+  },
   "it/wen": {
     "name": {"en": "Wen", "vi": "Wen", "zh": "Wen"},
     "look": {"en": "a woman of about 26 with a short black ponytail, round glasses and a dark jacket with a badge", "vi": "cô gái khoảng 26 tuổi, tóc đen buộc đuôi ngựa ngắn, đeo kính tròn, mặc áo khoác sẫm màu có bảng tên", "zh": "二十六岁左右的女人，黑发扎成短马尾，戴圆眼镜，穿深色外套，别着名牌"},
@@ -2669,6 +2689,32 @@
     "look": {"en": "a man of 40 with a white cap, a short beard, a jacket and a whistle, who knows a rule against everything", "vi": "người đàn ông 40 tuổi, đội mũ kê pi trắng, râu ngắn, mặc áo vest, đeo còi, chuyện gì cũng có luật cấm", "zh": "四十岁的男人，戴白色制服帽，短胡子，穿制服外套，挂着哨子，什么事都能找出一条禁令"},
     "parts": {"hair": "18", "body": "16", "nose": "19", "brows": "07", "eyes": "05", "lips": "23", "beard": "02", "gesture": "pointLongArm"},
     "own": ["station-cap"]
+  },
+  "it/ada": {
+    "name": {"en": "Ada Colacicco", "vi": "Ada Colacicco", "zh": "Ada Colacicco"},
+    "look": {"en": "a woman of 70 with short white hair, a light raincoat and a black handbag, who lifts a finger and wants her umbrella back", "vi": "người phụ nữ 70 tuổi, tóc bạc ngắn, áo mưa sáng màu, xách túi đen, giơ một ngón tay đòi lại chiếc ô", "zh": "七十岁的女人，白色短发，穿浅色雨衣，拎着黑色手提包，举起一根手指，要拿回她的雨伞"},
+    "parts": {"hair": "11", "body": "07", "nose": "17", "brows": "12", "eyes": "05", "lips": "25", "gesture": "pointLongArm"},
+    "light": true,
+    "own": ["handbag", "lines"]
+  },
+  "it/direttrice": {
+    "name": {"en": "the director of the festival", "vi": "bà giám đốc liên hoan phim", "zh": "电影节主任"},
+    "look": {"en": "a woman of 51 with her hair pinned up, a black dress, a long striped scarf and a few cards, with a warm smile", "vi": "người phụ nữ 51 tuổi, tóc búi gọn, váy đen, quàng khăn dài có sọc, cầm vài tấm thẻ, cười ấm áp", "zh": "五十一岁的女人，头发盘起，穿黑色连衣裙，围着长条纹围巾，拿着几张卡片，笑得很亲切"},
+    "parts": {"hair": "29", "body": "08", "nose": "16", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["scarf-striped", "note-cards", "eye-lines"]
+  },
+  "it/passeggera": {
+    "name": {"en": "the woman on the train", "vi": "bà hành khách", "zh": "女乘客"},
+    "look": {"en": "a woman of 62 with grey hair in a bun, strong brows, a flowered blouse and an open paper bag of taralli, whose look says eat", "vi": "người phụ nữ 62 tuổi, tóc hoa râm búi, lông mày đậm, áo hoa, hai tay mở túi giấy đựng bánh taralli, ánh mắt như bảo ăn đi", "zh": "六十二岁的女人，灰白头发盘起，眉毛很浓，穿花衬衫，捧着一袋打开的塔拉利脆圈，眼神好像在说快吃"},
+    "parts": {"hair": "30", "body": "15", "nose": "05", "brows": "08", "eyes": "05", "lips": "23"},
+    "light": true,
+    "own": ["paper-bag", "lines"]
+  },
+  "it/passeggero": {
+    "name": {"en": "the man on the train", "vi": "ông hành khách", "zh": "男乘客"},
+    "look": {"en": "a man of 48 with a cap, full cheeks, a thick moustache, a light jacket and a paper cone of hot olives", "vi": "người đàn ông 48 tuổi, đội mũ lưỡi trai, má đầy, ria mép rậm, áo khoác sáng màu, cầm phễu giấy đựng ô liu nóng", "zh": "四十八岁的男人，戴鸭舌帽，脸圆圆的，浓密的小胡子，穿浅色外套，拿着一纸筒热橄榄"},
+    "parts": {"hair": "hat", "body": "07", "nose": "19", "brows": "12", "eyes": "05", "lips": "22", "beard": "10"},
+    "own": ["paper-cone", "cheeks"]
   },
   "pt/hai": {
     "name": {"en": "Hải", "vi": "Hải", "zh": "Hải"},
