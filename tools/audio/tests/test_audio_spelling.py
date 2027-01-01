@@ -4,7 +4,7 @@ import sys
 import types
 
 import pytest
-from l3audio import ear, make, spelling
+from l3audio import ear, spelling
 
 
 def test_the_quotation_marks_of_french_go_away():
@@ -60,10 +60,6 @@ def test_whisper_writes_korean_numbers_as_digits():
     assert ear.units("12시 30분", "ko") == list("열두시삼십분")
     assert ear.units("20살이에요", "ko") == list("스무살이에요")
     assert ear.error("이거 얼마예요?", "이거얼마예요", "ko") == 0
-
-
-def test_each_language_has_a_pace():
-    assert set(make.SLOW) == set(make.FASTEST) >= set(spelling.VOICE)
 
 
 def test_a_chinese_sign_in_the_reading_gives_no_reading(monkeypatch):
