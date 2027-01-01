@@ -3744,6 +3744,13 @@
     "parts": {"hair": "13", "body": "20", "nose": "19", "brows": "05", "eyes": "05", "lips": "22", "glasses": "08", "beard": "07"},
     "own": ["letter", "eye-lines"]
   },
+  "de/petersen": {
+    "name": {"en": "Frau Petersen", "vi": "Frau Petersen", "zh": "Frau Petersen"},
+    "look": {"en": "a woman of 46 with light hair under a hard hat, a work jacket, a rope and a small hammer, who looks after old trees", "vi": "người phụ nữ 46 tuổi, tóc sáng màu dưới mũ bảo hộ, áo khoác lao động, quàng dây thừng, cầm chiếc búa nhỏ, chuyên chăm sóc cây già", "zh": "四十六岁的女人，安全帽下露出浅色头发，穿工作外套，挎着绳子，拿着一把小锤子，专门照看老树"},
+    "parts": {"hair": "47", "body": "07", "nose": "05", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["hard-hat", "rope", "hammer", "eye-lines"]
+  },
   "hi/tara": {
     "name": {"en": "तारा", "vi": "तारा Tara", "zh": "तारा（塔拉）"},
     "look": {"en": "a woman of about 22 with short dark curls and a hooded jumper with a stain of paint, who points and is very sure", "vi": "cô gái khoảng 22 tuổi, tóc sẫm màu xoăn ngắn, mặc áo có mũ dính sơn, giơ ngón tay, rất tự tin", "zh": "二十二岁左右的女人，深色短卷发，穿沾了颜料的连帽衫，竖着手指，很有把握的样子"},

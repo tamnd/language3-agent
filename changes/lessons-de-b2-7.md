@@ -1,0 +1,1 @@
+- Added: A drawing of Frau Petersen, who looks after old trees in German B2. A new part is a small hammer.
