@@ -34,3 +34,10 @@ def test_a_third_tone_may_rise_at_its_end():
 def test_the_neutral_tone_has_no_shape_and_a_sound_without_voice_has_no_tone():
     assert pitch.zh_alone("5", contour(0, -2, -4), 200.0)
     assert not pitch.zh_alone("1", np.zeros(100), 200.0)
+
+
+def test_one_chinese_syllable_may_be_low_but_a_line_may_not(monkeypatch):
+    low = contour(-7, -7)  # the third tone of a voice that is usually at 200 Hz
+    monkeypatch.setattr(pitch, "contour", lambda x: low)
+    assert pitch.register(None, "马。", "zh", 200.0) == 0
+    assert pitch.register(None, "我吃粉。", "zh", 200.0) > 3

@@ -72,8 +72,8 @@ def register(x48, text, language, middle):
 
     An engine that rolls dice for each line can say one word with a much higher voice than the next. Then a low tone
     sounds high, and two lines of one person sound like two persons. `middle` is the usual pitch of the voice in Hz."""
-    if not middle:
-        return 0.0
+    if not middle or language == "zh" and sum("\u4e00" <= c <= "\u9fff" for c in text) == 1:
+        return 0.0  # a single Chinese syllable is high or low because of its tone, and zh_alone looks at that
     f = contour(x48)
     f = f[f > 0]
     if len(f) < 10:
