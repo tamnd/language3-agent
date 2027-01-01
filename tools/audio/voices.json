@@ -67,6 +67,32 @@
     "weights": "MIT"
    },
    "own_pace": true
+  },
+  "kitten": {
+   "name": "Kitten TTS 2 Mini",
+   "version": "2.0 int8",
+   "venv": "speech",
+   "worker": "kitten_worker.py",
+   "source": "https://huggingface.co/KittenML/kitten-tts-2-mini",
+   "revision": "8e89ae2a718ee4bb893c67d67657e520e6112faf",
+   "licence": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "own_pace": true
+  },
+  "qwen": {
+   "name": "Qwen3-TTS 0.6B CustomVoice",
+   "version": "qwen-tts 0.1.1",
+   "venv": "qwen",
+   "worker": "qwen_worker.py",
+   "source": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+   "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+   "licence": {
+    "code": "Apache-2.0",
+    "weights": "Apache-2.0"
+   },
+   "own_pace": false
   }
  },
  "voices": {
@@ -130,7 +156,8 @@
    "language": "vi",
    "sex": "m",
    "variety": "south",
-   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)"
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 97
   },
   "vi-s-m4": {
    "engine": "vieneu",
@@ -138,7 +165,8 @@
    "language": "vi",
    "sex": "m",
    "variety": "south",
-   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)"
+   "credit": "VieNeu-TTS v3 Turbo by Phạm Nguyễn Ngọc Bảo (Apache-2.0)",
+   "pitch": 153
   },
   "en-f1": {
    "engine": "kokoro",
@@ -422,7 +450,7 @@
   },
   "la-m4": {
    "engine": "kokoro",
-   "voice": "im_nicola:0.5+em_alex:0.5",
+   "voice": "im_nicola:0.3+am_onyx:0.7",
    "language": "la",
    "sex": "m",
    "variety": null,
@@ -486,7 +514,7 @@
   },
   "eo-m4": {
    "engine": "kokoro",
-   "voice": "im_nicola:0.5+em_alex:0.5",
+   "voice": "im_nicola:0.3+am_onyx:0.7",
    "language": "eo",
    "sex": "m",
    "variety": null,
@@ -550,7 +578,7 @@
   },
   "sjn-m4": {
    "engine": "kokoro",
-   "voice": "im_nicola:0.5+em_alex:0.5",
+   "voice": "im_nicola:0.3+am_onyx:0.7",
    "language": "sjn",
    "sex": "m",
    "variety": null,
@@ -627,11 +655,537 @@
    "sex": "f",
    "variety": null,
    "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "ko-k-f1": {
+   "engine": "kitten",
+   "voice": "seoyeon",
+   "language": "ko",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-f2": {
+   "engine": "kitten",
+   "voice": "seoyeon:0.5+ja/yuki:0.5",
+   "language": "ko",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-f3": {
+   "engine": "kitten",
+   "voice": "seoyeon:0.5+ja/haruka:0.5",
+   "language": "ko",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-f4": {
+   "engine": "kitten",
+   "voice": "seoyeon:0.5+en/edith:0.5",
+   "language": "ko",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-f5": {
+   "engine": "kitten",
+   "voice": "ja/sakura",
+   "language": "ko",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-f6": {
+   "engine": "kitten",
+   "voice": "seoyeon:0.5+es/lucia:0.5",
+   "language": "ko",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-m1": {
+   "engine": "kitten",
+   "voice": "minjun",
+   "language": "ko",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-m2": {
+   "engine": "kitten",
+   "voice": "jihoon",
+   "language": "ko",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-m3": {
+   "engine": "kitten",
+   "voice": "minjun:0.5+jihoon:0.5",
+   "language": "ko",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-k-m4": {
+   "engine": "kitten",
+   "voice": "jihoon:0.5+en/vincent:0.5",
+   "language": "ko",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ko-q-f1": {
+   "engine": "qwen",
+   "voice": "sohee",
+   "language": "ko",
+   "sex": "f",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)",
+   "pitch": 230
+  },
+  "ko-q-m1": {
+   "engine": "qwen",
+   "voice": "uncle_fu",
+   "language": "ko",
+   "sex": "m",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)"
+  },
+  "ko-q-m2": {
+   "engine": "qwen",
+   "voice": "ryan",
+   "language": "ko",
+   "sex": "m",
+   "credit": "Qwen3-TTS by the Qwen team of Alibaba Cloud (Apache-2.0)"
+  },
+  "es-k-f1": {
+   "engine": "kitten",
+   "voice": "lucia",
+   "language": "es",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "es-k-f2": {
+   "engine": "kitten",
+   "voice": "carmen",
+   "language": "es",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "es-k-f3": {
+   "engine": "kitten",
+   "voice": "edith",
+   "language": "es",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "es-k-f4": {
+   "engine": "kitten",
+   "voice": "iris",
+   "language": "es",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "es-k-m1": {
+   "engine": "kitten",
+   "voice": "javier",
+   "language": "es",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "es-k-m2": {
+   "engine": "kitten",
+   "voice": "diego",
+   "language": "es",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "es-k-m3": {
+   "engine": "kitten",
+   "voice": "otis",
+   "language": "es",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "es-k-m4": {
+   "engine": "kitten",
+   "voice": "vincent",
+   "language": "es",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "es-f1": {
+   "engine": "kokoro",
+   "voice": "ef_dora",
+   "language": "es",
+   "sex": "f",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "es-m1": {
+   "engine": "kokoro",
+   "voice": "em_alex",
+   "language": "es",
+   "sex": "m",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "es-m2": {
+   "engine": "kokoro",
+   "voice": "em_santa",
+   "language": "es",
+   "sex": "m",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "pt-k-f1": {
+   "engine": "kitten",
+   "voice": "beatriz",
+   "language": "pt",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "pt-k-f2": {
+   "engine": "kitten",
+   "voice": "camila",
+   "language": "pt",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "pt-k-f3": {
+   "engine": "kitten",
+   "voice": "edith",
+   "language": "pt",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "pt-k-f4": {
+   "engine": "kitten",
+   "voice": "iris",
+   "language": "pt",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "pt-k-m1": {
+   "engine": "kitten",
+   "voice": "rafael",
+   "language": "pt",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "pt-k-m2": {
+   "engine": "kitten",
+   "voice": "thiago",
+   "language": "pt",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "pt-k-m3": {
+   "engine": "kitten",
+   "voice": "otis",
+   "language": "pt",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "pt-k-m4": {
+   "engine": "kitten",
+   "voice": "vincent",
+   "language": "pt",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "pt-f1": {
+   "engine": "kokoro",
+   "voice": "pf_dora",
+   "language": "pt",
+   "sex": "f",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "pt-m1": {
+   "engine": "kokoro",
+   "voice": "pm_alex",
+   "language": "pt",
+   "sex": "m",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "pt-m2": {
+   "engine": "kokoro",
+   "voice": "pm_santa",
+   "language": "pt",
+   "sex": "m",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "fr-k-f1": {
+   "engine": "kitten",
+   "voice": "camille",
+   "language": "fr",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "fr-k-f2": {
+   "engine": "kitten",
+   "voice": "chloe",
+   "language": "fr",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "fr-k-f3": {
+   "engine": "kitten",
+   "voice": "manon",
+   "language": "fr",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "fr-k-m1": {
+   "engine": "kitten",
+   "voice": "louis",
+   "language": "fr",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "fr-k-m2": {
+   "engine": "kitten",
+   "voice": "antoine",
+   "language": "fr",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "fr-k-m3": {
+   "engine": "kitten",
+   "voice": "julien",
+   "language": "fr",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "fr-k-m4": {
+   "engine": "kitten",
+   "voice": "mathis",
+   "language": "fr",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "fr-k-m5": {
+   "engine": "kitten",
+   "voice": "etienne",
+   "language": "fr",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "fr-f1": {
+   "engine": "kokoro",
+   "voice": "ff_siwis",
+   "language": "fr",
+   "sex": "f",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0); voice from SIWIS (CC BY 4.0)"
+  },
+  "de-k-f1": {
+   "engine": "kitten",
+   "voice": "lena",
+   "language": "de",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "de-k-f2": {
+   "engine": "kitten",
+   "voice": "greta",
+   "language": "de",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "de-k-f3": {
+   "engine": "kitten",
+   "voice": "edith",
+   "language": "de",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "de-k-f4": {
+   "engine": "kitten",
+   "voice": "iris",
+   "language": "de",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "de-k-f5": {
+   "engine": "kitten",
+   "voice": "serena",
+   "language": "de",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "de-k-m1": {
+   "engine": "kitten",
+   "voice": "jonas",
+   "language": "de",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "de-k-m2": {
+   "engine": "kitten",
+   "voice": "felix",
+   "language": "de",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "de-k-m3": {
+   "engine": "kitten",
+   "voice": "otis",
+   "language": "de",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "de-k-m4": {
+   "engine": "kitten",
+   "voice": "vincent",
+   "language": "de",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "it-k-f1": {
+   "engine": "kitten",
+   "voice": "giulia",
+   "language": "it",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "it-k-f2": {
+   "engine": "kitten",
+   "voice": "chiara",
+   "language": "it",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "it-k-f3": {
+   "engine": "kitten",
+   "voice": "edith",
+   "language": "it",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "it-k-f4": {
+   "engine": "kitten",
+   "voice": "iris",
+   "language": "it",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "it-k-m1": {
+   "engine": "kitten",
+   "voice": "marco",
+   "language": "it",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "it-k-m2": {
+   "engine": "kitten",
+   "voice": "luca",
+   "language": "it",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "it-k-m3": {
+   "engine": "kitten",
+   "voice": "otis",
+   "language": "it",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "it-f1": {
+   "engine": "kokoro",
+   "voice": "if_sara",
+   "language": "it",
+   "sex": "f",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "it-m1": {
+   "engine": "kokoro",
+   "voice": "im_nicola",
+   "language": "it",
+   "sex": "m",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "hi-k-f1": {
+   "engine": "kitten",
+   "voice": "priya",
+   "language": "hi",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "hi-k-f2": {
+   "engine": "kitten",
+   "voice": "ananya",
+   "language": "hi",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "hi-k-m1": {
+   "engine": "kitten",
+   "voice": "arjun",
+   "language": "hi",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "hi-k-m2": {
+   "engine": "kitten",
+   "voice": "vikram",
+   "language": "hi",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "hi-f1": {
+   "engine": "kokoro",
+   "voice": "hf_alpha",
+   "language": "hi",
+   "sex": "f",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "hi-f2": {
+   "engine": "kokoro",
+   "voice": "hf_beta",
+   "language": "hi",
+   "sex": "f",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "hi-m1": {
+   "engine": "kokoro",
+   "voice": "hm_omega",
+   "language": "hi",
+   "sex": "m",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "hi-m2": {
+   "engine": "kokoro",
+   "voice": "hm_psi",
+   "language": "hi",
+   "sex": "m",
+   "credit": "Kokoro-82M by hexgrad (Apache-2.0)"
+  },
+  "ja-k-f1": {
+   "engine": "kitten",
+   "voice": "yuki",
+   "language": "ja",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ja-k-f2": {
+   "engine": "kitten",
+   "voice": "sakura",
+   "language": "ja",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ja-k-f3": {
+   "engine": "kitten",
+   "voice": "haruka",
+   "language": "ja",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ja-k-f4": {
+   "engine": "kitten",
+   "voice": "aoi",
+   "language": "ja",
+   "sex": "f",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
+  },
+  "ja-k-m1": {
+   "engine": "kitten",
+   "voice": "haruto",
+   "language": "ja",
+   "sex": "m",
+   "credit": "Kitten TTS 2 Mini by KittenML (Apache-2.0)"
   }
  },
  "cast": {
   "vi": {
-   "minh": "vi-s-m1",
+   "minh": "vi-s-m3",
    "anna": "vi-s-f3",
    "lan": "vi-s-f1",
    "tu": "vi-s-f2"
@@ -644,7 +1198,7 @@
    "wei": "en-m2"
   },
   "zh": {
-   "xiaolan": "zh-f1",
+   "xiaolan": "zh-f4",
    "xiaomei": "zh-f2",
    "tom": "zh-m1",
    "wang": "zh-m2"
@@ -688,9 +1242,9 @@
    "f2": "vi-s-f1",
    "f3": "vi-s-f2",
    "f4": "vi-s-f4",
-   "m1": "vi-s-m1",
-   "m2": "vi-s-m2",
-   "m3": "vi-s-m3"
+   "m1": "vi-s-m3",
+   "m2": "vi-s-m4",
+   "m3": "vi-s-m2"
   },
   "en": {
    "f1": "en-f1",
@@ -701,12 +1255,12 @@
    "m3": "en-m3"
   },
   "zh": {
-   "f1": "zh-f1",
+   "f1": "zh-f4",
    "f2": "zh-f2",
-   "f3": "zh-f3",
+   "f3": "zh-f1",
    "m1": "zh-m1",
    "m2": "zh-m2",
-   "m3": "zh-m3"
+   "m3": "zh-m5"
   },
   "ja": {
    "f1": "ja-f1",
@@ -721,15 +1275,18 @@
    "f3": "la-f3",
    "m1": "la-m1",
    "m2": "la-m2",
-   "m3": "la-m3"
+   "m3": "la-m3",
+   "m4": "la-m4"
   },
   "eo": {
    "f1": "eo-f4",
    "f2": "eo-f6",
-   "f3": "eo-f3", "f4": "eo-f2",
+   "f3": "eo-f3",
+   "f4": "eo-f2",
    "m1": "eo-m1",
    "m2": "eo-m2",
-   "m3": "eo-m3"
+   "m3": "eo-m3",
+   "m4": "eo-m4"
   },
   "sjn": {
    "f1": "sjn-f1",
@@ -737,7 +1294,8 @@
    "f3": "sjn-f3",
    "m1": "sjn-m1",
    "m2": "sjn-m2",
-   "m3": "sjn-m3"
+   "m3": "sjn-m3",
+   "m4": "sjn-m4"
   }
  },
  "listeners": {

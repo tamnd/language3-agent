@@ -17,6 +17,9 @@ def test_rivals():
     assert "cháu" in ear.rivals("cháu", "vi") and "chau" in ear.rivals("cháu", "vi")
     assert ear.rivals("cảm ơn", "vi") == ["cảm ơn"]
     assert len(ear.rivals("A", "en")) == 26
+    assert ear.rivals("쌀", "ko") == ["쌀", "살"]
+    assert ear.rivals("방", "ko") == ["방", "빵", "팡"]
+    assert ear.rivals("나비", "ko") == ["나비"] and ear.rivals("물 있어요?", "ko") == ["물 있어요"]
 
 
 def test_southern_spelling_is_no_mistake():

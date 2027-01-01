@@ -335,6 +335,10 @@ SJN_WEAK = {"i", "a", "ah", "in", "e", "na", "o", "an", "egor", "ben", "en"}
 
 
 def sindarin_word(text):
+    if re.fullmatch(r"([aeiouy])\1\1+", text.lower()):  # the howl of a wolf: one long sound, and not seven short ones
+        c = text[0].lower()
+        howl = [Phone(SJN_LONG[c], vowel=True, long=True, stress=True), Phone(SJN_LONG[c], vowel=True, long=True)]
+        return [Phone("w"), *howl] if c == "u" else howl
     s = unicodedata.normalize("NFD", text.lower())
     letters = []  # pairs of a letter and its mark
     for c in s:
@@ -390,6 +394,8 @@ def sindarin_word(text):
             out[vowels[0]].stress = True
     else:
         stress_heavy(out)
+    if len(out) > 1 and out[-1].ipa == "w" and out[-2].long:  # têw: the voice drops a w here, and says a short u
+        out[-1] = Phone("u", vowel=True)
     return out
 
 

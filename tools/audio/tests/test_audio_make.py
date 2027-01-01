@@ -9,7 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import numpy as np
 import soundfile
-from l3audio import make
+from l3audio import make, spelling
 
 LINES = [
     dict(id="a", language="en", voice="en-f1", text="One cup of tea."),
@@ -56,6 +56,10 @@ def maker(folder):
     return m
 
 
+def test_each_language_has_a_pace():
+    assert set(make.SLOW) == set(make.FASTEST) >= set(spelling.VOICE)
+
+
 def test_one_look_for_many_lines():
     with tempfile.TemporaryDirectory() as d:
         m = maker(d)
@@ -67,6 +71,13 @@ def test_one_look_for_many_lines():
             assert new and r["clips"]["natural"]["error"] == 0
             looks[line["id"]] = r["clips"]["natural"]["look"]
         assert looks == dict(a="together", b="alone", c="alone")
+
+
+def test_whisper_does_not_hear_latin_or_sindarin():
+    with tempfile.TemporaryDirectory() as d:
+        m = maker(d)
+        m.look_ahead([dict(id="s", language="sjn", speaker="arwen", text="Mae govannen, mellon nín!")])
+        assert m.ear.looks == [] and m.engines.jobs == [] and m.ahead == {}
 
 
 def test_a_clip_is_made_one_time():
