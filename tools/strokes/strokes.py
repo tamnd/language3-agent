@@ -28,6 +28,7 @@ from shapely import LineString, Point, Polygon, affinity, unary_union
 from shapely.geometry.polygon import orient
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import devanagari  # noqa: E402
 import hangul  # noqa: E402
 import order  # noqa: E402
 import tengwar  # noqa: E402
@@ -285,6 +286,20 @@ def jamo():
     return out
 
 
+def aksharas():
+    """The letters of Hindi: the strokes of each letter. A vowel sign has also a pale letter on which it stands."""
+
+    def draw(lines):
+        lines = [points(d) for d in lines]
+        areas = [brush(p, False, 80) for p in lines]
+        return finish([(p, a, path(a)) for p, a in zip(lines, areas, strict=True)])
+
+    out = {name: draw(lines) for name, lines in sorted(devanagari.LETTERS.items())}
+    for name, (base, lines) in sorted(devanagari.SIGNS.items()):
+        out[name] = {"under": [{"shape": s["shape"]} for s in draw(base)], "strokes": draw(lines)}
+    return out
+
+
 def letters():
     """Our tengwar. The numbers of a letter are in its own units: the baseline is y = 0."""
     big = Polygon([(-900, -950), (900, -950), (900, 420), (-900, 420)])
@@ -352,6 +367,7 @@ def main(argv=None):
         if found:
             save(a.out / f"{target}.json", signs_of(target, found, a.cache))
             print(f"{target}: {len(found)} signs")
+    save(a.out / "hi.json", aksharas())
     save(a.out / "ko.json", jamo())
     save(a.out / "tengwar.json", letters())
 

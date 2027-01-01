@@ -7,6 +7,7 @@ import sys
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "tools/strokes"))
+import devanagari  # noqa: E402
 import hangul  # noqa: E402
 import order  # noqa: E402
 import strokes  # noqa: E402
@@ -96,6 +97,20 @@ def test_all_letters_of_hangul():
     assert count == "11233421232343"
     assert [len(made[x]) for x in "ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ"] == [2, 3, 2, 3, 2, 3, 2, 3, 1, 1]
     assert len(made["ㅃ"]) == 2 * len(made["ㅂ"]) and len(made["ㅞ"]) == len(made["ㅜ"]) + len(made["ㅔ"])
+
+
+def test_the_letters_of_hindi():
+    made = strokes.aksharas()
+    assert set(made) == set(devanagari.LETTERS) | set(devanagari.SIGNS)
+    assert set("कखगघचछजझटठडढणतथदधनपफबभमयरलवशषसह") <= set(made)
+    assert [len(made[x]) for x in "नमतरह"] == [3, 3, 3, 2, 3]
+    assert [len(made[x]["strokes"]) for x in "ाीुेोि"] == [2, 3, 2, 2, 3, 5]
+    for name, x in made.items():
+        lines = [s["line"] for s in (x["strokes"] if name in devanagari.SIGNS else x)]
+        start, *_, end = lines[-1]      # the line on top
+        assert start[1] == end[1] == devanagari.TOP and start[0] < end[0], name
+        assert all(0 <= n <= 1000 for line in lines for p in line for n in p)
+    assert made["ि"]["under"] == [] and len(made["ा"]["under"]) == len(devanagari.NA)
 
 
 def test_a_brush_can_have_a_thin_end():
