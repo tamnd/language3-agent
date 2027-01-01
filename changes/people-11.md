@@ -3,3 +3,4 @@
 - Added: Drawings of the new people of Portuguese B1, Vietnamese B2 and Chinese B2, with the soup machine and the girl with the hen. New parts are a fish, a screwdriver, a dental mirror, a handbag, a paint brush and spots of paint.
 - Added: Drawings of 22 people of the newest lessons: eight of Latin B2, with a king, an abbess and a cook, four of Japanese B1, three each of Esperanto B2, Spanish B2 and French B2, and one each of English B2 and Korean B2. New parts are a kimono, a crown, a beret, a walking stick, a letter and a cabbage.
 - Added: The own icon of corn as a word icon of English.
+- Added: Drawings of two people of German B1, four of Korean B2 and the teacher Clemens of Latin B2.

@@ -1616,6 +1616,14 @@
     "light": true,
     "own": ["veil", "lines"]
   },
+  "la/clemensmagister": {
+    "name": {"en": "Clēmēns", "vi": "Clēmēns", "zh": "Clēmēns"},
+    "look": {"en": "a teacher of 50 with flat grey hair, a short grey beard, a mantle and a cane that nobody has seen him use", "vi": "thầy giáo 50 tuổi, tóc hoa râm chải ép, râu hoa râm ngắn, khoác áo choàng La Mã, mang cây gậy mà chưa ai thấy thầy dùng", "zh": "五十岁的老师，灰白头发梳得很平，留着短短的灰白胡子，披着古罗马披风，带着一根从来没人见他用过的棍子"},
+    "parts": {"hair": "13", "body": "tunic-mantle", "nose": "19", "brows": "07", "eyes": "05", "lips": "22", "beard": "02"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["stick", "eye-lines"]
+  },
   "sjn/nora": {
     "name": {"en": "Nora", "vi": "Nora", "zh": "Nora"},
     "look": {"en": "a woman with long black hair and a scarf", "vi": "người phụ nữ tóc đen dài, quàng khăn", "zh": "黑色长发的女人，围着围巾"},
@@ -1880,6 +1888,31 @@
     "look": {"en": "a woman of 45 with black hair to her shoulders, sunglasses on her head, a dark jacket and a clapperboard", "vi": "người phụ nữ 45 tuổi, tóc đen ngang vai, kính râm gài trên đầu, áo khoác sẫm màu, cầm bảng đập phim", "zh": "四十五岁的女人，黑发及肩，墨镜推在头上，穿深色外套，拿着场记板"},
     "parts": {"hair": "10", "body": "10", "nose": "16", "brows": "12", "eyes": "05", "lips": "21"},
     "own": ["sunglasses-up", "clapper"]
+  },
+  "ko/gongmu": {
+    "name": {"en": "the clerk of the district office", "vi": "cô cán bộ quận", "zh": "区政府职员"},
+    "look": {"en": "a woman of 35 with a black ponytail, a white shirt, a black tie and a name tag, who rings the bell after three minutes", "vi": "người phụ nữ 35 tuổi, tóc đen buộc đuôi ngựa, áo sơ mi trắng, cà vạt đen, đeo bảng tên, cứ hết ba phút là rung chuông", "zh": "三十五岁的女人，黑色马尾，穿白衬衫，系黑领带，别着名牌，三分钟一到就摇铃"},
+    "parts": {"hair": "45", "body": "20", "nose": "16", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["name-tag"]
+  },
+  "ko/mikyung": {
+    "name": {"en": "Mi-gyeong", "vi": "chị Mi-gyeong", "zh": "美京"},
+    "look": {"en": "a woman of 60 with grey hair in a bun, a patterned blouse, an apron and a letter from her mother, which she wants to read alone", "vi": "người phụ nữ 60 tuổi, tóc hoa râm búi, áo có hoa văn, đeo tạp dề, cầm lá thư của mẹ mà chị muốn đọc một mình", "zh": "六十岁的女人，灰白头发盘起，穿有花纹的衬衫，围着围裙，拿着妈妈的信，想一个人先看"},
+    "parts": {"hair": "30", "body": "15", "nose": "05", "brows": "13", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["apron", "letter", "eye-lines"]
+  },
+  "ko/mun": {
+    "name": {"en": "Mr Mun", "vi": "ông Mun", "zh": "文老板"},
+    "look": {"en": "a man of 63 with grey hair combed to the side, glasses and a shirt with pens in the pocket, who sells paper and pens", "vi": "người đàn ông 63 tuổi, tóc hoa râm chải lệch, đeo kính, áo sơ mi cài bút ở túi, bán giấy và bút", "zh": "六十三岁的男人，灰白头发梳向一边，戴眼镜，衬衫口袋里插着笔，卖纸和笔"},
+    "parts": {"hair": "35", "body": "25", "nose": "17", "brows": "12", "eyes": "05", "lips": "22", "glasses": "08"},
+    "light": true,
+    "own": ["notebooks", "lines"]
+  },
+  "ko/tourist": {
+    "name": {"en": "the tourist", "vi": "cô khách du lịch", "zh": "女游客"},
+    "look": {"en": "a woman of 24 with long black hair with a band, a backpack and a telephone in her hand, who is delighted with all she sees", "vi": "cô gái 24 tuổi, tóc đen dài cài băng đô, đeo ba lô, cầm điện thoại, thấy gì cũng thích", "zh": "二十四岁的年轻女人，黑色长发，系着发带，背着背包，手里拿着电话，看到什么都高兴"},
+    "parts": {"hair": "46", "body": "01", "nose": "03", "brows": "12", "eyes": "05", "lips": "25", "gesture": "handPhone"}
   },
   "es/ha": {
     "name": {"en": "Hà", "vi": "Hà", "zh": "Hà"},
@@ -3106,6 +3139,18 @@
     "look": {"en": "a woman of 45 with long black hair, a white coat and a stethoscope", "vi": "người phụ nữ 45 tuổi, tóc đen dài, mặc áo blouse trắng, có ống nghe", "zh": "四十五岁的女人，黑色长发，穿白大褂，挂着听诊器"},
     "parts": {"hair": "23", "body": "16", "nose": "16", "brows": "12", "eyes": "05", "lips": "25"},
     "own": ["stethoscope"]
+  },
+  "de/beamtin": {
+    "name": {"en": "the clerk at window four", "vi": "cô cán bộ ở cửa số bốn", "zh": "四号窗口的办事员"},
+    "look": {"en": "a woman of 50 with black hair in a knot, round glasses, a white shirt, a black tie and a form, who has a form for every question", "vi": "người phụ nữ 50 tuổi, tóc đen búi, đeo kính tròn, áo sơ mi trắng, cà vạt đen, cầm một tờ đơn, hỏi gì cũng có mẫu đơn", "zh": "五十岁的女人，黑发盘起，戴圆眼镜，穿白衬衫，系黑领带，拿着一张表格，什么问题都有一张表"},
+    "parts": {"hair": "57", "body": "20", "nose": "06", "brows": "08", "eyes": "04", "lips": "24", "glasses": "11"},
+    "own": ["sheet"]
+  },
+  "de/makler": {
+    "name": {"en": "the estate agent", "vi": "anh môi giới nhà đất", "zh": "房产中介"},
+    "look": {"en": "a man of 46 with black hair combed up, a light jacket and a bunch of keys, who has a beautiful word for every flat", "vi": "người đàn ông 46 tuổi, tóc đen chải ngược, áo vest sáng màu, cầm chùm chìa khóa, căn hộ nào cũng khen hay", "zh": "四十六岁的男人，黑发往上梳，穿浅色西装，拿着一串钥匙，每套房子都能夸得很美"},
+    "parts": {"hair": "26", "body": "16", "nose": "19", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["keys"]
   },
   "hi/tara": {
     "name": {"en": "तारा", "vi": "तारा Tara", "zh": "तारा（塔拉）"},
