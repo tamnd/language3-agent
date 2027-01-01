@@ -22,6 +22,8 @@ The script needs Python 3.12 and ffmpeg. It puts the engines and the models in t
 
 Whisper can run on another computer. Copy the folder `l3audio` there, install `faster-whisper`, and set `L3_EAR_COMMAND` to the command that starts it, for example `ssh HOST "cd FOLDER && nice venv/bin/python -m l3audio.ear"`. The tool then sends each clip there and gets the words back.
 
+Qwen3-TTS is slow without a graphics card, so another computer can make its sounds before. Copy the folder `l3audio` there, install the packages that `setup.sh` lists for `venv/qwen`, and run `python l3audio/workers/qwen_worker.py JOBS.jsonl SHELF`. A job is `{"language": "zh", "voice": "vivian", "text": "老板。", "take": 0}`, and the sound of each job becomes a file in `SHELF`. Copy this folder back and set `L3_QWEN_SHELF` to it: then the tool takes the sounds from there and does not load the model. `L3_BATCH` is the number of lines in one batch. A smaller number needs less memory. The first start writes the weights of the model to the folder `qwen-flat`, about 3 GB, or to `L3_QWEN_FLAT`.
+
 ## Use
 
 All tracks of a book, from the list that the handbook makes (`Book.tracks`):

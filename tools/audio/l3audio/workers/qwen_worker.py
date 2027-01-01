@@ -41,45 +41,35 @@ def words(job):
 
 
 def load():
-    """The model in less than 2 GB of memory. The layers that write the sound have weights of 8 bits."""
+    """The full model in less than 1 GB of our own memory.
+
+    The weights stay in files on the disk, as 32-bit numbers, and the system reads them when a step needs them. So other
+    programs can have this memory at any time. Weights of 8 bits were smaller, but then no line found its end.
+    """
     global M
     import torch
     from huggingface_hub import snapshot_download
     from qwen_tts import Qwen3TTSModel
-    from safetensors import safe_open
 
     torch.set_num_threads(int(os.environ.get("L3_THREADS", "3")))
-    torch.backends.quantized.engine = "x86"
     place = pathlib.Path(snapshot_download(REPO))
+    flat = pathlib.Path(os.environ.get("L3_QWEN_FLAT", "qwen-flat")) / place.name
+    flat.mkdir(parents=True, exist_ok=True)
     M = Qwen3TTSModel.from_pretrained(str(place), device_map="cpu", dtype=torch.bfloat16)
-    table = M.model.talker.model.text_embedding  # 600 MB, and a line needs some rows only, so it stays on the disk
-    table.weight.data = safe_open(place / "model.safetensors", "pt").get_tensor("talker.model.text_embedding.weight")
     M.model.speech_tokenizer.model.encoder = None  # it is for the copy of a voice, and we never do this
-    small(M.model.talker)
     M.model.speech_tokenizer.model.float()
+    for name, p in M.model.talker.named_parameters():
+        file, shape = flat / name, p.shape
+        if not file.exists():
+            part = file.with_suffix(".part")
+            p.data.float().numpy().tofile(part)
+            part.replace(file)
+        p.data = torch.from_file(str(file), shared=False, size=shape.numel(), dtype=torch.float32).view(shape)
+    for x in M.model.talker.buffers():
+        if x.is_floating_point():
+            x.data = x.data.float()
     gc.collect()
     ctypes.CDLL("libc.so.6").malloc_trim(0)
-
-
-def small(part):
-    import torch
-    from torch.ao.nn.quantized.dynamic import Linear
-    from torch.ao.quantization import per_channel_dynamic_qconfig
-
-    for name, x in list(part.named_children()):
-        if isinstance(x, torch.nn.Embedding) and x.weight.numel() > 10**8:  # the table of all words: read, never added
-            x.register_forward_hook(lambda m, a, y: y.float())
-        elif (
-            name in ("lm_head", "codec_head") or next(x.children(), None) is None and not isinstance(x, torch.nn.Linear)
-        ):
-            x.float()  # the last step decides where a word ends, so it stays exact
-        elif isinstance(x, torch.nn.Linear):
-            x.float().qconfig = per_channel_dynamic_qconfig
-            setattr(part, name, Linear.from_float(x))
-        else:
-            small(x)
-            for p in x.parameters(recurse=False):
-                p.data = p.data.float()
 
 
 def many(jobs):
