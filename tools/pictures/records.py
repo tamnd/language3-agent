@@ -138,6 +138,8 @@ OWN_PARTS = {
     "corsage": "own drawing of a flower", "stylus": "own drawing of a stylus", "laptop": "own drawing of a laptop",
     "folder": "own drawing of a folder", "cupboard": "own drawing of a cupboard",
     "headdress": "own drawing of a head cloth", "long-beard": "own drawing of a long beard",
+    "beret": "own drawing of a beret", "stick": "own drawing of a walking stick", "letter": "own drawing of a letter",
+    "crown": "own drawing of a crown", "cabbage": "own drawing of a cabbage",
     "hard-hat": "own drawing of a safety helmet", "dust": "own drawing of dust", "mango": "own drawing of a mango",
     "clock": "own drawing of an alarm clock", "plaits": "own drawing of two plaits with bows",
     "boat": "own drawing of a small wooden boat", "stripes": "own drawing of stripes on the clothes",

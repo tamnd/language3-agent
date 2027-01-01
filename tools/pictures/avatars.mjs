@@ -55,6 +55,7 @@ const LAYER = {
   'shirt-quiet': 'clothes', handbag: 'clothes', mirror: 'clothes', pot: 'clothes', corsage: 'clothes',
   stylus: 'clothes', laptop: 'clothes', folder: 'clothes', cupboard: 'clothes', headdress: 'top',
   'long-beard': 'face',
+  beret: 'top', crown: 'top', stick: 'clothes', letter: 'clothes', cabbage: 'clothes',
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
   loupe: 'top',
