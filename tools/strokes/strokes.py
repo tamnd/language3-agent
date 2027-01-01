@@ -52,15 +52,15 @@ KANA = "\u3041-\u3096\u309b-\u309e\u30a1-\u30fa\u30fc-\u30fe"
 SIGN = re.compile(rf"[{KANA}\u3005\u3400-\u9fff]")
 BLOCK = re.compile(r"^::: (signs|strokes|words)\b[^\n]*\n(.*?)^:::$", re.S | re.M)
 # Japanese signs where AnimCJK has another order than KanjiVG: the middle of the lower part of 糸 comes first.
-MIDDLE_FIRST = "約絵緒紙紅純級細紹終組経結絡給統絶続綿緑線練縦"
+MIDDLE_FIRST = "約絵緒紙紅純級細紹終組経結絡給統絶続綿緑線練縦納縁締"
 # Chinese signs where Conway Stroke Data has another order. The numbers on the pages of zdic.net agree with ours:
 # 125211 and 41525135112534354. For 再 the picture 再-bw.png on Wikimedia Commons does so too.
 AGREED = {"再", "赢"}
 # Chinese signs where Make Me a Hanzi has another order. AnimCJK and Conway Stroke Data agree: 盖 starts as 美.
 EXCHANGE = {"盖": (4, 5)}
 # The same stroke is a dot in one source and a short line in the other. For 筆 and 笑 it is the last one of the bamboo,
-# and for 線 the last one of the thread.
-STYLE = {"曜": ["direction of 13"], **{x: ["direction of 6"] for x in "笑筆等筋答算符筒箸範築簿籍籠線"}}
+# and for 線 and 縁 the last one of the thread.
+STYLE = {"曜": ["direction of 13"], **{x: ["direction of 6"] for x in "笑筆等筋答算符筒箸範築簿籍籠線縁"}}
 BOX = 1000      # each sign stands in a square of 1000 units, and y goes down
 FRAME = Polygon([(28, 28), (972, 28), (972, 972), (28, 972)])
 
