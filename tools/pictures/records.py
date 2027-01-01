@@ -155,6 +155,14 @@ OWN_PARTS = {
     "cone-hat": "own drawing of a hat of leaves", "fan": "own drawing of a fan",
     "neck-scarf": "own drawing of a small scarf", "sari": "own drawing of a sari", "scar": "own drawing of a scar",
     "umbrella": "own drawing of an umbrella", "bag": "own drawing of a bag",
+    "motorbike": "own drawing of a motorbike", "house-model": "own drawing of a model of a house",
+    "notebook": "own drawing of a notebook", "chalk": "own drawing of a piece of chalk",
+    "paper-bag": "own drawing of a paper bag", "paper-cone": "own drawing of a paper cone",
+    "curve": "own drawing of a sheet with a curve", "note-cards": "own drawing of a few cards",
+    "memoir": "own drawing of a book with a boat", "tickets": "own drawing of lottery tickets",
+    "torch": "own drawing of a torch", "quill": "own drawing of a quill",
+    "bridal-ring": "own drawing of the round head dress of a bride",
+    "beads": "own drawing of a string of beads", "hand-ear": "own drawing of a hand behind the ear",
 }
 
 
