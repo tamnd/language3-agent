@@ -1,0 +1,1 @@
+- Fixed: `tools/strokes` gives 納, 縁 and 締 the order of the strokes that KanjiVG has.
