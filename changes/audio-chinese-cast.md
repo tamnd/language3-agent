@@ -1,0 +1,1 @@
+- Fixed: The people of the Chinese books speak with the voices of Qwen3-TTS. The list of people in `voices.json` still gave them the older voices of Kokoro, and it comes before the list of places.

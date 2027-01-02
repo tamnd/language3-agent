@@ -16,6 +16,14 @@ def test_every_voice_of_the_books_exists():
             assert reg["voices"][name]["engine"] in reg["engines"]
 
 
+def test_a_person_has_a_voice_of_the_books():
+    """The cast comes before the slots, so an old voice in the cast would take the place of the new one."""
+    reg = json.loads((HOME / "voices.json").read_text())
+    for language, cast in reg["cast"].items():
+        for person, name in cast.items():
+            assert name in reg["slots"][language].values(), f"{language} {person}"
+
+
 def test_every_engine_is_free():
     reg = json.loads((HOME / "voices.json").read_text())
     for name, engine in reg["engines"].items():
