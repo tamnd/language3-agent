@@ -1,0 +1,1 @@
+- Changed: The regular release starts the refresh of the site and reports the new units before it copies the books. A full disk does not stop it.

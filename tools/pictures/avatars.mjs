@@ -30,7 +30,7 @@ const ALL = '0 0 1744 1744'
 const WIDE = '-200 -200 2144 1944' // for a person with a size of their own
 
 // Things that stand beside the head, or that a raised hand holds. A face in a circle would show only a piece of them, so it has none.
-const BESIDE = ['cupboard', 'big-key', 'motorbike', 'chalk', 'hand-ear']
+const BESIDE = ['cupboard', 'big-key', 'motorbike', 'chalk', 'hand-ear', 'type-letter', 'olive', 'lyre', 'film-strip']
 
 // Where our own parts lie: on the clothes, behind the hair, on the hair, or on the face.
 const LAYER = {
@@ -61,10 +61,24 @@ const LAYER = {
   motorbike: 'clothes', 'house-model': 'clothes', notebook: 'clothes', chalk: 'clothes',
   'paper-bag': 'clothes', 'paper-cone': 'clothes', curve: 'clothes', 'note-cards': 'clothes',
   tickets: 'clothes', memoir: 'clothes', quill: 'clothes', 'bridal-ring': 'behind', torch: 'clothes', beads: 'clothes', 'hand-ear': 'top',
+  'mob-cap': 'top', 'printed-sheets': 'clothes', purse: 'clothes', jugs: 'clothes', lyre: 'clothes', 'ears-big': 'top',
+  leaf: 'top', scratch: 'face', ink: 'face', 'type-letter': 'clothes', olive: 'clothes', 'eye-lens': 'face',
+  'hands-cheeks': 'face', cheese: 'clothes', 'thick-book': 'clothes', 'big-book': 'clothes', bundle: 'clothes',
+  'film-strip': 'clothes', 'glasses-chain': 'top', 'straw-hat': 'clothes', bands: 'clothes', typewriter: 'clothes',
+  register: 'clothes', bucket: 'clothes',
+  'watering-can': 'clothes', 'linen-cap': 'top', 'paper-pile': 'clothes',
+  seaweed: 'clothes', 'file-piles': 'clothes', 'folding-ruler': 'clothes', 'flower-bunch': 'clothes',
+  'bowl-spoon': 'clothes', hammer: 'clothes',
   beret: 'top', crown: 'top', stick: 'clothes', letter: 'clothes', cabbage: 'clothes',
   'hard-hat': 'top', boat: 'top', 'cap-back': 'top',
   veil: 'top', headset: 'top', 'cap-small': 'top', 'cone-hat': 'top',
-  loupe: 'top',
+  loupe: 'top', fedora: 'top',
+  calculator: 'clothes', 'finger-lips': 'face', 'loupe-cord': 'clothes', 'apron-flowers': 'clothes',
+  'pan-tapioca': 'clothes', watch: 'clothes', 'helmet-arm': 'clothes', 'arms-folded': 'clothes',
+  tweezers: 'clothes', 'ticket-pocket': 'clothes', handkerchief: 'clothes', 'tape-measure': 'clothes',
+  'hammer-pocket': 'clothes', baton: 'clothes', drops: 'top', 'tuning-fork': 'clothes', 'book-cloth': 'clothes',
+  'flat-cap': 'top', receiver: 'face', shawl: 'clothes', 'hand-cheek': 'face', 'hand-spoon': 'clothes',
+  'chalk-sleeve': 'clothes', tear: 'face',
   scar: 'face',
   lines: 'face', 'eye-lines': 'face', cheeks: 'face', mask: 'face',
 }

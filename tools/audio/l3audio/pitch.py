@@ -72,8 +72,8 @@ def register(x48, text, language, middle):
 
     An engine that rolls dice for each line can say one word with a much higher voice than the next. Then a low tone
     sounds high, and two lines of one person sound like two persons. `middle` is the usual pitch of the voice in Hz."""
-    if not middle:
-        return 0.0
+    if not middle or language == "zh" and sum("\u4e00" <= c <= "\u9fff" for c in text) == 1:
+        return 0.0  # a single Chinese syllable is high or low because of its tone, and zh_alone looks at that
     f = contour(x48)
     f = f[f > 0]
     if len(f) < 10:
@@ -92,6 +92,30 @@ def zh_shape(tone, c, final=False):
         "4": start - end > 2.0 or c[:5].max() - end > 2.5,
         "5": True,
     }[tone]
+
+
+def zh_alone(tone, f, middle):
+    """True if a single Chinese syllable has its tone. `f` is the contour in Hz, `middle` the usual pitch of the voice.
+
+    Without a neighbour only the place in the voice shows the third tone (low) and the first tone (high)."""
+    on = np.where(f > 0)[0]
+    if tone == "5":
+        return True
+    if len(on) < 16:
+        return False
+    run = max(np.split(on, np.where(np.diff(on) > 3)[0] + 1), key=len)  # a creak makes a hole and wild values after it
+    if len(run) < 16:
+        return False
+    c = 12 * np.log2(np.interp(np.linspace(run[0], run[-1], 12), run, f[run]) / middle)[1:-1]
+    top, low = c[:5].max(), c[1:9].min()
+    return bool(
+        {
+            "1": abs(c[7:].mean() - c[:3].mean()) < 3 and c.mean() > 0.5 and np.ptp(c) < 5,
+            "2": c[-3:].max() - c[:6].min() > 2.5 and c[-3:].max() > 1 and c[:3].mean() < c[-3:].mean(),
+            "3": low < -1.5 and top < 4 and c[2:8].mean() < 0.5,
+            "4": top > 1.5 and top - c[-4:].min() > 4.5,
+        }[tone]
+    )
 
 
 def accents(beats, st):

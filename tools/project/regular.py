@@ -79,19 +79,23 @@ def one_round(shell, gh, plan, milestone, folder, minutes, least):
     version = next_patch(last)
     release(shell, gh, plan, version, milestone, minutes)
     name = repository(shell.read("git", "remote", "get-url", "origin"))
+    # The copy comes last, because a full disk must stop neither the site nor the issues.
+    shell.do("gh", "workflow", "run", "refresh.yml", "-R", SITE)
     if not shell.go:
         print(f"would bring the books of {version} to {folder}")
-    else:
+        return True
+    shell.read("git", "fetch", "-q", "--tags", "origin")
+    with alone():
+        count = progress(plan, gh, books(shell, last), books(shell, version), version)
+    print(f"{count} issues of languages changed")
+    try:
         changed, old = bring(shell, name, version, folder)
-        print(f"{len(changed)} new files in {folder}")
-        if old:
-            print(f"not in {version}: {', '.join(old)}")
-    shell.do("gh", "workflow", "run", "refresh.yml", "-R", SITE)
-    if shell.go:
-        shell.read("git", "fetch", "-q", "--tags", "origin")
-        with alone():
-            count = progress(plan, gh, books(shell, last), books(shell, version), version)
-        print(f"{count} issues of languages changed")
+    except (CommandError, OSError) as e:
+        print(f"regular: the books of {version} are not all in {folder}: {e}", file=sys.stderr)
+        return True
+    print(f"{len(changed)} new files in {folder}")
+    if old:
+        print(f"not in {version}: {', '.join(old)}")
     return True
 
 

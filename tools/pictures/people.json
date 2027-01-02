@@ -788,6 +788,12 @@
     "light": true,
     "own": ["hand-ear", "lines"]
   },
+  "zh/waiter": {
+    "name": {"en": "the waiter", "vi": "anh phục vụ", "zh": "服务员"},
+    "look": {"en": "a young man with short black curls, a white shirt, a tie, a dark waistcoat and a notebook for orders", "vi": "chàng trai trẻ tóc đen xoăn ngắn, sơ mi trắng, cà vạt, áo gi lê sẫm màu, cầm sổ ghi món", "zh": "年轻男人，黑色短卷发，穿白衬衫和深色马甲，打领带，拿着点菜的小本子"},
+    "parts": {"hair": "33", "body": "20", "nose": "12", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["waistcoat", "notebook"]
+  },
   "en/linh": {
     "name": {"en": "Linh", "vi": "Linh", "zh": "Linh"},
     "look": {"en": "a woman of about 30 with long black hair and a shirt", "vi": "người phụ nữ khoảng 30 tuổi, tóc đen dài, mặc áo sơ mi", "zh": "三十岁左右的女人，黑色长发，穿衬衫"},
@@ -1077,6 +1083,12 @@
     "light": true,
     "own": ["earrings", "eye-lines"]
   },
+  "en/ward": {
+    "name": {"en": "Celia Ward", "vi": "Celia Ward", "zh": "Celia Ward"},
+    "look": {"en": "a woman of 45 with black curls, glasses, a light jacket and a newspaper, who reads each paper before she buys it", "vi": "người phụ nữ 45 tuổi, tóc đen xoăn, đeo kính, áo khoác sáng màu, cầm tờ báo, đọc hết rồi mới mua", "zh": "四十五岁的女人，黑色卷发，戴眼镜，穿浅色外套，拿着报纸，每份都先读完再买"},
+    "parts": {"hair": "20", "body": "07", "nose": "05", "brows": "12", "eyes": "05", "lips": "22", "glasses": "08"},
+    "own": ["newspaper", "eye-lines"]
+  },
   "ja/emma": {
     "name": {"en": "Emma", "vi": "Emma", "zh": "Emma"},
     "look": {"en": "a woman of about 30 with light hair in a bun, held by a thin stick, and a hooded jumper", "vi": "người phụ nữ khoảng 30 tuổi, tóc sáng màu búi cao cài một que nhỏ, mặc áo có mũ", "zh": "三十岁左右的女人，浅色头发用细棍盘起，穿连帽衫"},
@@ -1213,6 +1225,20 @@
     "parts": {"hair": "43", "body": "17", "nose": "17", "brows": "12", "eyes": "04", "lips": "21"},
     "light": true,
     "own": ["mug", "lines"]
+  },
+  "ja/sasaki": {
+    "name": {"en": "Sasaki", "vi": "ông Sasaki", "zh": "佐佐木先生"},
+    "look": {"en": "a man of 71 with white hair, a kimono and a wooden bucket for the bath, who finds all things interesting", "vi": "người đàn ông 71 tuổi, tóc bạc, mặc kimono, cầm xô gỗ của nhà tắm, chuyện gì cũng thấy thú vị", "zh": "七十一岁的男人，白发，穿和服，提着澡堂的木桶，觉得什么事都有意思"},
+    "parts": {"hair": "54", "body": "kimono", "nose": "20", "brows": "12", "eyes": "05", "lips": "25"},
+    "light": true,
+    "own": ["bucket", "lines"]
+  },
+  "ja/fumi": {
+    "name": {"en": "Fumi", "vi": "Fumi", "zh": "文"},
+    "look": {"en": "a girl of 9 with straight black hair and a school bag, who lifts a finger and tells everybody the truth", "vi": "cô bé 9 tuổi, tóc đen thẳng, đeo cặp, giơ một ngón tay và nói thật với mọi người", "zh": "九岁的女孩，黑色直发，背着书包，举起一根手指，对谁都说实话"},
+    "parts": {"hair": "10", "body": "01", "nose": "14", "brows": "12", "eyes": "05", "lips": "14", "gesture": "pointLongArm"},
+    "child": true,
+    "size": 0.8
   },
   "eo/petro": {
     "name": {"en": "Petro", "vi": "Petro", "zh": "Petro"},
@@ -1822,6 +1848,151 @@
     "look": {"en": "a noble boy of 16 with smooth dark hair to his neck and a dark cloak with a clasp", "vi": "cậu quý tộc 16 tuổi, tóc đen mượt dài đến gáy, khoác áo choàng sẫm màu có khuy cài", "zh": "十六岁的贵族少年，黑发光滑到颈，披着带扣的深色斗篷"},
     "parts": {"hair": "24", "body": "cloak", "nose": "13", "brows": "12", "eyes": "05", "lips": "23"}
   },
+  "la/attenta": {
+    "name": {"en": "Attenta", "vi": "Attenta", "zh": "Attenta"},
+    "look": {"en": "a woman of 28 in a plain dress, with straight dark hair to her shoulders, an open book and a raised finger, who reads each line three times", "vi": "người phụ nữ 28 tuổi, tóc đen thẳng ngang vai, áo dài giản dị, cầm sách mở, giơ một ngón tay, dòng nào cũng đọc ba lần", "zh": "二十八岁的女人，黑色直发及肩，穿朴素的长裙，拿着打开的书，举起一根手指，每一行都读三遍"},
+    "parts": {"hair": "10", "body": "tunic", "nose": "06", "brows": "08", "eyes": "05", "lips": "23", "gesture": "pointLongArm"},
+    "own": ["open-book"]
+  },
+  "la/brevis": {
+    "name": {"en": "Brevis", "vi": "Brevis", "zh": "Brevis"},
+    "look": {"en": "a professor of 62 in a white wig and round glasses, behind a very thick book", "vi": "giáo sư 62 tuổi, đội tóc giả trắng, đeo kính tròn, đứng sau một cuốn sách rất dày", "zh": "六十二岁的教授，戴白色假发和圆眼镜，站在一本很厚的书后面"},
+    "parts": {"hair": "wig", "body": "17", "nose": "20", "brows": "12", "eyes": "04", "lips": "22", "glasses": "11"},
+    "own": ["thick-book", "lines"]
+  },
+  "la/cautus": {
+    "name": {"en": "Cautus", "vi": "Cautus", "zh": "Cautus"},
+    "look": {"en": "a printer of 52 in an apron, who holds a metal letter close to his eye and looks worried", "vi": "thợ in 52 tuổi, đeo tạp dề, đưa một con chữ kim loại lại gần mắt, vẻ lo lắng", "zh": "五十二岁的印刷匠，围着围裙，把一个金属活字举到眼前，神情担忧"},
+    "parts": {"hair": "32", "body": "robe", "nose": "19", "brows": "13", "eyes": "05", "lips": "18", "gesture": "okLongArm"},
+    "own": ["apron", "type-letter", "eye-lines"]
+  },
+  "la/credula": {
+    "name": {"en": "Crēdula", "vi": "Crēdula", "zh": "Crēdula"},
+    "look": {"en": "a nun of 24 with a leaf on her veil and a scratch on her cheek, who climbs trees to see for herself", "vi": "nữ tu 24 tuổi, khăn trùm vướng một chiếc lá, má bị xước, trèo cây để tận mắt nhìn", "zh": "二十四岁的修女，头巾上沾着一片叶子，脸上有划痕，爬到树上亲眼去看"},
+    "parts": {"hair": "30", "body": "robe", "nose": "16", "brows": "07", "eyes": "05", "lips": "22"},
+    "own": ["veil", "leaf", "scratch"]
+  },
+  "la/festina": {
+    "name": {"en": "Festīna", "vi": "Festīna", "zh": "Festīna"},
+    "look": {"en": "a landlady of 45 in a cap with a frill and an apron, with calm eyes, who never runs", "vi": "bà chủ quán 45 tuổi, đội mũ vải có bèo, đeo tạp dề, mắt điềm tĩnh, không bao giờ chạy", "zh": "四十五岁的女店主，戴花边布帽，围着围裙，眼神平静，从来不跑"},
+    "parts": {"hair": "30", "body": "14", "nose": "05", "brows": "04", "eyes": "04", "lips": "22"},
+    "own": ["mob-cap", "apron", "eye-lines"]
+  },
+  "la/fidelis": {
+    "name": {"en": "Fidēlis", "vi": "Fidēlis", "zh": "Fidēlis"},
+    "look": {"en": "a merchant of 35 in a dark cloak, with a moustache, one hand on his heart and a purse that is always empty", "vi": "thương nhân 35 tuổi, khoác áo choàng sẫm màu, có ria mép, một tay đặt lên tim, túi tiền lúc nào cũng rỗng", "zh": "三十五岁的商人，披着深色斗篷，留着小胡子，一只手按在心口，钱袋总是空的"},
+    "parts": {"hair": "18", "body": "cloak", "nose": "18", "brows": "12", "eyes": "05", "lips": "23", "beard": "07"},
+    "own": ["hand-heart", "purse"]
+  },
+  "la/franciscus": {
+    "name": {"en": "Franciscus", "vi": "Franciscus", "zh": "Franciscus"},
+    "look": {"en": "a poet of 41 with a dark hood on his shoulders, a quill and a bundle of letters that came back", "vi": "nhà thơ 41 tuổi, mũ trùm sẫm màu vắt trên vai, cầm bút lông chim và một bó thư bị gửi trả", "zh": "四十一岁的诗人，深色兜帽搭在肩上，拿着羽毛笔和一捆退回来的信"},
+    "parts": {"hair": "27", "body": "robe", "nose": "12", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["cowl", "bundle", "quill"]
+  },
+  "la/garrulus": {
+    "name": {"en": "Garrulus", "vi": "Garrulus", "zh": "Garrulus"},
+    "look": {"en": "a bookseller of 50 with curls, a small cap, a cloak and a printed sheet in each hand, who never stops talking", "vi": "người bán sách 50 tuổi, tóc xoăn, đội mũ nhỏ, khoác áo choàng, mỗi tay cầm một tờ in, nói không ngừng", "zh": "五十岁的书商，卷发，戴小帽子，披着斗篷，两手各拿一张印刷纸，说个不停"},
+    "parts": {"hair": "22", "body": "cloak", "nose": "19", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["printed-sheets", "cap-small", "eye-lines", "cheeks"]
+  },
+  "la/lenis": {
+    "name": {"en": "Lēnis", "vi": "Lēnis", "zh": "Lēnis"},
+    "look": {"en": "a keeper of books of 60 with grey hair, a robe, a cross and a bunch of keys, with two narrow eyes", "vi": "người giữ sách 60 tuổi, tóc bạc, áo tu, đeo thánh giá và một chùm chìa khoá, mắt nheo lại", "zh": "六十岁的图书看守人，灰白头发，穿长袍，挂着十字架和一串钥匙，眯着眼睛"},
+    "parts": {"hair": "06", "body": "robe", "nose": "17", "brows": "08", "eyes": "04", "lips": "23"},
+    "light": true,
+    "own": ["keys", "cross", "lines"]
+  },
+  "la/levis": {
+    "name": {"en": "Levis", "vi": "Levis", "zh": "Levis"},
+    "look": {"en": "a bookbinder of 24 with curls, short sleeves and an apron, who lifts a huge book with one hand and laughs", "vi": "thợ đóng sách 24 tuổi, tóc xoăn, áo cộc tay, đeo tạp dề, một tay nâng cuốn sách khổng lồ và cười", "zh": "二十四岁的装订工，卷发，短袖，围着围裙，一只手托起一本巨大的书，笑着"},
+    "parts": {"hair": "33", "body": "13", "nose": "18", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["big-book", "apron"]
+  },
+  "la/lucida": {
+    "name": {"en": "Lūcida", "vi": "Lūcida", "zh": "Lūcida"},
+    "look": {"en": "a girl of 16 with a high black tail and a round lens before one eye, which looks very large", "vi": "cô gái 16 tuổi, tóc đen buộc cao, cầm thấu kính tròn trước một mắt, con mắt trông rất to", "zh": "十六岁的女孩，黑发高高扎起，把圆镜片放在一只眼睛前，那只眼睛显得特别大"},
+    "parts": {"hair": "47", "body": "14", "nose": "14", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["eye-lens"]
+  },
+  "la/mundus": {
+    "name": {"en": "Mundus", "vi": "Mundus", "zh": "Mundus"},
+    "look": {"en": "a student of 19 with wild curls, ink on his cheek, a robe and a piece of cheese in his hand", "vi": "sinh viên 19 tuổi, tóc xoăn rối, má dính mực, áo thụng, tay cầm miếng pho mát", "zh": "十九岁的学生，卷发蓬乱，脸上有墨水，穿长袍，手里拿着一块奶酪"},
+    "parts": {"hair": "40", "body": "robe", "nose": "19", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["ink", "cheese"]
+  },
+  "la/obscurus": {
+    "name": {"en": "Obscūrus", "vi": "Obscūrus", "zh": "Obscūrus"},
+    "look": {"en": "a lens maker of 58 with a small cap, a short grey beard, a dark cloak and an olive between two fingers", "vi": "thợ mài thấu kính 58 tuổi, đội mũ nhỏ, râu ngắn hoa râm, áo choàng sẫm màu, kẹp một quả ô liu giữa hai ngón tay", "zh": "五十八岁的磨镜匠，戴小帽子，灰白短胡子，披着深色斗篷，两指夹着一颗橄榄"},
+    "parts": {"hair": "35", "body": "cloak", "nose": "20", "brows": "09", "eyes": "05", "lips": "22", "beard": "02", "gesture": "okLongArm"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["cap-small", "olive", "lines"]
+  },
+  "la/promptus": {
+    "name": {"en": "Prōmptus", "vi": "Prōmptus", "zh": "Prōmptus"},
+    "look": {"en": "a map maker of 25 with ink on his cheek, a pen behind his ear and a rolled map", "vi": "người vẽ bản đồ 25 tuổi, má dính mực, cài bút bên tai, mang một cuộn bản đồ", "zh": "二十五岁的制图师，脸上有墨水，耳边别着笔，带着一卷地图"},
+    "parts": {"hair": "56", "body": "tunic-strap", "nose": "13", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["ink", "pencil-ear", "plan"]
+  },
+  "la/pura": {
+    "name": {"en": "Pūra", "vi": "Pūra", "zh": "Pūra"},
+    "look": {"en": "a landlady of 50 with black hair in a knot, rolled sleeves, an apron, a jug in each hand and an innocent look", "vi": "bà chủ quán 50 tuổi, tóc đen búi cao, xắn tay áo, đeo tạp dề, mỗi tay một bình rượu, vẻ mặt ngây thơ", "zh": "五十岁的女店主，黑发盘起，卷着袖子，围着围裙，两手各提一个酒壶，一脸无辜"},
+    "parts": {"hair": "29", "body": "13", "nose": "06", "brows": "12", "eyes": "05", "lips": "03"},
+    "own": ["apron", "jugs", "eye-lines", "cheeks"]
+  },
+  "la/serena": {
+    "name": {"en": "Serēna", "vi": "Serēna", "zh": "Serēna"},
+    "look": {"en": "an abbess of 55 with grey hair under a veil and both hands on her cheeks, worried and friendly", "vi": "nữ tu viện trưởng 55 tuổi, tóc hoa râm dưới khăn trùm, hai tay áp lên má, lo lắng mà thân thiện", "zh": "五十五岁的女修道院院长，头巾下是灰白头发，双手捧着脸，又担心又和气"},
+    "parts": {"hair": "04", "body": "robe", "nose": "17", "brows": "13", "eyes": "05", "lips": "18"},
+    "light": true,
+    "own": ["veil", "hands-cheeks", "lines"]
+  },
+  "la/serus": {
+    "name": {"en": "Sērus", "vi": "Sērus", "zh": "Sērus"},
+    "look": {"en": "a clerk of 28 with thick black hair, a spot of ink on his cheek and a folded letter, out of breath", "vi": "thư ký 28 tuổi, tóc đen dày, má dính mực, cầm một lá thư gấp, thở không ra hơi", "zh": "二十八岁的抄写员，黑发浓密，脸上有墨水，拿着一封折好的信，上气不接下气"},
+    "parts": {"hair": "17", "body": "tunic-strap", "nose": "18", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["letter", "ink"]
+  },
+  "la/simplex": {
+    "name": {"en": "Simplex", "vi": "Simplex", "zh": "Simplex"},
+    "look": {"en": "a man of 60 in a long white wig and a coat, who counts on the fingers of both hands and is happy", "vi": "người đàn ông 60 tuổi, đội tóc giả trắng dài, mặc áo khoác, xoè hai bàn tay để đếm, vẻ vui sướng", "zh": "六十岁的男人，戴白色长假发，穿外套，张开双手数着手指，很开心"},
+    "parts": {"hair": "wig-long", "body": "09", "nose": "10", "brows": "12", "eyes": "05", "lips": "25", "gesture": "waveLongArms"},
+    "own": ["lines"]
+  },
+  "la/sobrius": {
+    "name": {"en": "Sōbrius", "vi": "Sōbrius", "zh": "Sōbrius"},
+    "look": {"en": "a student of 22 with a shaved crown, a dark cloak and a lyre on his back", "vi": "sinh viên 22 tuổi, cạo đỉnh đầu, khoác áo choàng sẫm màu, đeo đàn lia sau lưng", "zh": "二十二岁的学生，头顶剃光，披着深色斗篷，背着一把里拉琴"},
+    "parts": {"hair": "tonsure", "body": "cloak", "nose": "02", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["lyre"]
+  },
+  "la/surdus": {
+    "name": {"en": "Surdus", "vi": "Surdus", "zh": "Surdus"},
+    "look": {"en": "an innkeeper of 55 with grey hair, very large ears, an apron and raised eyebrows, who hears every number", "vi": "chủ quán trọ 55 tuổi, tóc hoa râm, tai rất to, đeo tạp dề, nhướng mày, con số nào cũng nghe thấy", "zh": "五十五岁的客栈老板，灰白头发，耳朵很大，围着围裙，扬着眉毛，每个数字都听得见"},
+    "parts": {"hair": "38", "body": "tunic", "nose": "20", "brows": "01", "eyes": "05", "lips": "23"},
+    "light": true,
+    "own": ["ears-big", "apron", "eye-lines"]
+  },
+  "la/sedula": {
+    "name": {"en": "Sēdula", "vi": "Sēdula", "zh": "Sēdula"},
+    "look": {"en": "a woman of 47 in a linen cap, with a pile of paper on her arm and a very small smile, who reads what she carries", "vi": "người phụ nữ 47 tuổi, đội mũ vải lanh, ôm chồng giấy, mỉm cười rất khẽ, mang giấy nào là đọc giấy ấy", "zh": "四十七岁的女人，戴亚麻布帽，抱着一叠纸，微微一笑，搬什么就读什么"},
+    "parts": {"hair": "30", "body": "21", "nose": "05", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["linen-cap", "paper-pile", "eye-lines"]
+  },
+  "la/prima": {
+    "name": {"en": "Prīma", "vi": "Prīma", "zh": "Prīma"},
+    "look": {"en": "a woman of 29 in a work coat, with a high black tail and a small brush behind her ear, out of breath", "vi": "người phụ nữ 29 tuổi, áo khoác làm việc, tóc đen buộc cao, cài cọ nhỏ bên tai, thở không ra hơi", "zh": "二十九岁的女人，穿工作服，黑发高高扎起，耳边别着小刷子，上气不接下气"},
+    "parts": {"hair": "47", "body": "16", "nose": "14", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["brush-ear"]
+  },
+  "la/ultimus": {
+    "name": {"en": "Ultimus", "vi": "Ultimus", "zh": "Ultimus"},
+    "look": {"en": "a night guard of 66 with a uniform cap, a grey moustache, a bunch of keys and a warm drink, kind and tired", "vi": "bác gác đêm 66 tuổi, đội mũ đồng phục, ria mép bạc, đeo chùm chìa khoá, cầm cốc nước nóng, hiền và mệt", "zh": "六十六岁的夜班保安，戴制服帽，灰白胡子，带着一串钥匙，端着热饮，和善而疲倦"},
+    "parts": {"hair": "18", "body": "14", "nose": "20", "brows": "12", "eyes": "04", "lips": "22", "beard": "10"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["station-cap", "keys", "mug", "lines"]
+  },
   "sjn/nora": {
     "name": {"en": "Nora", "vi": "Nora", "zh": "Nora"},
     "look": {"en": "a woman with long black hair and a scarf", "vi": "người phụ nữ tóc đen dài, quàng khăn", "zh": "黑色长发的女人，围着围巾"},
@@ -2111,6 +2282,45 @@
     "name": {"en": "the tourist", "vi": "cô khách du lịch", "zh": "女游客"},
     "look": {"en": "a woman of 24 with long black hair with a band, a backpack and a telephone in her hand, who is delighted with all she sees", "vi": "cô gái 24 tuổi, tóc đen dài cài băng đô, đeo ba lô, cầm điện thoại, thấy gì cũng thích", "zh": "二十四岁的年轻女人，黑色长发，系着发带，背着背包，手里拿着电话，看到什么都高兴"},
     "parts": {"hair": "46", "body": "01", "nose": "03", "brows": "12", "eyes": "05", "lips": "25", "gesture": "handPhone"}
+  },
+  "ko/seonjang": {
+    "name": {"en": "the captain of the freighter", "vi": "thuyền trưởng tàu hàng", "zh": "货轮船长"},
+    "look": {"en": "a man of 55 with a captain's cap, grey hair and a dark uniform jacket with buttons, who waves back", "vi": "người đàn ông 55 tuổi, đội mũ thuyền trưởng, tóc hoa râm, áo đồng phục sẫm màu có khuy, vẫy tay chào lại", "zh": "五十五岁的男人，戴船长帽，灰白头发，穿带扣子的深色制服，挥手回应"},
+    "parts": {"hair": "15", "body": "08", "nose": "19", "brows": "12", "eyes": "05", "lips": "25", "gesture": "waveLongArm"},
+    "light": true,
+    "own": ["station-cap", "buttons", "eye-lines"]
+  },
+  "ko/cha": {
+    "name": {"en": "Researcher Cha", "vi": "nghiên cứu viên Cha", "zh": "车研究员"},
+    "look": {"en": "a woman of 35 with long dark hair, glasses and a white coat, who holds a strip of old film", "vi": "người phụ nữ 35 tuổi, tóc đen dài, đeo kính, mặc áo blouse trắng, giơ một dải phim cũ", "zh": "三十五岁的女人，深色长发，戴眼镜，穿白大褂，手里拿着一条旧胶片"},
+    "parts": {"hair": "23", "body": "16", "nose": "03", "brows": "12", "eyes": "04", "lips": "14", "glasses": "08", "gesture": "okLongArm"},
+    "own": ["film-strip"]
+  },
+  "ko/chunja": {
+    "name": {"en": "Chunja", "vi": "bà Chunja", "zh": "春子奶奶"},
+    "look": {"en": "a diver of 81 in a black diving suit, with her goggles on her forehead and a bunch of seaweed", "vi": "bà lặn biển 81 tuổi, mặc bộ đồ lặn đen, kính lặn đẩy lên trán, cầm một bó rong biển", "zh": "八十一岁的海女，穿黑色潜水服，潜水镜推在额头上，拿着一把海带"},
+    "parts": {"hair": "diving", "body": "08", "nose": "17", "brows": "12", "eyes": "04", "lips": "22"},
+    "own": ["seaweed", "lines", "eye-lines"]
+  },
+  "ko/oh": {
+    "name": {"en": "the sign language interpreter", "vi": "cô phiên dịch ngôn ngữ ký hiệu", "zh": "手语翻译"},
+    "look": {"en": "a woman of 45 with dark hair to her shoulders, earrings and black clothes, who speaks with both hands up", "vi": "người phụ nữ 45 tuổi, tóc đen ngang vai, đeo khuyên tai, mặc đồ đen, vừa nói vừa giơ hai tay", "zh": "四十五岁的女人，深色头发及肩，戴耳环，穿黑衣服，举着双手说话"},
+    "parts": {"hair": "02", "body": "08", "nose": "16", "brows": "12", "eyes": "05", "lips": "25", "gesture": "waveLongArms"},
+    "own": ["earrings"]
+  },
+  "ko/yeok": {
+    "name": {"en": "the station worker", "vi": "cô nhân viên nhà ga", "zh": "车站工作人员"},
+    "look": {"en": "a woman of 52 with a uniform cap, black hair in a bun, a light jacket and a bunch of keys, who works at night", "vi": "người phụ nữ 52 tuổi, đội mũ đồng phục, tóc đen búi sau gáy, áo khoác sáng màu, cầm chùm chìa khoá, làm ca đêm", "zh": "五十二岁的女人，戴制服帽，黑发在脑后盘成髻，穿浅色外套，拿着一串钥匙，上夜班"},
+    "parts": {"hair": "30", "body": "16", "nose": "05", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["station-cap", "keys", "eye-lines"]
+  },
+  "ko/kang": {
+    "name": {"en": "Mr Kang", "vi": "ông Kang", "zh": "姜先生"},
+    "look": {"en": "a man of 84 with a black hat, a white moustache, a bow tie and a light jacket, who stands very straight", "vi": "ông cụ 84 tuổi, đội mũ phớt đen, ria mép bạc, đeo nơ bướm, mặc áo khoác sáng màu, đứng rất thẳng", "zh": "八十四岁的男人，戴黑色礼帽，留着白胡子，系领结，穿浅色外套，站得笔直"},
+    "parts": {"hair": "35", "body": "16", "nose": "10", "brows": "08", "eyes": "05", "lips": "22", "beard": "07"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["fedora", "bow-tie", "lines"]
   },
   "es/ha": {
     "name": {"en": "Hà", "vi": "Hà", "zh": "Hà"},
@@ -2459,6 +2669,38 @@
     "parts": {"hair": "30", "body": "14", "nose": "16", "brows": "12", "eyes": "05", "lips": "25", "gesture": "okLongArm"},
     "own": ["chalk"]
   },
+  "es/inma": {
+    "name": {"en": "Inma Lasheras", "vi": "Inma Lasheras", "zh": "Inma Lasheras"},
+    "look": {"en": "a woman of 57 with short grey hair, glasses on a cord, a pen behind her ear and strong eyebrows, who corrects everybody", "vi": "người phụ nữ 57 tuổi, tóc hoa râm ngắn, kính có dây đeo, cài bút bên tai, lông mày đậm, ai cũng sửa lỗi cho", "zh": "五十七岁的女人，灰白短发，眼镜带着绳子，耳边别着笔，眉毛很浓，谁说错都要纠正"},
+    "parts": {"hair": "11", "body": "08", "nose": "05", "brows": "08", "eyes": "05", "lips": "23", "glasses": "03"},
+    "light": true,
+    "own": ["cord", "pencil-ear", "eye-lines"]
+  },
+  "es/delfina": {
+    "name": {"en": "Delfina Brusco", "vi": "Delfina Brusco", "zh": "Delfina Brusco"},
+    "look": {"en": "a woman of 44 with long dark hair, a striped scarf and a pencil behind her ear, with one corner of her mouth up", "vi": "người phụ nữ 44 tuổi, tóc đen dài, quàng khăn sọc, cài bút chì bên tai, nhếch một bên mép", "zh": "四十四岁的女人，深色长发，围着条纹围巾，耳边别着铅笔，一边嘴角翘起"},
+    "parts": {"hair": "23", "body": "09", "nose": "16", "brows": "12", "eyes": "05", "lips": "24"},
+    "own": ["scarf-striped", "pencil-ear"]
+  },
+  "es/wilber": {
+    "name": {"en": "Wilber Huanca", "vi": "Wilber Huanca", "zh": "Wilber Huanca"},
+    "look": {"en": "a man of 39 with smooth black hair, a white shirt, a dark tie and a thick folder, with calm eyes", "vi": "người đàn ông 39 tuổi, tóc đen mượt, sơ mi trắng, cà vạt sẫm màu, cầm cặp hồ sơ dày, mắt điềm tĩnh", "zh": "三十九岁的男人，黑发整齐，白衬衫，深色领带，拿着厚厚的文件夹，眼神平静"},
+    "parts": {"hair": "25", "body": "20", "nose": "19", "brows": "12", "eyes": "05", "lips": "21"},
+    "own": ["folder"]
+  },
+  "es/evaristo": {
+    "name": {"en": "Don Evaristo", "vi": "Don Evaristo", "zh": "Don Evaristo"},
+    "look": {"en": "a man of 67 with white hair, round glasses, an open cardigan and a small watering can, with a kind smile", "vi": "người đàn ông 67 tuổi, tóc bạc, kính tròn, áo len mở, cầm bình tưới nhỏ, cười hiền", "zh": "六十七岁的男人，白发，戴圆眼镜，敞着开衫，拿着小洒水壶，笑得很和善"},
+    "parts": {"hair": "54", "body": "09", "nose": "17", "brows": "12", "eyes": "05", "lips": "22", "glasses": "11"},
+    "light": true,
+    "own": ["watering-can", "lines"]
+  },
+  "es/pardo": {
+    "name": {"en": "Licenciada Pardo", "vi": "Licenciada Pardo", "zh": "Licenciada Pardo"},
+    "look": {"en": "a woman of 49 with dark hair to her shoulders, a dark jacket with a pin and a telephone, with a polite smile", "vi": "người phụ nữ 49 tuổi, tóc đen ngang vai, áo khoác sẫm màu cài trâm, cầm điện thoại, cười lịch sự", "zh": "四十九岁的女人，深色头发及肩，深色外套上别着胸针，拿着电话，礼貌地微笑"},
+    "parts": {"hair": "02", "body": "17", "nose": "16", "brows": "12", "eyes": "05", "lips": "22", "gesture": "handPhone"},
+    "own": ["brooch", "eye-lines"]
+  },
   "all/cat": {
     "name": {"en": "a cat", "vi": "một con mèo", "zh": "猫"},
     "look": {"en": "a white cat with black ears and a black spot", "vi": "con mèo trắng, tai đen, có đốm đen", "zh": "一只白猫，黑耳朵，身上有黑斑"}
@@ -2705,6 +2947,23 @@
     "parts": {"hair": "54", "body": "25", "nose": "10", "brows": "12", "eyes": "05", "lips": "22"},
     "light": true,
     "own": ["notebook", "eye-lines"]
+  },
+  "fr/archiviste": {
+    "name": {"en": "the archivist", "vi": "bà lưu trữ viên", "zh": "档案管理员"},
+    "look": {"en": "a woman of 47 with dark hair to her shoulders, glasses on a chain, a patterned blouse and a folder, who speaks very low", "vi": "người phụ nữ 47 tuổi, tóc sẫm ngang vai, kính có dây đeo, áo hoa văn, cầm cặp hồ sơ, nói rất khẽ", "zh": "四十七岁的女人，深色头发及肩，眼镜带着链子，穿有花纹的衬衫，拿着文件夹，说话很轻"},
+    "parts": {"hair": "02", "body": "22", "nose": "05", "brows": "12", "eyes": "05", "lips": "22", "glasses": "03"},
+    "own": ["glasses-chain", "folder", "eye-lines"]
+  },
+  "fr/serge": {
+    "name": {"en": "Serge", "vi": "Serge", "zh": "Serge"},
+    "look": {"en": "a man of 41 with short black curls, a moustache, a patterned shirt and a telephone, who tells what the audience said", "vi": "người đàn ông 41 tuổi, tóc đen xoăn ngắn, ria mép, áo hoa văn, cầm điện thoại, kể lại khán giả đã nói gì", "zh": "四十一岁的男人，黑色短卷发，留着胡子，穿花纹衬衫，拿着电话，讲观众都说了什么"},
+    "parts": {"hair": "34", "body": "22", "nose": "20", "brows": "01", "eyes": "05", "lips": "25", "gesture": "handPhone", "beard": "07"}
+  },
+  "fr/vidal": {
+    "name": {"en": "Monsieur Vidal", "vi": "Monsieur Vidal", "zh": "Monsieur Vidal"},
+    "look": {"en": "a man of 48 with dark hair, a thin moustache and a telephone, beside a very high pile of files", "vi": "người đàn ông 48 tuổi, tóc sẫm màu, ria mép mảnh, cầm điện thoại, bên chồng hồ sơ cao ngất", "zh": "四十八岁的男人，深色头发，留着细细的小胡子，拿着电话，旁边堆着高高的文件"},
+    "parts": {"hair": "18", "body": "09", "nose": "18", "brows": "08", "eyes": "05", "lips": "24", "beard": "07", "gesture": "handPhone"},
+    "own": ["file-piles", "eye-lines"]
   },
   "it/wen": {
     "name": {"en": "Wen", "vi": "Wen", "zh": "Wen"},
@@ -3221,6 +3480,64 @@
     "parts": {"hair": "30", "body": "21", "nose": "05", "brows": "07", "eyes": "05", "lips": "22"},
     "own": ["handbag", "lines", "eye-lines"]
   },
+  "pt/gisele": {
+    "name": {"en": "Gisele", "vi": "Gisele", "zh": "Gisele"},
+    "look": {"en": "a woman of 41 with short hair, a white coat over a striped jumper and a soft brush behind her ear, with a strict look", "vi": "người phụ nữ 41 tuổi, tóc ngắn, áo blouse trắng khoác ngoài áo len sọc, cài cọ mềm bên tai, vẻ nghiêm khắc", "zh": "四十一岁的女人，短发，条纹毛衣外面穿白大褂，耳边别着软毛刷，神情严肃"},
+    "parts": {"hair": "04", "body": "16", "nose": "05", "brows": "08", "eyes": "05", "lips": "24"},
+    "own": ["stripes", "brush-ear"]
+  },
+  "pt/gilvan": {
+    "name": {"en": "Gilvan", "vi": "Gilvan", "zh": "Gilvan"},
+    "look": {"en": "a journalist of 50 with short curls, a dark beard, a pencil behind his ear and a notebook", "vi": "nhà báo 50 tuổi, tóc xoăn ngắn, râu quai nón đen, cài bút chì bên tai, cầm sổ tay", "zh": "五十岁的记者，短卷发，深色络腮胡，耳边别着铅笔，拿着笔记本"},
+    "parts": {"hair": "31", "body": "14", "nose": "19", "brows": "01", "eyes": "05", "lips": "14", "beard": "02"},
+    "own": ["notebook", "pencil-ear"]
+  },
+  "pt/ivete": {
+    "name": {"en": "Ivete", "vi": "Ivete", "zh": "Ivete"},
+    "look": {"en": "a librarian of 52 with short grey curls and round glasses on a chain, who holds a strip of film to the light", "vi": "thủ thư 52 tuổi, tóc hoa râm xoăn ngắn, kính tròn có dây đeo, giơ một dải phim lên ánh sáng", "zh": "五十二岁的图书管理员，灰白短卷发，圆眼镜带着链子，把一条胶片举到光下看"},
+    "parts": {"hair": "22", "body": "21", "nose": "20", "brows": "12", "eyes": "05", "lips": "21", "glasses": "11", "gesture": "okLongArm"},
+    "light": true,
+    "own": ["glasses-chain", "film-strip", "eye-lines"]
+  },
+  "pt/orlando": {
+    "name": {"en": "Seu Orlando", "vi": "Seu Orlando", "zh": "Seu Orlando"},
+    "look": {"en": "a man of 87 with thin white hair and an old shirt, with a bowl, a spoon and a straw hat, who doesn't smile", "vi": "cụ ông 87 tuổi, tóc bạc thưa, áo sơ mi cũ, có bát canh, chiếc thìa và mũ rơm, không cười", "zh": "八十七岁的老人，白发稀疏，穿旧衬衫，带着一只碗、一把勺子和一顶草帽，不笑"},
+    "parts": {"hair": "13", "body": "21", "nose": "17", "brows": "12", "eyes": "04", "lips": "21"},
+    "light": true,
+    "own": ["straw-hat", "bowl-spoon", "lines"]
+  },
+  "pt/taina": {
+    "name": {"en": "Tainá", "vi": "Tainá", "zh": "Tainá"},
+    "look": {"en": "an actress of 28 with long black hair, large sunglasses on her head and a closed umbrella, with a dramatic look", "vi": "nữ diễn viên 28 tuổi, tóc đen dài, kính râm to gài trên đầu, cầm chiếc ô gập, vẻ mặt đầy kịch tính", "zh": "二十八岁的女演员，黑色长发，头上架着大墨镜，拿着一把收起的伞，表情很有戏"},
+    "parts": {"hair": "46", "body": "21", "nose": "16", "brows": "07", "eyes": "05", "lips": "25"},
+    "own": ["sunglasses-up", "umbrella"]
+  },
+  "pt/augusto": {
+    "name": {"en": "Seu Augusto", "vi": "Seu Augusto", "zh": "Seu Augusto"},
+    "look": {"en": "a bald man of 88 with a scarf and a cane, who asks each evening for the end of the story", "vi": "cụ ông 88 tuổi, đầu hói, quàng khăn, chống gậy, tối nào cũng hỏi đoạn kết của câu chuyện", "zh": "八十八岁的秃头老人，围着围巾，拄着拐杖，每天晚上都问故事的结局"},
+    "parts": {"hair": "bald", "body": "12", "nose": "12", "brows": "13", "eyes": "04", "lips": "14"},
+    "own": ["stick", "lines", "eye-lines"]
+  },
+  "pt/amelia": {
+    "name": {"en": "Dona Amélia", "vi": "Dona Amélia", "zh": "Dona Amélia"},
+    "look": {"en": "a woman of 89 with white hair pinned up, round glasses, a brooch and a letter, who writes as in old times", "vi": "cụ bà 89 tuổi, tóc bạc búi cao, kính tròn, cài trâm ngực, cầm lá thư, viết văn theo lối xưa", "zh": "八十九岁的老太太，白发高高盘起，戴圆眼镜，别着胸针，拿着一封信，写信还像从前一样"},
+    "parts": {"hair": "57", "body": "09", "nose": "17", "brows": "09", "eyes": "05", "lips": "21", "glasses": "11"},
+    "light": true,
+    "own": ["brooch", "letter", "lines"]
+  },
+  "pt/joana": {
+    "name": {"en": "Dona Joana", "vi": "Dona Joana", "zh": "Dona Joana"},
+    "look": {"en": "a writer of 85 with a striped head wrap, glasses, an earring, a flowered dress and a sheet of her story", "vi": "nhà văn 85 tuổi, quấn khăn sọc trên đầu, đeo kính và khuyên tai, váy hoa, cầm một trang truyện của mình", "zh": "八十五岁的女作家，裹着条纹头巾，戴眼镜和耳环，穿花裙子，拿着一页自己写的故事"},
+    "parts": {"hair": "headwrap", "body": "15", "nose": "20", "brows": "12", "eyes": "05", "lips": "25", "glasses": "08"},
+    "own": ["earrings", "sheet", "lines"]
+  },
+  "pt/mirtes": {
+    "name": {"en": "Dona Mirtes", "vi": "Dona Mirtes", "zh": "Dona Mirtes"},
+    "look": {"en": "a woman of 90 with white curls, a knitted jumper and a cup of coffee, who has waited 63 years for an answer", "vi": "cụ bà 90 tuổi, tóc bạc xoăn, áo len đan, cầm cốc cà phê, đợi một câu trả lời đã 63 năm", "zh": "九十岁的老太太，白色卷发，穿针织毛衣，端着一杯咖啡，为一个答案等了六十三年"},
+    "parts": {"hair": "09", "body": "14", "nose": "05", "brows": "12", "eyes": "04", "lips": "22"},
+    "light": true,
+    "own": ["knit", "mug", "lines"]
+  },
   "de/mai": {
     "name": {"en": "Mai", "vi": "Mai", "zh": "Mai"},
     "look": {"en": "a woman of about 24 with a short black ponytail, a shirt and a white apron, who smiles a little", "vi": "cô gái khoảng 24 tuổi, tóc đen buộc đuôi ngựa ngắn, mặc áo sơ mi và tạp dề trắng, cười nhẹ nhàng", "zh": "二十四岁左右的女人，黑发扎成短马尾，穿衬衫，围着白围裙，微微笑着"},
@@ -3421,6 +3738,19 @@
     "parts": {"hair": "30", "body": "12", "nose": "16", "brows": "12", "eyes": "05", "lips": "22"},
     "own": ["handbag", "eye-lines"]
   },
+  "de/esser": {
+    "name": {"en": "Herr Esser", "vi": "Herr Esser", "zh": "Herr Esser"},
+    "look": {"en": "a man of 51 with dark hair, glasses, a moustache, a tie and a letter that he answers on the same day", "vi": "người đàn ông 51 tuổi, tóc sẫm màu, đeo kính, có ria mép, thắt cà vạt, cầm lá thư sẽ trả lời ngay trong ngày", "zh": "五十一岁的男人，深色头发，戴眼镜，留着小胡子，打领带，拿着一封当天就会回的信"},
+    "parts": {"hair": "13", "body": "20", "nose": "19", "brows": "05", "eyes": "05", "lips": "22", "glasses": "08", "beard": "07"},
+    "own": ["letter", "eye-lines"]
+  },
+  "de/petersen": {
+    "name": {"en": "Frau Petersen", "vi": "Frau Petersen", "zh": "Frau Petersen"},
+    "look": {"en": "a woman of 46 with light hair under a hard hat, a work jacket, a rope and a small hammer, who looks after old trees", "vi": "người phụ nữ 46 tuổi, tóc sáng màu dưới mũ bảo hộ, áo khoác lao động, quàng dây thừng, cầm chiếc búa nhỏ, chuyên chăm sóc cây già", "zh": "四十六岁的女人，安全帽下露出浅色头发，穿工作外套，挎着绳子，拿着一把小锤子，专门照看老树"},
+    "parts": {"hair": "47", "body": "07", "nose": "05", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["hard-hat", "rope", "hammer", "eye-lines"]
+  },
   "hi/tara": {
     "name": {"en": "तारा", "vi": "तारा Tara", "zh": "तारा（塔拉）"},
     "look": {"en": "a woman of about 22 with short dark curls and a hooded jumper with a stain of paint, who points and is very sure", "vi": "cô gái khoảng 22 tuổi, tóc sẫm màu xoăn ngắn, mặc áo có mũ dính sơn, giơ ngón tay, rất tự tin", "zh": "二十二岁左右的女人，深色短卷发，穿沾了颜料的连帽衫，竖着手指，很有把握的样子"},
@@ -3583,6 +3913,33 @@
     "parts": {"hair": "10", "body": "07", "nose": "06", "brows": "13", "eyes": "05", "lips": "14", "gesture": "handPhone"},
     "own": ["earrings", "eye-lines"]
   },
+  "hi/madam": {
+    "name": {"en": "Madam", "vi": "bà trưởng phòng", "zh": "女主任"},
+    "look": {"en": "the head of the office, 34, with dark hair tied back, glasses, a sari and a folder, quick, fair and tired", "vi": "trưởng phòng 34 tuổi, tóc đen buộc sau gáy, đeo kính, mặc sari, cầm cặp hồ sơ, nhanh nhẹn, công bằng và mệt mỏi", "zh": "三十四岁的办公室主任，黑发扎在脑后，戴眼镜，穿纱丽，拿着文件夹，利落、公正，也有点累"},
+    "parts": {"hair": "39", "body": "21", "nose": "16", "brows": "12", "eyes": "05", "lips": "23", "glasses": "08"},
+    "own": ["sari", "folder"]
+  },
+  "hi/babu": {
+    "name": {"en": "the head clerk", "vi": "ông thư ký trưởng", "zh": "老文书"},
+    "look": {"en": "a clerk of 59 with grey hair, glasses, a knitted jumper and an old register under his hand", "vi": "thư ký 59 tuổi, tóc hoa râm, đeo kính, áo len đan, ôm cuốn sổ cái cũ", "zh": "五十九岁的文书，灰白头发，戴眼镜，穿针织毛衣，抱着一本旧登记簿"},
+    "parts": {"hair": "06", "body": "14", "nose": "19", "brows": "12", "eyes": "04", "lips": "21", "glasses": "03"},
+    "light": true,
+    "own": ["knit", "register", "eye-lines"]
+  },
+  "hi/vakil": {
+    "name": {"en": "the lawyer", "vi": "ông luật sư", "zh": "律师"},
+    "look": {"en": "a lawyer of 62 with grey hair, a moustache, round glasses, a black coat with white bands and a typewriter", "vi": "luật sư 62 tuổi, tóc hoa râm, ria mép, kính tròn, áo khoác đen có dải cổ trắng, ngồi trước máy đánh chữ", "zh": "六十二岁的律师，灰白头发，留着胡子，戴圆眼镜，黑外套配白色领带片，面前放着打字机"},
+    "parts": {"hair": "38", "body": "17", "nose": "12", "brows": "08", "eyes": "05", "lips": "23", "glasses": "11", "beard": "10"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["bands", "typewriter", "eye-lines"]
+  },
+  "hi/reporter": {
+    "name": {"en": "the reporter", "vi": "cô phóng viên", "zh": "女记者"},
+    "look": {"en": "a reporter of 28 with a high black tail, earrings, an open jacket and a microphone", "vi": "nữ phóng viên 28 tuổi, tóc đen buộc cao, đeo khuyên tai, áo khoác mở, cầm micro", "zh": "二十八岁的女记者，黑发高高扎起，戴耳环，敞着外套，拿着话筒"},
+    "parts": {"hair": "47", "body": "10", "nose": "06", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["microphone", "earrings"]
+  },
   "km/dara": {
     "name": {"en": "Dara", "vi": "Dara", "zh": "Dara"},
     "look": {"en": "a man of 19 with untidy black hair, a T-shirt and a banana, who has a plan", "vi": "chàng trai 19 tuổi, tóc đen bù xù, mặc áo thun, cầm quả chuối, đã có kế hoạch", "zh": "十九岁的年轻男人，头发乱蓬蓬的，穿T恤，拿着香蕉，心里有个计划"},
@@ -3638,5 +3995,344 @@
     "look": {"en": "a man of 45 with black hair combed back, round glasses, a white coat, a stethoscope and a notebook, calm and tired", "vi": "người đàn ông 45 tuổi, tóc đen chải ngược, đeo kính tròn, áo blouse trắng, ống nghe, cầm cuốn sổ nhỏ, điềm tĩnh và mệt mỏi", "zh": "四十五岁的男人，黑发向后梳，戴圆眼镜，穿白大褂，挂着听诊器，拿着小本子，平静而疲倦"},
     "parts": {"hair": "18", "body": "16", "nose": "12", "brows": "12", "eyes": "04", "lips": "21", "glasses": "11"},
     "own": ["stethoscope", "notebook", "eye-lines"]
+  },
+  "de/franziska": {
+    "name": {"en": "Franziska", "vi": "Franziska", "zh": "Franziska"},
+    "look": {"en": "a woman of 28 from Munich with dark hair to the chin and a paper bag from the bakery, who asks with a smile what nobody asks", "vi": "người phụ nữ 28 tuổi ở Munich, tóc sẫm dài đến cằm, cầm túi giấy của tiệm bánh, mỉm cười hỏi điều không ai hỏi", "zh": "二十八岁的慕尼黑女人，深色齐下巴头发，拿着面包店的纸袋，微笑着问别人都不问的问题"},
+    "parts": {"hair": "58", "body": "10", "nose": "16", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["paper-bag"]
+  },
+  "de/muerbmann": {
+    "name": {"en": "Herr Mürbmann", "vi": "ông Mürbmann", "zh": "Mürbmann先生"},
+    "look": {"en": "a man of 60 with short grey hair, a dark tie and a business card, polite, quick and often right", "vi": "người đàn ông 60 tuổi, tóc hoa râm ngắn, thắt cà vạt sẫm màu, đưa danh thiếp, lịch sự, nhanh nhẹn và thường là đúng", "zh": "六十岁的男人，灰白短发，系深色领带，递出名片，礼貌、利落，而且常常是对的"},
+    "parts": {"hair": "49", "body": "20", "nose": "12", "brows": "08", "eyes": "05", "lips": "23"},
+    "light": true,
+    "own": ["card", "lines"]
+  },
+  "en/caller": {
+    "name": {"en": "the caller", "vi": "người gọi điện", "zh": "打电话的读者"},
+    "look": {"en": "a man of 75 with grey hair, a flat cap and glasses, who holds the receiver of an old telephone to his ear, strict and glad of the call", "vi": "người đàn ông 75 tuổi, tóc hoa râm, đội mũ lưỡi trai dẹt, đeo kính, áp ống nghe điện thoại kiểu cũ vào tai, nghiêm khắc mà vui vì được gọi", "zh": "七十五岁的男人，头发灰白，戴鸭舌帽和眼镜，把老式电话的听筒贴在耳边，神情严格，却很高兴能打这个电话"},
+    "parts": {"hair": "55", "body": "08", "nose": "20", "brows": "08", "eyes": "05", "lips": "23", "glasses": "08"},
+    "light": true,
+    "own": ["flat-cap", "receiver", "lines"]
+  },
+  "eo/libertad": {
+    "name": {"en": "Libertad", "vi": "Libertad", "zh": "Libertad"},
+    "look": {"en": "a woman of 47 from Buenos Aires with dark curly hair, the headset of an interpreter and a scarf, who speaks with both hands and laughs", "vi": "người phụ nữ 47 tuổi ở Buenos Aires, tóc xoăn sẫm màu, đeo tai nghe của phiên dịch viên, quàng khăn, nói bằng cả hai tay và cười", "zh": "四十七岁的布宜诺斯艾利斯女人，深色卷发，戴着口译员的耳机，系着围巾，说话时挥动双手，还笑着"},
+    "parts": {"hair": "20", "body": "21", "nose": "17", "brows": "12", "eyes": "05", "lips": "14", "gesture": "waveLongArms"},
+    "own": ["headset", "neck-scarf", "eye-lines"]
+  },
+  "es/jacinta": {
+    "name": {"en": "Jacinta Olmedo", "vi": "Jacinta Olmedo", "zh": "Jacinta Olmedo"},
+    "look": {"en": "a woman of 27 with dark hair in a plait, dust on her blouse and an old book in a towel, who only wanted to empty an attic", "vi": "người phụ nữ 27 tuổi, tóc sẫm tết bím, áo dính bụi, ôm quyển sách cũ bọc trong khăn tắm, vốn chỉ định dọn gác xép", "zh": "二十七岁的女人，深色头发编成辫子，衬衫上有灰尘，抱着一本用毛巾包着的旧书，她本来只想清空阁楼"},
+    "parts": {"hair": "24", "body": "21", "nose": "13", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["plait", "dust", "book-cloth"]
+  },
+  "es/chelo": {
+    "name": {"en": "Doña Chelo", "vi": "bà Chelo", "zh": "Chelo老太太"},
+    "look": {"en": "a woman of 81 with white hair set in waves and a dark shawl, a hand on her cheek, with proud eyes", "vi": "người phụ nữ 81 tuổi, tóc bạc uốn sóng, khoác khăn choàng sẫm màu, một tay áp má, ánh mắt tự hào", "zh": "八十一岁的女人，白发做成波浪，披着深色披肩，一只手贴着脸，眼神骄傲"},
+    "parts": {"hair": "43", "body": "21", "nose": "20", "brows": "08", "eyes": "05", "lips": "23"},
+    "light": true,
+    "own": ["shawl", "hand-cheek", "lines"]
+  },
+  "es/librero": {
+    "name": {"en": "the bookseller", "vi": "người bán sách cũ", "zh": "卖旧书的人"},
+    "look": {"en": "a man of 55 with a grey moustache, glasses pushed up on his forehead, a dark cardigan with chalk on the sleeve and a pile of old books", "vi": "người đàn ông 55 tuổi, ria hoa râm, kính đẩy lên trán, áo len khoác sẫm màu dính phấn ở tay áo, ôm chồng sách cũ", "zh": "五十五岁的男人，灰白小胡子，眼镜推到额头上，穿深色开衫，袖子上有粉笔灰，抱着一摞旧书"},
+    "parts": {"hair": "21", "body": "08", "nose": "19", "brows": "10", "eyes": "05", "lips": "17", "beard": "03"},
+    "lightBeard": true,
+    "own": ["glasses-up", "chalk-sleeve", "notebooks", "eye-lines"]
+  },
+  "es/ruben": {
+    "name": {"en": "Rubén", "vi": "Rubén", "zh": "Rubén"},
+    "look": {"en": "a man of 72 with white curly hair, deep lines in his face, a shirt with short sleeves and a tuning fork, with a quiet smile", "vi": "người đàn ông 72 tuổi, tóc bạc xoăn, mặt nhiều nếp nhăn sâu, áo ngắn tay, cầm âm thoa, nụ cười lặng lẽ", "zh": "七十二岁的男人，白色卷发，脸上皱纹很深，穿短袖衬衫，拿着音叉，笑得很安静"},
+    "parts": {"hair": "31", "body": "13", "nose": "19", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["tuning-fork", "lines", "eye-lines"]
+  },
+  "es/nieves": {
+    "name": {"en": "Nieves", "vi": "Nieves", "zh": "Nieves"},
+    "look": {"en": "a woman of 76 with short silver hair, big sunglasses on her head, a bright scarf and car keys, with a wide laugh", "vi": "người phụ nữ 76 tuổi, tóc bạc ngắn, kính râm to gài trên đầu, khăn quàng nổi bật, cầm chìa khóa xe, cười rất tươi", "zh": "七十六岁的女人，银色短发，头上架着大墨镜，围着鲜艳的围巾，拿着车钥匙，开怀大笑"},
+    "parts": {"hair": "04", "body": "21", "nose": "16", "brows": "12", "eyes": "05", "lips": "14"},
+    "light": true,
+    "own": ["sunglasses-up", "neck-scarf", "keys", "lines"]
+  },
+  "es/goyo": {
+    "name": {"en": "Goyo Lasheras", "vi": "Goyo Lasheras", "zh": "Goyo Lasheras"},
+    "look": {"en": "a man of 60 with a grey beard, strong eyebrows like his sister Inma, a kitchen cloth over his shoulder and a spoon in his hand", "vi": "người đàn ông 60 tuổi, râu hoa râm, lông mày đậm giống em gái Inma, vắt khăn bếp trên vai, tay cầm thìa", "zh": "六十岁的男人，灰白胡子，和妹妹Inma一样的浓眉，肩上搭着厨房抹布，手里拿着勺子"},
+    "parts": {"hair": "34", "body": "14", "nose": "12", "brows": "08", "eyes": "05", "lips": "22", "beard": "02"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["cloth", "hand-spoon", "cheeks"]
+  },
+  "es/mensajero": {
+    "name": {"en": "the messenger", "vi": "người đưa thư", "zh": "送信的人"},
+    "look": {"en": "a man of 24 from Veracruz with short black curls, a motorcycle helmet under his arm and four envelopes, out of breath, with a quick smile", "vi": "chàng trai 24 tuổi ở Veracruz, tóc đen xoăn ngắn, kẹp mũ bảo hiểm xe máy dưới nách, cầm bốn phong bì, thở dốc, cười rất nhanh", "zh": "二十四岁的韦拉克鲁斯小伙子，黑色短卷发，胳膊下夹着摩托车头盔，拿着四个信封，气喘吁吁，笑得很快"},
+    "parts": {"hair": "31", "body": "23", "nose": "13", "brows": "12", "eyes": "05", "lips": "14"},
+    "own": ["helmet-arm"]
+  },
+  "fr/blanche": {
+    "name": {"en": "Blanche", "vi": "Blanche", "zh": "Blanche"},
+    "look": {"en": "a woman of 76 with straight white hair cut short, narrow glasses, a dark cardigan, a school bag and a very sharp pencil, who looks at a point beside you", "vi": "người phụ nữ 76 tuổi, tóc bạc thẳng cắt ngắn, kính hẹp, áo len khoác sẫm màu, đeo cặp da cũ, cầm bút chì rất nhọn, nhìn vào một điểm ngay cạnh bạn", "zh": "七十六岁的女人，白色直短发，戴窄眼镜，穿深色开衫，背着旧书包，拿着很尖的铅笔，看着你旁边的一个点"},
+    "parts": {"hair": "24", "body": "08", "nose": "12", "brows": "10", "eyes": "05", "lips": "24", "glasses": "08"},
+    "light": true,
+    "own": ["bag", "pencil-ear", "lines"]
+  },
+  "fr/castel": {
+    "name": {"en": "Castel", "vi": "Castel", "zh": "Castel"},
+    "look": {"en": "a thin man of 41 with hair flat from the rain, a light coat, a train ticket in the pocket and a handkerchief, with a polite, tired smile", "vi": "người đàn ông gầy 41 tuổi, tóc bết vì mưa, áo khoác sáng màu, vé tàu thò ra khỏi túi, cầm khăn tay, nụ cười lịch sự và mệt mỏi", "zh": "四十一岁的瘦男人，头发被雨淋得贴着头，穿浅色大衣，口袋里露出火车票，拿着手帕，笑得礼貌而疲倦"},
+    "parts": {"hair": "15", "body": "16", "nose": "05", "brows": "13", "eyes": "05", "lips": "22"},
+    "own": ["ticket-pocket", "handkerchief", "eye-lines"]
+  },
+  "fr/camara": {
+    "name": {"en": "Camara", "vi": "Camara", "zh": "Camara"},
+    "look": {"en": "a man of 50 from Guinea with a round, calm face, a short grey beard, glasses pushed up on his forehead and a wrist watch that he holds the wrong way up", "vi": "người đàn ông 50 tuổi người Guinea, mặt tròn điềm tĩnh, râu hoa râm ngắn, kính đẩy lên trán, cầm ngược chiếc đồng hồ đeo tay", "zh": "五十岁的几内亚男人，圆脸，神情平静，灰白短胡子，眼镜推到额头上，手里的手表拿倒了"},
+    "parts": {"hair": "60", "body": "08", "nose": "19", "brows": "12", "eyes": "05", "lips": "22", "beard": "02"},
+    "lightBeard": true,
+    "own": ["glasses-up", "watch", "chalk-sleeve"]
+  },
+  "fr/ouattara": {
+    "name": {"en": "Ouattara", "vi": "Ouattara", "zh": "Ouattara"},
+    "look": {"en": "a woman of 55 from Ivory Coast with her hair in a neat wrap, ear studs and a dark jacket, who raises one open hand to ask for silence", "vi": "người phụ nữ 55 tuổi người Bờ Biển Ngà, tóc quấn khăn gọn gàng, đeo hoa tai, áo khoác sẫm màu, giơ một bàn tay xin mọi người im lặng", "zh": "五十五岁的科特迪瓦女人，头发用头巾整齐地包着，戴耳钉，穿深色外套，举起一只手请大家安静"},
+    "parts": {"hair": "headwrap", "body": "17", "nose": "17", "brows": "12", "eyes": "05", "lips": "22", "gesture": "waveLongArm"},
+    "own": ["earrings", "eye-lines"]
+  },
+  "fr/tilde": {
+    "name": {"en": "Tilde", "vi": "Tilde", "zh": "Tilde"},
+    "look": {"en": "a girl of 17 from Belgium with two short plaits and a large jumper, one hand up as if she had a question, awake and a little bored", "vi": "cô gái 17 tuổi người Bỉ, tóc tết hai bím ngắn, áo len rộng, giơ một tay như muốn hỏi, tỉnh táo mà hơi chán", "zh": "十七岁的比利时女孩，梳两条短辫子，穿宽大的毛衣，举着一只手像要提问，很清醒，又有点无聊"},
+    "parts": {"hair": "25", "body": "21", "nose": "13", "brows": "10", "eyes": "05", "lips": "21", "gesture": "waveLongArm"},
+    "own": ["knit", "plaits"]
+  },
+  "it/geologa": {
+    "name": {"en": "the geologist", "vi": "nhà địa chất", "zh": "地质学家"},
+    "look": {"en": "a woman of 33 with dark hair tied back, a field jacket, a magnifying glass on a cord and dust on her clothes, with a patient look", "vi": "người phụ nữ 33 tuổi, tóc sẫm buộc ra sau, áo khoác đi thực địa, kính lúp đeo dây, quần áo dính bụi, ánh mắt kiên nhẫn", "zh": "三十三岁的女人，深色头发扎在脑后，穿野外夹克，用绳子挂着放大镜，衣服上有灰尘，神情很有耐心"},
+    "parts": {"hair": "47", "body": "07", "nose": "16", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["loupe-cord", "dust"]
+  },
+  "it/ricercatrice": {
+    "name": {"en": "the researcher", "vi": "nhà nghiên cứu", "zh": "研究员"},
+    "look": {"en": "a woman of 46 with straight black hair, large headphones, who has one finger on her lips", "vi": "người phụ nữ 46 tuổi, tóc đen thẳng, đeo tai nghe to, đặt một ngón tay lên môi", "zh": "四十六岁的女人，黑色直发，戴大耳机，把一根手指放在嘴唇上"},
+    "parts": {"hair": "10", "body": "14", "nose": "17", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["headphones", "finger-lips"],
+    "moods": {"happy": {"lips": "22"}}
+  },
+  "it/sindaca": {
+    "name": {"en": "the mayor", "vi": "nữ thị trưởng", "zh": "市长"},
+    "look": {"en": "a woman of 49 with wavy dark hair and one grey curl, a dark jacket, an open pen and a paper that she has not read, with a quick smile", "vi": "người phụ nữ 49 tuổi, tóc sẫm gợn sóng có một lọn bạc, áo khoác sẫm màu, cây bút đã mở nắp và tờ giấy chưa đọc, cười nhanh", "zh": "四十九岁的女人，深色波浪发，有一绺灰白，穿深色外套，笔已经打开，纸还没看，笑得很快"},
+    "parts": {"hair": "04", "body": "17", "nose": "16", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["strand", "sheet", "stylus"]
+  },
+  "it/turista": {
+    "name": {"en": "the tourist", "vi": "nữ du khách", "zh": "女游客"},
+    "look": {"en": "a woman of 52 with short light hair, a white sun hat, a small backpack and a guide book, with an honest, curious look", "vi": "người phụ nữ 52 tuổi, tóc ngắn sáng màu, mũ rộng vành trắng, ba lô nhỏ, cầm sách hướng dẫn du lịch, ánh mắt thật thà và tò mò", "zh": "五十二岁的女人，浅色短发，戴白色遮阳帽，背小背包，拿着旅行指南，眼神诚实又好奇"},
+    "parts": {"hair": "24", "body": "01", "nose": "13", "brows": "01", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["sun-hat", "memoir", "eye-lines"]
+  },
+  "ja/haitani": {
+    "name": {"en": "Haitani", "vi": "anh Haitani", "zh": "灰谷先生"},
+    "look": {"en": "a scientist of 38 with round glasses pushed up into his hair, a white coat and tweezers in the pocket", "vi": "nhà khoa học 38 tuổi, kính tròn đẩy lên tóc, áo blouse trắng, chiếc nhíp nhỏ trong túi", "zh": "三十八岁的科学家，圆眼镜推到头发上，穿白大褂，口袋里插着小镊子"},
+    "parts": {"hair": "13", "body": "16", "nose": "05", "brows": "09", "eyes": "05", "lips": "21"},
+    "own": ["glasses-up", "tweezers"]
+  },
+  "ja/hara": {
+    "name": {"en": "Hara", "vi": "anh Hara", "zh": "原先生"},
+    "look": {"en": "a sales man of 45 with black hair, a loose tie and a pocket calculator, with tired, friendly eyes", "vi": "nhân viên kinh doanh 45 tuổi, tóc đen, cà vạt nới lỏng, cầm máy tính bỏ túi, đôi mắt mệt mỏi mà thân thiện", "zh": "四十五岁的销售员，黑发，领带松着，拿着小计算器，眼神疲倦而友善"},
+    "parts": {"hair": "34", "body": "19", "nose": "12", "brows": "13", "eyes": "05", "lips": "22"},
+    "own": ["calculator", "eye-lines"]
+  },
+  "ja/hayakawa": {
+    "name": {"en": "Hayakawa", "vi": "luật sư Hayakawa", "zh": "早川律师"},
+    "look": {"en": "a lawyer of 61 with grey hair, a dark tie and a small moustache, who lifts one finger in the middle of a very slow word", "vi": "luật sư 61 tuổi, tóc hoa râm, cà vạt sẫm màu, ria nhỏ, giơ một ngón tay giữa một từ nói rất chậm", "zh": "六十一岁的律师，灰白头发，系深色领带，留着小胡子，一个词说得很慢，说到一半举起一根手指"},
+    "parts": {"hair": "35", "body": "20", "nose": "19", "brows": "07", "eyes": "05", "lips": "21", "beard": "09", "gesture": "pointLongArm"},
+    "light": true,
+    "own": ["lines"]
+  },
+  "ja/kancho": {
+    "name": {"en": "the museum director", "vi": "ông giám đốc bảo tàng", "zh": "馆长"},
+    "look": {"en": "a man of 66 with a straw hat, a good jacket, with a wide, happy smile", "vi": "người đàn ông 66 tuổi, đội mũ rơm, áo khoác đẹp, cười tươi rạng rỡ", "zh": "六十六岁的男人，戴草帽，穿讲究的外套，笑得很开心"},
+    "parts": {"hair": "49", "body": "17", "nose": "20", "brows": "12", "eyes": "05", "lips": "14"},
+    "light": true,
+    "own": ["sun-hat", "lines"]
+  },
+  "ja/shacho": {
+    "name": {"en": "the head of the publishing house", "vi": "ông giám đốc nhà xuất bản", "zh": "社长"},
+    "look": {"en": "a man of 68 with white hair and folded arms, one eye closed and one eye open", "vi": "người đàn ông 68 tuổi, tóc bạc, khoanh tay, một mắt nhắm một mắt mở", "zh": "六十八岁的男人，白发，抱着胳膊，闭着一只眼，睁着一只眼"},
+    "parts": {"hair": "27", "body": "14", "nose": "19", "brows": "08", "eyes": "wink", "lips": "24"},
+    "light": true,
+    "own": ["arms-folded", "lines"],
+    "moods": {"happy": {"eyes": "closed"}}
+  },
+  "ja/sobaya": {
+    "name": {"en": "the soba cook", "vi": "chủ quán mì soba", "zh": "荞麦面店老板"},
+    "look": {"en": "a cook of 50 with a white cloth round his head, an apron and a bowl of hot noodles, who is always just about to send them", "vi": "đầu bếp 50 tuổi, quấn khăn trắng trên đầu, đeo tạp dề, bưng bát mì nóng, lúc nào cũng nói là mì sắp đi giao", "zh": "五十岁的厨师，头上系着白布，围着围裙，端着一碗热面，总说面马上就送"},
+    "parts": {"hair": "60", "body": "13", "nose": "20", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["headband", "apron", "bowl", "eye-lines"]
+  },
+  "ja/yukawa": {
+    "name": {"en": "Yukawa", "vi": "chị Yukawa", "zh": "汤川女士"},
+    "look": {"en": "a woman of 44 from a museum with her hair tied back very neatly, a light jacket and a folder, with a correct face and wet eyes", "vi": "người phụ nữ 44 tuổi ở bảo tàng, tóc buộc sau rất gọn, áo khoác sáng màu, cầm tập hồ sơ, nét mặt nghiêm chỉnh mà mắt ướt", "zh": "四十四岁的博物馆工作人员，头发整齐地扎在脑后，穿浅色外套，拿着文件夹，表情端正，眼睛却湿了"},
+    "parts": {"hair": "29", "body": "16", "nose": "13", "brows": "13", "eyes": "05", "lips": "21"},
+    "own": ["folder", "tear"]
+  },
+  "ko/yunprof": {
+    "name": {"en": "Professor Yun", "vi": "giáo sư Yun", "zh": "尹教授"},
+    "look": {"en": "a man of 58 with neat grey hair, thin glasses, a light jacket and a red pen, with a dry look and raised brows", "vi": "người đàn ông 58 tuổi, tóc hoa râm gọn gàng, kính gọng mảnh, áo khoác sáng màu, cầm bút đỏ, vẻ mặt tỉnh khô, lông mày nhướn lên", "zh": "五十八岁的男人，整齐的灰白头发，戴细框眼镜，穿浅色外套，拿着红笔，神情冷淡，眉毛扬起"},
+    "parts": {"hair": "19", "body": "16", "nose": "12", "brows": "01", "eyes": "05", "lips": "21", "glasses": "03"},
+    "light": true,
+    "own": ["stylus", "eye-lines"]
+  },
+  "pt/cleide": {
+    "name": {"en": "Cleide", "vi": "Cleide", "zh": "Cleide"},
+    "look": {"en": "a woman of 52 with black hair under a white kitchen cap, an apron with flowers and a small black pan with a folded tapioca, with a warm, quick smile", "vi": "người phụ nữ 52 tuổi, tóc đen dưới mũ bếp trắng, tạp dề hoa, đưa ra chiếc chảo đen nhỏ có bánh tapioca gập đôi, nụ cười ấm áp và nhanh", "zh": "五十二岁的女人，黑发，戴白色厨房帽，围着花围裙，端着黑色小平底锅，锅里有一张对折的木薯饼，笑得热情又爽快"},
+    "parts": {"hair": "24", "body": "13", "nose": "17", "brows": "12", "eyes": "05", "lips": "25"},
+    "own": ["linen-cap", "apron-flowers", "pan-tapioca"]
+  },
+  "pt/voz": {
+    "name": {"en": "the voice", "vi": "giọng nói trong điện thoại", "zh": "电话里的声音"},
+    "look": {"en": "an old black telephone with a dial, the receiver beside it and three curved lines of sound", "vi": "chiếc điện thoại đen kiểu cũ có đĩa quay số, ống nghe đặt bên cạnh, phía trên có ba đường cong âm thanh", "zh": "一部带拨号盘的黑色老电话，听筒放在旁边，上方有三道弯弯的声波"}
+  },
+  "zh/huang": {
+    "name": {"en": "Engineer Huang", "vi": "kỹ sư Hoàng", "zh": "黄工"},
+    "look": {"en": "an engineer of 36 with short black hair, a hard hat and a tape measure", "vi": "nữ kỹ sư 36 tuổi, tóc đen ngắn, đội mũ bảo hộ, cầm thước cuộn", "zh": "三十六岁的女工程师，黑色短发，戴安全帽，拿着卷尺"},
+    "parts": {"hair": "24", "body": "07", "nose": "13", "brows": "12", "eyes": "05", "lips": "22"},
+    "own": ["hard-hat", "tape-measure"]
+  },
+  "zh/mo": {
+    "name": {"en": "Teacher Mo", "vi": "cô Mạc", "zh": "莫老师"},
+    "look": {"en": "a woman of 67 with white hair, a straw hat and a small hammer in her shirt pocket, who looks up", "vi": "người phụ nữ 67 tuổi, tóc bạc, đội mũ rơm, túi áo cài chiếc búa nhỏ, ngước nhìn lên", "zh": "六十七岁的女人，白发，戴草帽，衬衫口袋里插着小锤子，抬头往上看"},
+    "parts": {"hair": "24", "body": "13", "nose": "16", "brows": "01", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["sun-hat", "hammer-pocket", "lines"]
+  },
+  "zh/music": {
+    "name": {"en": "the music teacher", "vi": "cô giáo dạy nhạc", "zh": "音乐老师"},
+    "look": {"en": "a woman of 51 with short black hair, a scarf and a small stick in her hand, who leads a choir", "vi": "người phụ nữ 51 tuổi, tóc đen ngắn, quàng khăn, cầm que chỉ huy, dẫn dắt dàn hợp xướng", "zh": "五十一岁的女人，黑色短发，系着围巾，手拿指挥棒，带领合唱团"},
+    "parts": {"hair": "58", "body": "14", "nose": "17", "brows": "07", "eyes": "05", "lips": "25"},
+    "own": ["neck-scarf", "baton", "eye-lines"]
+  },
+  "zh/qin": {
+    "name": {"en": "Mrs Qin", "vi": "bà Tần", "zh": "秦阿姨"},
+    "look": {"en": "a woman of 70 with wet white hair, a dark winter coat and a light scarf, with a kind and serious look", "vi": "người phụ nữ 70 tuổi, tóc bạc ướt, áo khoác mùa đông sẫm màu, khăn sáng màu, vẻ mặt hiền hậu và nghiêm túc", "zh": "七十岁的女人，白发湿了，穿深色冬大衣，围浅色围巾，神情和善而认真"},
+    "parts": {"hair": "43", "body": "08", "nose": "16", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["scarf-striped", "drops", "lines"]
+  },
+  "la/tiroscriba": {
+    "name": {"en": "Tīrō", "vi": "Tīrō", "zh": "Tīrō"},
+    "look": {"en": "a young clerk of today with thick dark hair, a pencil behind his ear and a pile of paper in his arms", "vi": "chàng thư ký trẻ thời nay, tóc đen dày, cài bút chì sau tai, ôm một chồng giấy", "zh": "当代的年轻文员，黑发浓密，耳后夹着铅笔，抱着一叠纸"},
+    "parts": {"hair": "05", "body": "14", "nose": "13", "brows": "07", "eyes": "05", "lips": "25"},
+    "own": ["pencil-ear", "paper-pile"]
+  },
+  "la/memoria": {
+    "name": {"en": "Memoria", "vi": "Memoria", "zh": "Memoria"},
+    "look": {"en": "a woman of 70 with white hair, lines in her face, glasses pushed up into her hair and a bunch of keys", "vi": "người phụ nữ 70 tuổi tóc bạc, mặt có nếp nhăn, kính đẩy lên tóc, mang một chùm chìa khóa", "zh": "七十岁的白发女人，脸上有皱纹，眼镜推在头发上，带着一串钥匙"},
+    "parts": {"hair": "30", "body": "13", "nose": "17", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["glasses-up", "keys", "lines"]
+  },
+  "la/fama": {
+    "name": {"en": "Fāma", "vi": "Fāma", "zh": "Fāma"},
+    "look": {"en": "a messenger of 19 with a black ponytail, a fringe, an open mouth, a bag over her shoulder and one arm in the air", "vi": "cô đưa tin 19 tuổi tóc đen buộc cao, có tóc mái, miệng há, đeo túi qua vai, một tay giơ cao", "zh": "十九岁的女信使，黑色马尾，有刘海，张着嘴，肩上挎包，一只手高举"},
+    "parts": {"hair": "47", "body": "11", "nose": "05", "brows": "07", "eyes": "05", "lips": "25", "gesture": "waveLongArm"},
+    "own": ["strap", "freckles"]
+  },
+  "la/hortensia": {
+    "name": {"en": "Hortēnsia", "vi": "Hortēnsia", "zh": "Hortēnsia"},
+    "look": {"en": "an old Roman lady with white hair under a light cloth, a plain cloak, a few lines and a quiet, direct look", "vi": "bà cụ La Mã tóc bạc dưới khăn sáng màu, áo choàng giản dị, vài nếp nhăn, ánh mắt điềm tĩnh và thẳng thắn", "zh": "古罗马老夫人，浅色头巾下是白发，披朴素斗篷，有几道皱纹，目光平静而直接"},
+    "parts": {"hair": "41", "body": "tunic-mantle", "nose": "06", "brows": "12", "eyes": "05", "lips": "22"},
+    "light": true,
+    "own": ["veil", "lines"]
+  },
+  "la/vergilius": {
+    "name": {"en": "Vergilius", "vi": "Vergilius", "zh": "Vergilius"},
+    "look": {"en": "a tall Roman poet of about 50 with short dark hair, a worried brow, a cloak over his tunic and book rolls in his arm", "vi": "nhà thơ La Mã cao, khoảng 50 tuổi, tóc đen ngắn, nét mày lo lắng, khoác áo choàng ngoài áo dài, tay ôm các cuộn sách", "zh": "约五十岁的高个子古罗马诗人，黑色短发，眉头忧虑，长衣外披斗篷，臂中抱着书卷"},
+    "parts": {"hair": "27", "body": "cloak", "nose": "18", "brows": "06", "eyes": "05", "lips": "23"},
+    "size": 1.06,
+    "own": ["rolls", "eye-lines"]
+  },
+  "la/livius": {
+    "name": {"en": "Līvius", "vi": "Līvius", "zh": "Līvius"},
+    "look": {"en": "a broad Roman writer of history with grey curls, a short grey beard and a round box full of book rolls", "vi": "nhà viết sử La Mã to ngang, tóc xoăn bạc, râu ngắn bạc, mang hộp tròn đầy cuộn sách", "zh": "身材宽大的古罗马史家，灰白卷发，灰白短胡子，带着装满书卷的圆盒"},
+    "parts": {"hair": "22", "body": "tunic-clavi", "nose": "19", "brows": "07", "eyes": "05", "lips": "25", "beard": "02"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["book-box", "cheeks"]
+  },
+  "la/tacitus": {
+    "name": {"en": "Tacitus", "vi": "Tacitus", "zh": "Tacitus"},
+    "look": {"en": "a Roman writer of history with short grey hair, tired eyes, a small mouth and a dark cloak", "vi": "nhà viết sử La Mã tóc bạc ngắn, mắt mệt mỏi, miệng nhỏ, khoác áo choàng sẫm màu", "zh": "古罗马史家，灰白短发，眼神疲倦，嘴小，披深色斗篷"},
+    "parts": {"hair": "54", "body": "cloak", "nose": "20", "brows": "12", "eyes": "04", "lips": "13"},
+    "light": true,
+    "own": ["eye-lines"]
+  },
+  "la/horatius": {
+    "name": {"en": "Horātius", "vi": "Horātius", "zh": "Horātius"},
+    "look": {"en": "a short, round Roman poet with no hair on top, full cheeks, a friendly smile and a cup in his hand", "vi": "nhà thơ La Mã thấp, tròn người, không có tóc trên đỉnh đầu, má đầy, nụ cười thân thiện, tay cầm cốc", "zh": "矮胖的古罗马诗人，头顶无发，脸颊丰满，笑容和善，手里拿着杯子"},
+    "parts": {"hair": "bald", "body": "tunic-mantle", "nose": "02", "brows": "12", "eyes": "05", "lips": "25"},
+    "size": 0.85,
+    "own": ["mug", "cheeks"]
+  },
+  "la/certus": {
+    "name": {"en": "Certus", "vi": "Certus", "zh": "Certus"},
+    "look": {"en": "a scholar with short grey hair, a neat beard, round glasses and an old book, who believes only the lost copy", "vi": "nhà bác học tóc bạc ngắn, râu gọn, kính tròn, ôm cuốn sách cũ, chỉ tin bản chép đã mất", "zh": "灰白短发的学者，胡子整齐，戴圆眼镜，拿着旧书，只相信那本失传的抄本"},
+    "parts": {"hair": "54", "body": "21", "nose": "18", "brows": "12", "eyes": "05", "lips": "13", "beard": "02", "glasses": "11"},
+    "light": true,
+    "lightBeard": true,
+    "own": ["open-book"]
+  },
+  "la/certior": {
+    "name": {"en": "Certior", "vi": "Certior", "zh": "Certior"},
+    "look": {"en": "a scholar with no hair at all, high brows and a big smile, who holds up a finger because he has an idea", "vi": "nhà bác học đầu hói hẳn, lông mày nhướng cao, cười tươi, giơ ngón tay vì vừa có một ý", "zh": "光头学者，眉毛高挑，笑容满面，竖起手指，因为他有了主意"},
+    "parts": {"hair": "bald", "body": "16", "nose": "19", "brows": "09", "eyes": "05", "lips": "25", "gesture": "pointLongArm"},
+    "own": ["bow-tie"]
+  },
+  "la/certissima": {
+    "name": {"en": "Certissima", "vi": "Certissima", "zh": "Certissima"},
+    "look": {"en": "a scholar with dark hair pinned up, a sharp look, a light jacket and a folder under her arm", "vi": "nữ học giả tóc đen búi cao, ánh mắt sắc sảo, áo khoác sáng màu, kẹp một tập hồ sơ", "zh": "黑发盘起的女学者，目光锐利，穿浅色外套，夹着一个文件夹"},
+    "parts": {"hair": "30", "body": "07", "nose": "16", "brows": "09", "eyes": "04", "lips": "23"},
+    "own": ["folder", "earrings"]
+  },
+  "la/augustinus": {
+    "name": {"en": "Augustīnus", "vi": "Augustīnus", "zh": "Augustīnus"},
+    "look": {"en": "a bishop of old Roman Africa with dark curls, a full dark beard, a plain robe and an open book, close to tears", "vi": "vị giám mục ở châu Phi thời La Mã, tóc xoăn đen, râu đen rậm, áo choàng giản dị, cầm sách mở, mắt rưng rưng", "zh": "罗马时代北非的主教，黑色卷发，浓密黑胡子，朴素长袍，捧着打开的书，眼里快有泪水"},
+    "parts": {"hair": "22", "body": "robe", "nose": "19", "brows": "06", "eyes": "04", "lips": "22", "beard": "02"},
+    "own": ["open-book", "eye-lines"]
+  },
+  "la/dido": {
+    "name": {"en": "Dīdō", "vi": "Dīdō", "zh": "Dīdō"},
+    "look": {"en": "a queen of about 30 with long dark hair, a narrow crown, earrings, a cloak with a brooch and a proud, calm look", "vi": "nữ hoàng khoảng 30 tuổi, tóc đen dài, vương miện, hoa tai, áo choàng cài trâm, vẻ kiêu hãnh và bình thản", "zh": "约三十岁的女王，黑色长发，戴王冠和耳环，斗篷上别着胸针，神情骄傲而平静"},
+    "parts": {"hair": "41", "body": "tunic-mantle", "nose": "16", "brows": "12", "eyes": "05", "lips": "23"},
+    "own": ["crown", "earrings", "brooch"]
+  },
+  "la/lucretius": {
+    "name": {"en": "Lucrētius", "vi": "Lucrētius", "zh": "Lucrētius"},
+    "look": {"en": "a Roman poet with thick dark hair, bright eyes, a light tunic and a bowl of honey with a spoon", "vi": "nhà thơ La Mã tóc đen dày, mắt sáng, áo dài sáng màu, tay cầm bát mật ong có thìa", "zh": "古罗马诗人，浓密的黑发，眼睛明亮，穿浅色长衣，端着一碗带勺的蜂蜜"},
+    "parts": {"hair": "19", "body": "tunic", "nose": "13", "brows": "09", "eyes": "05", "lips": "25"},
+    "own": ["bowl-spoon"]
+  },
+  "la/ulpianus": {
+    "name": {"en": "Ulpiānus", "vi": "Ulpiānus", "zh": "Ulpiānus"},
+    "look": {"en": "a Roman lawyer of about 45 with short dark hair, a fine tunic and book rolls under his arm, who has just read something that troubles him", "vi": "luật gia La Mã khoảng 45 tuổi, tóc đen ngắn, áo dài có sọc, ôm các cuộn sách, vừa đọc điều làm ông bối rối", "zh": "约四十五岁的古罗马法学家，黑色短发，穿带条纹的长衣，抱着书卷，刚读到让他不安的话"},
+    "parts": {"hair": "27", "body": "tunic-clavi", "nose": "20", "brows": "06", "eyes": "05", "lips": "13"},
+    "own": ["rolls"]
+  },
+  "la/oblivio": {
+    "name": {"en": "Oblīviō", "vi": "Oblīviō", "zh": "Oblīviō"},
+    "look": {"en": "an elegant woman of 68 today with silver hair, a light scarf and a cup of tea, whose friendly look goes past us", "vi": "người phụ nữ 68 tuổi thời nay, thanh lịch, tóc bạc, khăn quàng nhẹ, cầm tách trà, ánh mắt thân thiện nhìn lướt qua ta", "zh": "当代六十八岁的优雅女士，银发，围着薄围巾，端着一杯茶，和善的目光越过我们"},
+    "parts": {"hair": "30", "body": "24", "nose": "17", "brows": "12", "eyes": "04", "lips": "25"},
+    "light": true,
+    "own": ["neck-scarf", "mug", "lines"]
+  },
+  "la/parsimonius": {
+    "name": {"en": "Parsimōnius", "vi": "Parsimōnius", "zh": "Parsimōnius"},
+    "look": {"en": "a man of 51 today in a worn suit with flat hair, tired eyes and a folding ruler half open", "vi": "người đàn ông 51 tuổi thời nay, com lê sờn, tóc chải ép, mắt mệt mỏi, cầm thước gấp mở nửa chừng", "zh": "当代五十一岁的男人，穿旧西装，头发梳平，眼神疲倦，手里的折尺半开着"},
+    "parts": {"hair": "13", "body": "16", "nose": "18", "brows": "06", "eyes": "05", "lips": "22"},
+    "own": ["folding-ruler", "eye-lines"]
+  },
+  "la/lien": {
+    "name": {"en": "Liên", "vi": "Liên", "zh": "Liên"},
+    "look": {"en": "a woman of 60 today who sells flowers in the street, with an apron, a bunch of flowers and a teasing smile", "vi": "người phụ nữ 60 tuổi bán hoa trên phố, đeo tạp dề, ôm bó hoa, nụ cười trêu chọc", "zh": "当代六十岁的街头卖花女士，系着围裙，捧着一束花，笑容调皮"},
+    "parts": {"hair": "37", "body": "13", "nose": "05", "brows": "09", "eyes": "05", "lips": "25"},
+    "own": ["apron", "flower-bunch", "eye-lines"]
   }
 }

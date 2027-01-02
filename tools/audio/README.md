@@ -22,6 +22,8 @@ The script needs Python 3.12 and ffmpeg. It puts the engines and the models in t
 
 Whisper can run on another computer. Copy the folder `l3audio` there, install `faster-whisper`, and set `L3_EAR_COMMAND` to the command that starts it, for example `ssh HOST "cd FOLDER && nice venv/bin/python -m l3audio.ear"`. The tool then sends each clip there and gets the words back.
 
+Qwen3-TTS is slow without a graphics card, so another computer can make its sounds before. Copy the folder `l3audio` there, install the packages that `setup.sh` lists for `venv/qwen`, and run `python l3audio/workers/qwen_worker.py JOBS.jsonl SHELF`. A job is `{"language": "zh", "voice": "vivian", "text": "老板。", "take": 0}`, and the sound of each job becomes a file in `SHELF`. Copy this folder back and set `L3_QWEN_SHELF` to it: then the tool takes the sounds from there and does not load the model. `L3_BATCH` is the number of lines in one batch. A smaller number needs less memory. The first start writes the weights of the model to the folder `qwen-flat`, about 3 GB, or to `L3_QWEN_FLAT`.
+
 ## Use
 
 All tracks of a book, from the list that the handbook makes (`Book.tracks`):
@@ -97,7 +99,7 @@ A voice of Kokoro or of Kitten TTS can be a mixture of voices, as `seoyeon:0.5+j
 - `ends`: the engine did not cut the first or the last sound.
 - `pace`: not faster than a learner can follow. If the engine is too fast, the tool makes the clip slower and keeps the pitch.
 - `words`: each word has a time, in the right order.
-- `recognised`: Whisper large-v3-turbo writes what it hears. At most 15 percent of the words or syllables can be different. For a single Vietnamese syllable or an English letter, Whisper chooses between this word and the words with another tone, or the other letters. For Latin, Esperanto and Sindarin a second model writes the sounds in IPA, and at most a quarter of the sounds can be different. If a line has fewer than 8 sounds and two of them are different, the record says `unsure`: a person must listen to it. That model does not judge the length of a vowel. We measured the length by itself, with pairs such as `malum` and `mālum`: the time between the two consonants grows from 0.16 to 0.26 s, so a long vowel is about twice as long as a short one.
+- `recognised`: Whisper large-v3-turbo writes what it hears. At most 15 percent of the words or syllables can be different. For a single Vietnamese syllable or an English letter, Whisper chooses between this word and the words with another tone, or the other letters. Whisper writes a single Chinese syllable with any sign of this sound, so for the voices of Qwen it judges only the sound, and the pitch must show the tone. For Latin, Esperanto and Sindarin a second model writes the sounds in IPA, and at most a quarter of the sounds can be different. If a line has fewer than 8 sounds and two of them are different, the record says `unsure`: a person must listen to it. That model does not judge the length of a vowel. We measured the length by itself, with pairs such as `malum` and `mālum`: the time between the two consonants grows from 0.16 to 0.26 s, so a long vowel is about twice as long as a short one.
 - `register`: the clip has the usual pitch of this voice. VieNeu can say one line much higher than the next. The tool then makes a new take and does not spend the time of Whisper on the bad one.
 - `reading`: the engine reads the Japanese or Chinese signs as the lesson writes them.
 
@@ -123,7 +125,7 @@ The code has the licence of the repository. The audio is CC BY-SA 4.0, and comme
 | [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M) | English, Japanese, Latin, Esperanto, Sindarin | Apache-2.0 | Apache-2.0 | The page says: only data that is free or has a permissive licence, and sound from other speech engines. Two parts need a credit: Koniwa (CC BY 3.0) and SIWIS (CC BY 4.0) |
 | [Kokoro-82M v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) | Chinese | Apache-2.0 | Apache-2.0 | The page says that LongMaoData gave the recordings of 100 speakers |
 | [Kitten TTS 2 Mini](https://huggingface.co/KittenML/kitten-tts-2-mini) | Korean, Spanish, Portuguese, French, German, Italian, Hindi | Apache-2.0 | Apache-2.0 | The page does not say from whom the voices come. It names no real person. The list of symbols in `spelling.py` comes from the package `kittenml` (Apache-2.0) |
-| [Qwen3-TTS 0.6B CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) | Korean | Apache-2.0 | Apache-2.0 | The page describes nine voices. It does not say from whom they come, and it names no real person |
+| [Qwen3-TTS 0.6B CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice) | Korean, Chinese | Apache-2.0 | Apache-2.0 | The page describes nine voices. It does not say from whom they come, and it names no real person |
 | [Irodori-TTS v5 Small](https://huggingface.co/Aratako/Irodori-TTS-v5-Small-Quantized) | Japanese | MIT | MIT | This tool designs each voice from a description in words, so it is the voice of no real person |
 | [wav2vec2 XLSR-53 espeak](https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft) | the check only | Apache-2.0 | Apache-2.0 | |
 | [Whisper large-v3-turbo](https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2) | the check only | MIT | MIT | |

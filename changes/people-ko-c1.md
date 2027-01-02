@@ -1,0 +1,1 @@
+- Added: A drawing of Mr Kang of Korean C1. The new part is a black hat with a white band.
