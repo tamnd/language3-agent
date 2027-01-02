@@ -1245,10 +1245,10 @@
    "wei": "en-m2"
   },
   "zh": {
-   "xiaolan": "zh-f4",
-   "xiaomei": "zh-f2",
-   "tom": "zh-m1",
-   "wang": "zh-m2"
+   "xiaolan": "zh-q-f1",
+   "xiaomei": "zh-q-f2",
+   "tom": "zh-q-m4",
+   "wang": "zh-q-m2"
   },
   "ja": {
    "emma": "ja-f1",
