@@ -1,0 +1,1 @@
+- Added: The plan has the milestone of the vocabulary and grammar books, and a tool writes their checklists from the plans of the books.

@@ -10,6 +10,7 @@ You need Python 3.12 or later, `git`, and the program [gh](https://cli.github.co
 | `pr.py` | Opens a pull request with the reference to its issue, and waits until pull requests are merged |
 | `update_branch.py` | Merges the newest main into a branch and solves the conflicts that have a clear answer |
 | `wave_issues.py` | Writes the issues of new languages for `plan.toml` from their language plans |
+| `series_issues.py` | Writes the issues of the vocabulary and grammar books for `plan.toml` from the plans of these books |
 | `release.py` | Makes a release: the change notes, the pull request, the tag and the files |
 | `regular.py` | Makes a patch release of the handbook at a fixed time, when main has something new |
 | `progress.py` | Compares two releases of the handbook, ticks the boxes of the language issues and lists the new units |

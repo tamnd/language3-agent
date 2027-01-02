@@ -2514,3 +2514,154 @@ done = [
   "Each book has sound for its dialogues and its stories",
   "A teacher or a second reader has read the book of each level",
 ]
+
+[[milestones]]
+version = "v4.0.0"
+title = "Vocabulary and grammar books"
+goal = "Each language has a vocabulary book and a grammar book for each level, next to the course books. Readers open the unit that they need, and each unit is one opening."
+
+[[milestones.issues]]
+repo = "handbook"
+title = "Print the vocabulary and grammar books"
+labels = ["kind/tool", "kind/handbook", "lang/all"]
+text = "The vocabulary and grammar books have the look of the course books, and a form of their own. The writer writes each unit one time, and each language of the learners adds only its meanings."
+done = [
+  "A unit prints on two pages that face each other, and the check finds a page that is too full",
+  "A word takes its meaning from the unit that teaches it first",
+  "Cover, contents, tests, key and an index with the numbers of the units",
+  "The books exist as PDF and as EPUB",
+  "A program checks the words, the answers and the links between the units",
+  "A guide for the writers",
+  "The books are in the release, and the site has links to them",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "English, vocabulary books"
+labels = ["kind/tracking", "kind/handbook", "lang/en"]
+text = "The course books teach words in a story. These books put the words of a level in groups. Each unit has two pages: the left page shows, and on the right page the reader works. This is the list of the work for English."
+done = [
+  "A1: the plan of the 56 units",
+  "A1, units 1 to 10: You and your people",
+  "A1, units 11 to 18: Work and the day",
+  "A1, units 19 to 28: At home",
+  "A1, units 29 to 37: Food",
+  "A1, units 38 to 46: Out and about",
+  "A1, units 47 to 56: Free time, body and messages",
+  "A1: the two tests, the key and the index",
+  "A1 for Vietnamese speakers",
+  "A1 for Chinese speakers",
+  "A2: the plan of the 56 units",
+  "A2, units 1 to 9: At home and in the shop",
+  "A2, units 10 to 18: People and feelings",
+  "A2, units 19 to 27: School, work and talk",
+  "A2, units 28 to 37: On the way",
+  "A2, units 38 to 46: Body and nature",
+  "A2, units 47 to 56: Free time, feasts and stories",
+  "A2: the two tests, the key and the index",
+  "A2 for Vietnamese speakers",
+  "A2 for Chinese speakers",
+  "B1: the plan of the 80 units",
+  "B1, units 1 to 10: People close to you",
+  "B1, units 11 to 20: At home and around the house",
+  "B1, units 21 to 30: Out in the world",
+  "B1, units 31 to 40: Body, mind and help",
+  "B1, units 41 to 50: Work and school",
+  "B1, units 51 to 60: Money, things and the earth",
+  "B1, units 61 to 70: News, books and shows",
+  "B1, units 71 to 80: Words that do the work",
+  "B1: the two tests, the key and the index",
+  "B1 for Vietnamese speakers",
+  "B1 for Chinese speakers",
+  "B2: the plan of the 88 units",
+  "B2, units 1 to 11: Mind and feelings",
+  "B2, units 12 to 22: Talk, tone and argument",
+  "B2, units 23 to 33: Power, law and rights",
+  "B2, units 34 to 44: Work, money and trade",
+  "B2, units 45 to 55: Science, machines and nature",
+  "B2, units 56 to 66: City, home and people on the move",
+  "B2, units 67 to 77: Art, stage, sport and play",
+  "B2, units 78 to 88: Media, feasts and fine words",
+  "B2: the two tests, the key and the index",
+  "B2 for Vietnamese speakers",
+  "B2 for Chinese speakers",
+  "C1: the plan of the 88 units",
+  "C1, units 1 to 11: People and their nature",
+  "C1, units 12 to 22: Debate and proof",
+  "C1, units 23 to 33: Study and research",
+  "C1, units 34 to 44: Money and power",
+  "C1, units 45 to 55: Books, language and identity",
+  "C1, units 56 to 66: Body, place and the senses",
+  "C1, units 67 to 77: Style and set phrases",
+  "C1, units 78 to 88: Work, media and public life",
+  "C1: the two tests, the key and the index",
+  "C1 for Vietnamese speakers",
+  "C1 for Chinese speakers",
+  "C2: the plan of the 33 units",
+  "C2, units 1 to 11: Shades",
+  "C2, units 12 to 22: Texts of weight",
+  "C2, units 23 to 33: Voices of the world",
+  "C2: the two tests, the key and the index",
+  "C2 for Vietnamese speakers",
+  "C2 for Chinese speakers",
+  "A second person did all exercises without the key",
+  "The books are in a release of the handbook and on the site",
+]
+
+[[milestones.issues]]
+repo = "handbook"
+title = "English, grammar books"
+labels = ["kind/tracking", "kind/handbook", "lang/en"]
+text = "The course books teach a form when the story needs it. These books show one small point in each unit. Each unit has two pages: the left page shows, and on the right page the reader works. This is the list of the work for English."
+done = [
+  "A1: the plan of the 47 units",
+  "A1, units 1 to 6: To be",
+  "A1, units 7 to 15: Things and people",
+  "A1, units 16 to 24: Have, there is, where",
+  "A1, units 25 to 35: Every day",
+  "A1, units 36 to 47: Now, and with other people",
+  "A1: the two tests, the key and the index",
+  "A1 for Vietnamese speakers",
+  "A1 for Chinese speakers",
+  "A2: the plan of the 49 units",
+  "A2, units 1 to 10: The past",
+  "A2, units 11 to 20: Up to now and from now on",
+  "A2, units 21 to 29: Verbs that work together",
+  "A2, units 30 to 38: People and things",
+  "A2, units 39 to 49: How, how much, where",
+  "A2: the two tests, the key and the index",
+  "A2 for Vietnamese speakers",
+  "A2 for Chinese speakers",
+  "B1: the plan of the 59 units",
+  "B1, units 1 to 10: The past and now",
+  "B1, units 11 to 20: Perhaps and if",
+  "B1, units 21 to 30: The woman who, the thing that",
+  "B1, units 31 to 40: What people said, what was done",
+  "B1, units 41 to 49: Words that want company",
+  "B1, units 50 to 59: How much, and how it joins",
+  "B1: the two tests, the key and the index",
+  "B1 for Vietnamese speakers",
+  "B1 for Chinese speakers",
+  "B2: the plan of the 59 units",
+  "B2, units 1 to 10: Time, seen exactly",
+  "B2, units 11 to 20: If, wish and perhaps",
+  "B2, units 21 to 29: Who does it is not said",
+  "B2, units 30 to 39: The long noun",
+  "B2, units 40 to 49: A, the and how much",
+  "B2, units 50 to 59: Build a text",
+  "B2: the two tests, the key and the index",
+  "B2 for Vietnamese speakers",
+  "B2 for Chinese speakers",
+  "C1 and C2: the plan of the 55 units",
+  "C1 and C2, units 1 to 10: Weight and order",
+  "C1 and C2, units 11 to 19: Say it with care",
+  "C1 and C2, units 20 to 29: Conditions and things that are not said",
+  "C1 and C2, units 30 to 38: The dense text",
+  "C1 and C2, units 39 to 45: Pictures and company",
+  "C1 and C2, units 46 to 55: A voice of your own",
+  "C1 and C2: the two tests, the key and the index",
+  "C1 and C2 for Vietnamese speakers",
+  "C1 and C2 for Chinese speakers",
+  "A second person did all exercises without the key",
+  "The books are in a release of the handbook and on the site",
+]

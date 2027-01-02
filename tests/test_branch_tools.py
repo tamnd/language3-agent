@@ -1,4 +1,4 @@
-"""update_branch, wave_issues and language_index, with small repositories and plans and no network."""
+"""update_branch, wave_issues, series_issues and language_index, with small repositories and plans and no network."""
 
 import pathlib
 import subprocess
@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).parents[1]
 sys.path[:0] = [str(ROOT / "tools/project"), str(ROOT / "tools/catalogue")]
 
 import language_index  # noqa: E402
+import series_issues  # noqa: E402
 import update_branch as u  # noqa: E402
 import wave_issues  # noqa: E402
 
@@ -110,6 +111,19 @@ def test_issue_of_a_language_is_valid_toml():
     assert "B1 for English speakers, 36 units in 2 books" in data["done"]
     with pytest.raises(SystemExit):
         wave_issues.boxes("xx", "no table", ["English"])
+
+
+def test_issue_of_a_series_has_a_box_for_each_group(tmp_path):
+    table = "| Unit | Title |\n| --- | --- |\n"
+    (tmp_path / "xx-a1.md").write_text(f"### At home\n{table}| 1 | A |\n| 2 | B |\n\n### Food\n{table}| 3 | C |\n")
+    (tmp_path / "xx-c1-c2.md").write_text(f"### Style\n{table}| 1 | D |\n")
+    done = series_issues.boxes(series_issues.plans(tmp_path, "xx"), ["English"])
+    assert done[:3] == ["A1: the plan of the 3 units", "A1, units 1 to 2: At home", "A1, units 3 to 3: Food"]
+    assert "C1 and C2, units 1 to 1: Style" in done
+    data = tomllib.loads("[[milestones]]\n" + series_issues.issue("xx", "Exish", "grammar", done))
+    assert data["milestones"][0]["issues"][0]["title"] == "Exish, grammar books"
+    with pytest.raises(SystemExit):
+        series_issues.boxes([("A1", "no group")], ["English"])
 
 
 def test_index_has_a_row_for_the_region(tmp_path, capsys):
