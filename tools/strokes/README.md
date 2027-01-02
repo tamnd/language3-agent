@@ -6,7 +6,7 @@ This tool makes the files that show how to write a sign, stroke by stroke. The c
 uv run tools/strokes/strokes.py ../language3-handbook/books --out ../language3-handbook/press/signs
 ```
 
-It reads the lessons and takes the signs from the blocks `words`, `signs` and `strokes`. Then it writes `zh.json`, `ja.json`, `ko.json` and `tengwar.json`. The Chinese signs and the kanji are only those that the lessons use. All kana and all letters of Hangul are always there. Run it again when a lesson has a new sign. It needs [uv](https://docs.astral.sh/uv/), which gets shapely. The downloads go into `build/strokes`, and `--cache` gives another folder.
+It reads the lessons and takes the signs from the blocks `words`, `signs` and `strokes`. Then it writes `zh.json`, `ja.json`, `hi.json`, `ko.json` and `tengwar.json`. The Chinese signs and the kanji are only those that the lessons use. All kana, all letters of Hangul and our letters for Hindi are always there. Run it again when a lesson has a new sign. It needs [uv](https://docs.astral.sh/uv/), which gets shapely. The downloads go into `build/strokes`, and `--cache` gives another folder.
 
 [docs/strokes.md](https://github.com/tamnd/language3-handbook/blob/main/docs/strokes.md) in language3-handbook describes the form of the files.
 
@@ -33,6 +33,30 @@ Our changes to the data: the square has 1000 units, y goes down, the lines are s
 ## Hangul
 
 `hangul.py` has our own drawing of the 40 letters, as centre lines. `brush()` in `strokes.py` makes the shape of a soft brush from them. The order of the strokes follows two Korean pages, [geulssibang.com](https://geulssibang.com/hangul/order/) and [sandpia.com](https://sandpia.com/my-ganada/ko/stroke-order). They agree on the 14 basic consonants and the 10 basic vowels. The first page also has the rule for the double consonants and the vowels of two parts: first the left or the upper part.
+
+## Devanagari
+
+`devanagari.py` has our own drawing of the letters of Hindi and of the vowel signs, as centre lines. The forms follow what we saw in the font Noto Sans Devanagari. We did not copy its outlines.
+
+A letter is a list of strokes, as in Hangul. A vowel sign stands on a pale `न`, so it is `{"under": [...], "strokes": [...]}`. The sign `ि` has no pale letter: a hand that writes it starts with its stem, before the letter, so the drawing shows the whole `नि`.
+
+Two books give the order:
+
+1. Central Hindi Directorate, Government of India: [देवनागरी लिपि एवं हिंदी वर्तनी का मानकीकरण](https://www.chd.education.gov.in/sites/default/files/devanagarilipiandhindivartanikamankikaran.pdf), 2024, pages 15 to 18. It has each letter in steps, with arrows. It has no vowel signs alone.
+2. H. M. Lambert, [Introduction to the Devanagari Script](https://archive.org/details/in.ernet.dli.2015.57300), Oxford University Press, 1953. Pages 6 and 7 have the rule and twelve consonants, 17 to 21 have the vowels, and 24 has a consonant with its vowel signs, step by step.
+
+For the vowel signs the second source is the vowel letter with the same mark in the first book, `आ`, `ई`, `ऐ` and `ओ`, and for `ु` the [guide of akshara-shikshaka](https://github.com/shubhattin/akshara-shikshaka), which counts how people wrote it. We also looked at the animations on Wikimedia Commons, such as [Deva-च-order.gif](https://commons.wikimedia.org/wiki/File:Deva-%E0%A4%9A-order.gif).
+
+The rule is the same everywhere: first the part at the left, then the upright, then what stands above or below, and last the line on top. In these places the sources differ:
+
+| Sign | One way | Another way | We draw |
+| --- | --- | --- | --- |
+| `े` and the mark of `ऐ` | up from the line, by the arrow of the Directorate | down to the line, in the animation | down to the line |
+| `ि` | the stem before the letter, by Lambert | the letter first, in newer guides | the stem first |
+| `ह` | the stem, the bar and the belly in two strokes | in one stroke, and Lambert shows both ways | one stroke |
+| `ज` | the curve at the left goes from the right to the left, by the two books | the other way, in the animation | from the right to the left |
+
+These are not there yet: `औ`, `ै`, `ौ`, `ू`, `ृ` and `ँ`, because we found only one source, or none, for the order or the direction of their parts. `ं`, because some sources write the dot before the line on top and some after it. The letters with a dot below, `ङ`, `ञ`, `ऋ` and the joined letters.
 
 ## Tengwar
 

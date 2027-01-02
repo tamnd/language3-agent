@@ -1,0 +1,1 @@
+- Added: `tools/strokes` makes `hi.json`, our own drawing of the letters and the vowel signs of Hindi, stroke by stroke. The README names the two books that give the order.
